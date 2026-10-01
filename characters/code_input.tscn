@@ -24,6 +24,15 @@ offset_bottom = 247.5
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="back" type="Button" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 1.5
+offset_right = 72.5
+offset_bottom = 70.388885
+theme_override_font_sizes/font_size = 32
+text = "X"
+
 [node name="sumbit" type="Button" parent="CanvasLayer/Panel"]
 layout_mode = 0
 offset_left = 264.5
@@ -130,6 +139,7 @@ offset_right = 48.0
 offset_bottom = 38.0
 text = ">"
 
+[connection signal="pressed" from="CanvasLayer/Panel/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/Panel/sumbit" to="." method="_on_sumbit_pressed"]
 [connection signal="pressed" from="CanvasLayer/Panel/VBoxContainer/character1/remove1" to="." method="_on_remove_1_pressed"]
 [connection signal="pressed" from="CanvasLayer/Panel/VBoxContainer/character1/add1" to="." method="_on_add_1_pressed"]

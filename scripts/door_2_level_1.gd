@@ -3,6 +3,10 @@ extends Sprite2D
 var body_entered = false
 
 func _process(delta: float) -> void:
+	if Global.Door2state =="opened":
+		self.queue_free()
+	else:
+		self.visible=true
 	if body_entered:
 		if Input.is_action_pressed("action"):
 			get_tree().change_scene_to_file("res://characters/code_input.tscn")

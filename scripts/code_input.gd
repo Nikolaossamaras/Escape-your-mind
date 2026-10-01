@@ -20,17 +20,27 @@ var listOfCodes = {
 }
 var correct_code
 
+func _physics_process(delta: float) -> void:
+	char1L.text=str(char1)
+	char2L.text=str(char2)
+	char3L.text=str(char3)
+	char4L.text=str(char4)
+
 func _ready():
 	if Global.intrDoor1:
+		Global.intrDoor1 = false
 		door = 1
 		print("test1")
 	elif Global.intrDoor2:
+		Global.intrDoor2 = false
 		door = 2
 		print("test2")
 	elif Global.intrDoor3:
+		Global.intrDoor3 = false
 		door = 3
 		print("test3")
 	elif Global.intrDoor4:
+		Global.intrDoor4 = false
 		door = 4
 		print("test4")
 
@@ -79,14 +89,28 @@ func _on_add_2_pressed() -> void:
 
 
 func _on_add_1_pressed() -> void:
+	if char1 == 9:
+		char1=0
+	else:
+		char1+=1
+
+
+func _on_remove_1_pressed() -> void:
 	if char1 == 0:
 		char1=9
 	else:
 		char1-=1
 
-
-func _on_remove_1_pressed() -> void:
-	if char1 == 9:
-		char1=0
+var cur_code 
+func _on_sumbit_pressed() -> void:
+	cur_code = str(char1)+str(char2)+str(char3)+str(char4)
+	print(cur_code)
+	if cur_code == str(correct_code):
+		match door:
+			1:Global.Door1state="opened"
+			2:Global.Door2state="opened"
+			3:Global.Door3state="opened"
+			4:Global.Door4state="opened"
+		get_tree().change_scene_to_file("res://level_1.tscn")
 	else:
-		char1+=1
+		print("wrong")

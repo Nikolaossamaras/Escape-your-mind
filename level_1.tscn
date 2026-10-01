@@ -32,6 +32,7 @@ rotation = 1.5707964
 scale = Vector2(4.2072377, 3.8788164)
 
 [node name="door3_level1" parent="door" instance=ExtResource("5_bjebc")]
+visible = true
 position = Vector2(268.5, 442.75)
 scale = Vector2(2.9545455, 2.0555556)
 

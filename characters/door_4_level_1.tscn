@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://di5o02bvj4yc" path="res://scripts/door_4_level_1.gd" id="2_ykeqw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hlyms"]
-size = Vector2(23, 14)
+size = Vector2(23, 5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykeqw"]
 size = Vector2(22, 8)
@@ -19,7 +19,7 @@ script = ExtResource("2_ykeqw")
 position = Vector2(0, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="use_area"]
-position = Vector2(0.5, -16)
+position = Vector2(0.5, -11.5)
 shape = SubResource("RectangleShape2D_hlyms")
 debug_color = Color(0.60627854, 0.5053712, 0.53265035, 0.41960785)
 
@@ -30,3 +30,4 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_ykeqw")
 
 [connection signal="body_entered" from="use_area" to="." method="_on_use_area_body_entered"]
+[connection signal="body_exited" from="use_area" to="." method="_on_use_area_body_exited"]

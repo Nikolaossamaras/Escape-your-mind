@@ -31,3 +31,4 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_ps3x4")
 
 [connection signal="body_entered" from="use_area" to="." method="_on_use_area_body_entered"]
+[connection signal="body_exited" from="use_area" to="." method="_on_use_area_body_exited"]

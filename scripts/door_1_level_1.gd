@@ -16,3 +16,7 @@ func _process(delta: float) -> void:
 func _on_use_area_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		body_entered = true
+
+
+func _on_use_area_body_exited(body: Node2D) -> void:
+	body_entered = false

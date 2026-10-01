@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b4w2um67g04o1"]
+[gd_scene load_steps=13 format=3 uid="uid://b4w2um67g04o1"]
 
 [ext_resource type="Texture2D" uid="uid://00c1mo6b6p07" path="res://assets/level1_map.png" id="1_3hls8"]
 [ext_resource type="PackedScene" uid="uid://ivqxo2qt1ub" path="res://characters/player.tscn" id="2_hbghi"]
@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dcd45fedr74lp" path="res://characters/door_2_level_1.tscn" id="4_j7kpp"]
 [ext_resource type="PackedScene" uid="uid://b15obq5fvr6e" path="res://characters/door_3_level_1.tscn" id="5_bjebc"]
 [ext_resource type="PackedScene" uid="uid://ptwb003s50qa" path="res://characters/door_4_level_1.tscn" id="6_5rr72"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pe0h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyffv"]
 size = Vector2(48, 109)
@@ -24,7 +26,22 @@ size = Vector2(145, 152.75)
 
 [node name="Level1" type="Node2D"]
 
+[node name="Level1Map" type="Sprite2D" parent="."]
+position = Vector2(445.00003, 317)
+scale = Vector2(3.464844, 3.464844)
+texture = ExtResource("1_3hls8")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 248.25742)
+
 [node name="interaction_areas2" type="Node" parent="."]
+
+[node name="escape_area" type="Area2D" parent="interaction_areas2"]
+position = Vector2(445.00003, 317)
+scale = Vector2(3.464844, 3.464844)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_areas2/escape_area"]
+position = Vector2(-80.81173, 82.5434)
+shape = SubResource("RectangleShape2D_1pe0h")
 
 [node name="chair_puzzle" type="Area2D" parent="interaction_areas2"]
 
@@ -100,13 +117,6 @@ shape = SubResource("RectangleShape2D_j7kpp")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_areas2/cross2"]
 position = Vector2(335.5, 284.5)
 shape = SubResource("RectangleShape2D_j7kpp")
-
-[node name="Level1Map" type="Sprite2D" parent="."]
-position = Vector2(445.00003, 317)
-scale = Vector2(3.464844, 3.464844)
-texture = ExtResource("1_3hls8")
-region_enabled = true
-region_rect = Rect2(0, 0, 256, 248.25742)
 
 [node name="Player" parent="." instance=ExtResource("2_hbghi")]
 position = Vector2(755, 613)

@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://b15obq5fvr6e"]
+
+[ext_resource type="Texture2D" uid="uid://00c1mo6b6p07" path="res://assets/level1_map.png" id="1_ps3x4"]
+[ext_resource type="Script" uid="uid://co3r8l6m3t5qt" path="res://scripts/door_3_level_1.gd" id="2_i2368"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i2368"]
+size = Vector2(23, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ps3x4"]
+size = Vector2(22, 8)
+
+[node name="door3_level1" type="Sprite2D"]
+visible = false
+texture = ExtResource("1_ps3x4")
+region_enabled = true
+region_rect = Rect2(71.8324, 448.84442, 22.361542, 9.9151)
+script = ExtResource("2_i2368")
+
+[node name="use_area" type="Area2D" parent="."]
+position = Vector2(0, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="use_area"]
+position = Vector2(0.5, -16)
+shape = SubResource("RectangleShape2D_i2368")
+debug_color = Color(0.60627854, 0.5053712, 0.53265035, 0.41960785)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_ps3x4")
+
+[connection signal="body_entered" from="use_area" to="." method="_on_use_area_body_entered"]

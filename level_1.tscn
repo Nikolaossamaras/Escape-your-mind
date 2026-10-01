@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://b4w2um67g04o1"]
+
+[ext_resource type="Texture2D" uid="uid://00c1mo6b6p07" path="res://assets/level1_map.png" id="1_3hls8"]
+[ext_resource type="PackedScene" uid="uid://ivqxo2qt1ub" path="res://characters/player.tscn" id="2_hbghi"]
+[ext_resource type="PackedScene" uid="uid://br5yjfjolqch6" path="res://characters/door_1_level_1.tscn" id="3_5hph3"]
+[ext_resource type="PackedScene" uid="uid://dcd45fedr74lp" path="res://characters/door_2_level_1.tscn" id="4_j7kpp"]
+[ext_resource type="PackedScene" uid="uid://b15obq5fvr6e" path="res://characters/door_3_level_1.tscn" id="5_bjebc"]
+[ext_resource type="PackedScene" uid="uid://ptwb003s50qa" path="res://characters/door_4_level_1.tscn" id="6_5rr72"]
+
+[node name="Level1" type="Node2D"]
+
+[node name="Level1Map" type="Sprite2D" parent="."]
+position = Vector2(445.00003, 317)
+scale = Vector2(3.464844, 3.464844)
+texture = ExtResource("1_3hls8")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 248.25742)
+
+[node name="Player" parent="." instance=ExtResource("2_hbghi")]
+position = Vector2(755, 613)
+
+[node name="door" type="Node" parent="."]
+
+[node name="door1_level1" parent="door" instance=ExtResource("3_5hph3")]
+position = Vector2(536, 326)
+rotation = -1.5707964
+scale = Vector2(3.4545445, 3.1999993)
+
+[node name="door2_level1" parent="door" instance=ExtResource("4_j7kpp")]
+position = Vector2(364, 142.4842)
+rotation = 1.5707964
+scale = Vector2(4.2072377, 3.8788164)
+
+[node name="door3_level1" parent="door" instance=ExtResource("5_bjebc")]
+position = Vector2(268.5, 442.75)
+scale = Vector2(2.9545455, 2.0555556)
+
+[node name="door4_level1" parent="door" instance=ExtResource("6_5rr72")]
+position = Vector2(802, 247.00003)
+rotation = 3.1415927
+scale = Vector2(4.9117227, 4.3890657)
+
+[node name="collisions" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collisions"]
+polygon = PackedVector2Array(20, 83, 359, 85, 359, 98, 361, 98, 362, 85, 537, 84, 538, 293, 537, 83, 542, 294, 544, 246, 751, 243, 751, 239, 546, 238, 542, 198, 564, 198, 561, 133, 542, 134, 542, 84, 734.0002, 82.159, 737, 103, 836, 99, 838, 82, 869, 82, 867, 242, 854, 242, 855, 244, 867, 245, 867, 530, 691, 529, 690, 493, 568, 493, 567, 529, 543, 530, 542, 363, 538, 362, 539, 534, 867, 539, 871, 655, 359, 654, 361, 188, 359, 190, 355, 438, 202, 441, 210, 653, 121, 652, 118, 487, 21, 485, 20, 83, -133, 83, -134, 827, 1064, 793, 984, -20, -109, -3, -130, 83)

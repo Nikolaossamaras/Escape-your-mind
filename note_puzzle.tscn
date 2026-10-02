@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bs2hfxvkwywcs"]
+[gd_scene format=3 uid="uid://bs2hfxvkwywcs"]
 
 [ext_resource type="Texture2D" uid="uid://c6rumoy71vi05" path="res://assets/note.png" id="1_gjs3d"]
 [ext_resource type="Script" uid="uid://da2nfcvp2l7dd" path="res://scripts/note_puzzle.gd" id="1_j4mwy"]
@@ -46,7 +46,7 @@ shader_parameter/reveal_radius = 110.0
 shader_parameter/curve = 1.5
 shader_parameter/strength = 0.0
 
-[node name="note_puzzle" type="Control"]
+[node name="note_puzzle" type="Control" unique_id=917638970]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -55,7 +55,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_j4mwy")
 
-[node name="note" type="TextureRect" parent="."]
+[node name="note" type="TextureRect" parent="." unique_id=618698523]
 layout_mode = 0
 offset_left = 7.0
 offset_top = -138.0
@@ -63,7 +63,7 @@ offset_right = 1154.0
 offset_bottom = 1014.0
 texture = ExtResource("1_gjs3d")
 
-[node name="Darkness" type="ColorRect" parent="."]
+[node name="Darkness" type="ColorRect" parent="." unique_id=680107671]
 material = SubResource("ShaderMaterial_peh4e")
 use_parent_material = true
 layout_mode = 0
@@ -72,9 +72,9 @@ offset_bottom = 652.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.8235294)
 
-[node name="numbers" type="Node" parent="."]
+[node name="numbers" type="Node" parent="." unique_id=1709445409]
 
-[node name="num1" type="Label" parent="numbers"]
+[node name="num1" type="Label" parent="numbers" unique_id=531559044]
 material = SubResource("ShaderMaterial_j4mwy")
 use_parent_material = true
 offset_left = 613.0
@@ -84,7 +84,7 @@ offset_bottom = 394.0
 theme_override_font_sizes/font_size = 32
 text = "1n the start"
 
-[node name="num2" type="Label" parent="numbers"]
+[node name="num2" type="Label" parent="numbers" unique_id=904635091]
 material = SubResource("ShaderMaterial_0upk4")
 use_parent_material = true
 offset_left = 391.0
@@ -94,7 +94,7 @@ offset_bottom = 713.0
 theme_override_font_sizes/font_size = 32
 text = "ble3d then"
 
-[node name="num3" type="Label" parent="numbers"]
+[node name="num3" type="Label" parent="numbers" unique_id=1541646468]
 material = SubResource("ShaderMaterial_6q4yq")
 use_parent_material = true
 offset_left = 679.0
@@ -104,7 +104,7 @@ offset_bottom = 608.0
 theme_override_font_sizes/font_size = 32
 text = "pra7"
 
-[node name="num4" type="Label" parent="numbers"]
+[node name="num4" type="Label" parent="numbers" unique_id=1510012406]
 material = SubResource("ShaderMaterial_j8pmi")
 use_parent_material = true
 offset_left = 409.0
@@ -114,6 +114,6 @@ offset_bottom = 262.0
 theme_override_font_sizes/font_size = 32
 text = "in the en9"
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=426285481]
 position = Vector2(577, 465)
 zoom = Vector2(1, 0.7)

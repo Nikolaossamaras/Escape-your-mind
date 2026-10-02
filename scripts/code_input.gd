@@ -13,7 +13,7 @@ var char4 = 0
 var door = 0
 
 var listOfCodes = {
-	1: "1234", #code for door1
+	1: "1379", #code for door1
 	2: "5678", #code for door2
 	3: "9012", #code for door3
 	4: "3456" #code for door4

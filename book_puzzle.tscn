@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://dkivwnjebcmjm"]
+[gd_scene load_steps=3 format=3 uid="uid://dkivwnjebcmjm"]
 
 [ext_resource type="Texture2D" uid="uid://c6rumoy71vi05" path="res://assets/note.png" id="1_10eyj"]
 [ext_resource type="Script" uid="uid://dep7dgryk73nf" path="res://scripts/book_puzzle.gd" id="1_asdug"]
 
-[node name="book_puzzle" type="Control" unique_id=2053341734]
+[node name="book_puzzle" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_asdug")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=128104775]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -28,7 +28,7 @@ grow_vertical = 2
 scale = Vector2(4, 4)
 texture = ExtResource("1_10eyj")
 
-[node name="next" type="Button" parent="." unique_id=720318040]
+[node name="next" type="Button" parent="."]
 layout_mode = 0
 offset_left = 718.0
 offset_top = 526.0
@@ -38,7 +38,7 @@ scale = Vector2(1.5, 1.5)
 theme_override_font_sizes/font_size = 32
 text = ">"
 
-[node name="back" type="Button" parent="." unique_id=1958661753]
+[node name="back" type="Button" parent="."]
 layout_mode = 0
 offset_left = 395.0
 offset_top = 531.0
@@ -48,7 +48,7 @@ scale = Vector2(1.5, 1.5)
 theme_override_font_sizes/font_size = 32
 text = "<"
 
-[node name="text" type="Label" parent="." unique_id=677503319]
+[node name="text" type="Label" parent="."]
 layout_mode = 0
 offset_left = 377.0
 offset_top = 133.0
@@ -62,5 +62,14 @@ god's message
 
 It said the following"
 
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 734.0
+offset_top = 11.0
+offset_right = 769.0
+offset_bottom = 42.0
+text = "X"
+
 [connection signal="pressed" from="next" to="." method="_on_next_pressed"]
 [connection signal="pressed" from="back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

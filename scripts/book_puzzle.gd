@@ -31,9 +31,6 @@ func page_selection():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	page_selection()
-	if Input.is_action_just_pressed("q"):
-		get_tree().change_scene_to_file("res://level_1.tscn")
-
 
 func _on_back_pressed() -> void:
 	page -=1
@@ -41,3 +38,7 @@ func _on_back_pressed() -> void:
 
 func _on_next_pressed() -> void:
 	page +=1
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://level_1.tscn")

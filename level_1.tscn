@@ -154,3 +154,6 @@ polygon = PackedVector2Array(20, 83, 359, 85, 359, 98, 361, 98, 362, 85, 537, 84
 position = Vector2(132.5, 236.625)
 shape = SubResource("RectangleShape2D_5rr72")
 debug_color = Color(0.8279601, 0.3780421, 0.32193235, 0.41960785)
+
+[connection signal="body_entered" from="interaction_areas2/cabinet_room1" to="." method="_on_cabinet_room_1_body_entered"]
+[connection signal="body_exited" from="interaction_areas2/cabinet_room1" to="." method="_on_cabinet_room_1_body_exited"]

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dkivwnjebcmjm"]
+
+[ext_resource type="Texture2D" uid="uid://c6rumoy71vi05" path="res://assets/note.png" id="1_10eyj"]
+[ext_resource type="Script" uid="uid://dep7dgryk73nf" path="res://scripts/book_puzzle.gd" id="1_asdug"]
+
+[node name="book_puzzle" type="Control" unique_id=2053341734]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_asdug")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=128104775]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -522.0
+offset_top = -533.0
+offset_right = -266.0
+offset_bottom = -277.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("1_10eyj")
+
+[node name="next" type="Button" parent="." unique_id=720318040]
+layout_mode = 0
+offset_left = 718.0
+offset_top = 526.0
+offset_right = 744.0
+offset_bottom = 579.0
+scale = Vector2(1.5, 1.5)
+theme_override_font_sizes/font_size = 32
+text = ">"
+
+[node name="back" type="Button" parent="." unique_id=1958661753]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 531.0
+offset_right = 421.0
+offset_bottom = 584.0
+scale = Vector2(1.5, 1.5)
+theme_override_font_sizes/font_size = 32
+text = "<"
+
+[node name="text" type="Label" parent="." unique_id=677503319]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 133.0
+offset_right = 929.0
+offset_bottom = 418.0
+theme_override_font_sizes/font_size = 32
+text = "Yesterday an Angel came 
+
+down to me bringing 
+god's message
+
+It said the following"
+
+[connection signal="pressed" from="next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

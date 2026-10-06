@@ -14,9 +14,8 @@ var door = 0
 
 var listOfCodes = {
 	1: "1379", #code for door1
-	2: "5678", #code for door2
-	3: "9012", #code for door3
-	4: "3456" #code for door4
+	2: "6327", #code for door2
+	4: "7374" #code for door4
 }
 var correct_code
 
@@ -35,10 +34,6 @@ func _ready():
 		Global.intrDoor2 = false
 		door = 2
 		print("test2")
-	elif Global.intrDoor3:
-		Global.intrDoor3 = false
-		door = 3
-		print("test3")
 	elif Global.intrDoor4:
 		Global.intrDoor4 = false
 		door = 4

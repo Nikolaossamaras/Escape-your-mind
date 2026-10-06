@@ -9,3 +9,9 @@ var Door1state = "closed"
 var Door2state = "closed"
 var Door3state = "closed"
 var Door4state = "closed"
+
+var cur_position_level1 = Vector2(765, 625)
+
+var devil_crest_puzzle_state = false
+
+var statues_collected = 0

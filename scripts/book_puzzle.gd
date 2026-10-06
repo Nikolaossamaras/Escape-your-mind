@@ -22,7 +22,7 @@ func page_selection():
 		$back.visible = true
 		$next.visible = true	
 	elif page ==4:
-		text.text="Sullotion will come\n by a nun\n for sure\n worry not,the day\n WONT COME"	
+		text.text="Sullotion will come\n by a nun\n for sure\n worry not,the day\n WONT COME"
 		$back.visible = true
 		$next.visible = false
 	else:

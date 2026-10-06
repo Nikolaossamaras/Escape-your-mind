@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5sy456how6dy"]
+
+[ext_resource type="Texture2D" uid="uid://bsxgfrmw5qpcc" path="res://assets/pictures.png" id="1_jugpw"]
+[ext_resource type="Script" uid="uid://i0jhtdu1tdg4" path="res://scripts/pic_2.gd" id="1_p3uxs"]
+
+[node name="pic2" type="Node2D"]
+script = ExtResource("1_p3uxs")
+
+[node name="Pictures" type="Sprite2D" parent="."]
+position = Vector2(151, 198)
+texture = ExtResource("1_jugpw")
+region_enabled = true
+region_rect = Rect2(123.83916, 0, 123.9496, 124.15422)
+
+[node name="Camera2D" type="Camera2D" parent="Pictures"]
+zoom = Vector2(9.2, 5.2)

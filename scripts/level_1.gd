@@ -3,19 +3,49 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$Player.position = Global.cur_position_level1
+	print(Global.cur_position_level1)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	Global.cur_position_level1 = $Player.position
+	if chair_puzzle:
+		if Input.is_action_just_pressed("action"):
+			get_tree().change_scene_to_file("res://table_puzzle.tscn")
+	if picture1:
+		if Input.is_action_just_pressed("action"):
+			get_tree().change_scene_to_file("res://scenes/pic_1.tscn")
+	if picture2:
+		if Input.is_action_just_pressed("action"):
+			get_tree().change_scene_to_file("res://scenes/pic_2.tscn")
+	if picture3:
+		if Input.is_action_just_pressed("action"):
+			get_tree().change_scene_to_file("res://scenes/pic_3.tscn")
+	if picture4:
+		if Input.is_action_just_pressed("action"):
+			get_tree().change_scene_to_file("res://scenes/pic_4.tscn")
+	if picture5:
+		if Input.is_action_just_pressed("action"):
+			get_tree().change_scene_to_file("res://scenes/pic_5.tscn")
+
 	if cabinet1:
 		if Input.is_action_just_pressed("action"):
 			get_tree().change_scene_to_file("res://book_puzzle.tscn")
 	if Input.is_action_pressed("q"):
 		get_tree().change_scene_to_file("res://note_puzzle.tscn")
+	if Input.is_action_just_pressed("action") and cab2:
+		get_tree().change_scene_to_file("res://devil_crest_puzzle.tscn")
+	if Input.is_action_just_pressed("action") and cab3 and Global.devil_crest_puzzle_state:
+		get_tree().change_scene_to_file("res://statues.tscn")
 
 
 var cabinet1= false
+var picture1 = false
+var picture2 = false
+var picture3 = false
+var picture4 = false
+var picture5 = false
 func _on_cabinet_room_1_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		cabinet1=true
@@ -24,3 +54,88 @@ func _on_cabinet_room_1_body_entered(body: Node2D) -> void:
 func _on_cabinet_room_1_body_exited(body: Node2D) -> void:
 		if body.has_method("player"):
 			cabinet1=false
+
+
+func _on_picture_1_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture1=true
+
+
+func _on_picture_1_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture1=false
+
+
+func _on_picture_2_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture2=true
+
+
+func _on_picture_2_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture2=false
+
+
+func _on_picture_3_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture3=true
+
+
+func _on_picture_3_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture3=false
+
+
+func _on_picture_4_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture4=true
+
+
+func _on_picture_4_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture4=false
+
+
+func _on_picture_5_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture5=true
+
+
+func _on_picture_5_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		picture5=false
+
+
+var chair_puzzle = false
+
+func _on_chair_puzzle_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		chair_puzzle = true
+
+
+func _on_chair_puzzle_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		chair_puzzle = false
+
+
+var cab2 = false
+func _on_cabinet_2_room_3_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab2=true
+
+
+func _on_cabinet_2_room_3_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab2=false
+
+
+var cab3 = false
+
+func _on_cabinet_room_3_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab3=false
+
+
+func _on_cabinet_room_3_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab3=true

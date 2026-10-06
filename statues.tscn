@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://bb7w06wito5kv"]
+
+[ext_resource type="Script" uid="uid://bkqdtdkgo26w7" path="res://scripts/statues.gd" id="1_54fvj"]
+[ext_resource type="Texture2D" uid="uid://c6rumoy71vi05" path="res://assets/note.png" id="1_jujl0"]
+[ext_resource type="Texture2D" uid="uid://btvrcep2n2rea" path="res://assets/bg.png" id="2_ohepx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jujl0"]
+size = Vector2(102, 158)
+
+[node name="statues" type="Node2D"]
+script = ExtResource("1_54fvj")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(603, 308)
+scale = Vector2(5.97549, 8.081981)
+texture = ExtResource("2_ohepx")
+
+[node name="statue1" type="Sprite2D" parent="."]
+position = Vector2(273, 246)
+texture = ExtResource("1_jujl0")
+
+[node name="area1" type="Area2D" parent="statue1"]
+position = Vector2(1, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue1/area1"]
+shape = SubResource("RectangleShape2D_jujl0")
+
+[node name="statue2" type="Sprite2D" parent="."]
+position = Vector2(927, 235)
+texture = ExtResource("1_jujl0")
+
+[node name="area2" type="Area2D" parent="statue2"]
+position = Vector2(1, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue2/area2"]
+shape = SubResource("RectangleShape2D_jujl0")
+
+[node name="statue3" type="Sprite2D" parent="."]
+position = Vector2(610, 234)
+texture = ExtResource("1_jujl0")
+
+[node name="area3" type="Area2D" parent="statue3"]
+position = Vector2(1, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue3/area3"]
+shape = SubResource("RectangleShape2D_jujl0")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 51.0
+offset_top = 586.0
+offset_right = 597.0
+offset_bottom = 631.0
+theme_override_constants/line_spacing = 20
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+text = "Place them on their green locations"

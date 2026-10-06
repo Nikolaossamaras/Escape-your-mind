@@ -1,0 +1,256 @@
+[gd_scene load_steps=14 format=3 uid="uid://dlc42xv0clj4f"]
+
+[ext_resource type="Texture2D" uid="uid://d7u4slgl8tfk" path="res://assets/chant.png" id="1_4e31i"]
+[ext_resource type="Texture2D" uid="uid://cg0l6lk0lx8w8" path="res://assets/skull.png" id="1_82cuk"]
+[ext_resource type="Script" uid="uid://dqc0hwn2jilbd" path="res://scripts/devil_crest_puzzle.gd" id="1_lq1th"]
+[ext_resource type="Texture2D" uid="uid://btvrcep2n2rea" path="res://assets/bg.png" id="3_5c6hj"]
+[ext_resource type="Script" uid="uid://c6auo16eox8u3" path="res://scripts/pos_1.gd" id="5_ht8wo"]
+[ext_resource type="Script" uid="uid://clua3mycantbv" path="res://scripts/pos_2.gd" id="6_ubasf"]
+[ext_resource type="Script" uid="uid://b8eeknil0113b" path="res://scripts/pos_3.gd" id="7_3bf5h"]
+[ext_resource type="Script" uid="uid://d2bboppxlnqak" path="res://scripts/pos_4.gd" id="8_schw8"]
+[ext_resource type="Script" uid="uid://dd4caq3ofqciy" path="res://scripts/pos_5.gd" id="9_aqpva"]
+[ext_resource type="Script" uid="uid://chsy71mfiy8ye" path="res://scripts/pos_6.gd" id="10_xr243"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ht8wo"]
+radius = 268.3489
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lq1th"]
+radius = 275.3684
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5c6hj"]
+radius = 43.104523
+
+[node name="devilCrest_puzzle" type="Node2D"]
+script = ExtResource("1_lq1th")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="bg2" type="Sprite2D" parent="."]
+position = Vector2(576.5, 300.50003)
+scale = Vector2(5.661765, 7.744444)
+texture = ExtResource("3_5c6hj")
+
+[node name="bg" type="TextureRect" parent="."]
+offset_left = 281.0
+offset_right = 924.0
+offset_bottom = 643.0
+texture = ExtResource("1_4e31i")
+
+[node name="reset" type="Label" parent="."]
+offset_left = 22.0
+offset_top = 15.0
+offset_right = 97.0
+offset_bottom = 38.0
+text = "R to reset"
+
+[node name="backSkull" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="Panel" parent="backSkull"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -182.99994
+offset_top = -208.99998
+offset_right = -142.99994
+offset_bottom = -168.99998
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(10, 10)
+
+[node name="Label" type="Label" parent="backSkull/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.500003
+offset_right = 20.0
+offset_bottom = 11.499996
+grow_horizontal = 2
+grow_vertical = 2
+text = "    !    "
+
+[node name="skulls" type="Node" parent="."]
+
+[node name="Skull1" type="Sprite2D" parent="skulls"]
+position = Vector2(120.25, 113.25)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_82cuk")
+
+[node name="area1" type="Area2D" parent="skulls/Skull1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="skulls/Skull1/area1"]
+position = Vector2(-8.333313, 8.333191)
+shape = SubResource("CircleShape2D_ht8wo")
+debug_color = Color(0.64299345, 0.46157795, 0.66062146, 0.41960785)
+
+[node name="Skull2" type="Sprite2D" parent="skulls"]
+position = Vector2(120.25, 313)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_82cuk")
+
+[node name="area2" type="Area2D" parent="skulls/Skull2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="skulls/Skull2/area2"]
+shape = SubResource("CircleShape2D_lq1th")
+debug_color = Color(0.3873224, 0.51788366, 0.8644479, 0.41960785)
+
+[node name="Skull3" type="Sprite2D" parent="skulls"]
+position = Vector2(120.25, 504)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_82cuk")
+
+[node name="area3" type="Area2D" parent="skulls/Skull3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="skulls/Skull3/area3"]
+shape = SubResource("CircleShape2D_lq1th")
+debug_color = Color(0.13432863, 0.60305685, 0.6535015, 0.41960785)
+
+[node name="Skull4" type="Sprite2D" parent="skulls"]
+position = Vector2(1033, 337)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_82cuk")
+
+[node name="area4" type="Area2D" parent="skulls/Skull4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="skulls/Skull4/area4"]
+shape = SubResource("CircleShape2D_lq1th")
+debug_color = Color(0.87058824, 0.34901962, 0.12941177, 0.41960785)
+
+[node name="Skull5" type="Sprite2D" parent="skulls"]
+position = Vector2(1029, 113.25)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_82cuk")
+
+[node name="area5" type="Area2D" parent="skulls/Skull5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="skulls/Skull5/area5"]
+shape = SubResource("CircleShape2D_lq1th")
+debug_color = Color(0.67058825, 0.50980395, 0.11372549, 0.41960785)
+
+[node name="Skull6" type="Sprite2D" parent="skulls"]
+position = Vector2(1033, 520)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_82cuk")
+
+[node name="area6" type="Area2D" parent="skulls/Skull6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="skulls/Skull6/area6"]
+shape = SubResource("CircleShape2D_lq1th")
+debug_color = Color(0.2009395, 0.6301774, 0.3568969, 0.41960785)
+
+[node name="pos1" type="StaticBody2D" parent="."]
+script = ExtResource("5_ht8wo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos1"]
+position = Vector2(350, 153)
+shape = SubResource("CircleShape2D_5c6hj")
+debug_color = Color(0.6431373, 0.4627451, 0.65882355, 0.41960785)
+
+[node name="pos2" type="StaticBody2D" parent="."]
+script = ExtResource("6_ubasf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos2"]
+position = Vector2(601, 81)
+shape = SubResource("CircleShape2D_5c6hj")
+debug_color = Color(0.3882353, 0.5176471, 0.8627451, 0.41960785)
+
+[node name="pos3" type="StaticBody2D" parent="."]
+script = ExtResource("7_3bf5h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos3"]
+position = Vector2(851, 153)
+shape = SubResource("CircleShape2D_5c6hj")
+debug_color = Color(0.13333334, 0.6039216, 0.654902, 0.41960785)
+
+[node name="pos4" type="StaticBody2D" parent="."]
+script = ExtResource("8_schw8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos4"]
+position = Vector2(774, 456)
+shape = SubResource("CircleShape2D_5c6hj")
+debug_color = Color(0.87058824, 0.34901962, 0.12941177, 0.41960785)
+
+[node name="pos5" type="StaticBody2D" parent="."]
+script = ExtResource("9_aqpva")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos5"]
+position = Vector2(582, 572)
+shape = SubResource("CircleShape2D_5c6hj")
+debug_color = Color(0.67058825, 0.50980395, 0.11372549, 0.41960785)
+
+[node name="pos6" type="StaticBody2D" parent="."]
+script = ExtResource("10_xr243")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos6"]
+position = Vector2(389, 459)
+shape = SubResource("CircleShape2D_5c6hj")
+debug_color = Color(0.2, 0.6313726, 0.35686275, 0.41960785)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 332.0
+offset_top = 140.0
+offset_right = 372.0
+offset_bottom = 163.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "start"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 372.0
+offset_top = 446.0
+offset_right = 412.0
+offset_bottom = 469.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "fin"
+
+[node name="to_next_scene" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="correct" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="Panel" parent="correct"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -226.0
+offset_top = -260.0
+offset_right = 279.0
+offset_bottom = 245.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="correct/Panel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 1502.0
+offset_bottom = 128.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "YOU HEAR 
+SOMETHING 
+OPENING ON 
+YOUR LEFT"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="skulls/Skull1/area1" to="." method="_on_area_1_body_entered"]
+[connection signal="body_exited" from="skulls/Skull1/area1" to="." method="_on_area_1_body_exited"]
+[connection signal="body_entered" from="skulls/Skull2/area2" to="." method="_on_area_2_body_entered"]
+[connection signal="body_exited" from="skulls/Skull2/area2" to="." method="_on_area_2_body_exited"]
+[connection signal="body_entered" from="skulls/Skull3/area3" to="." method="_on_area_3_body_entered"]
+[connection signal="body_exited" from="skulls/Skull3/area3" to="." method="_on_area_3_body_exited"]
+[connection signal="body_entered" from="skulls/Skull4/area4" to="." method="_on_area_4_body_entered"]
+[connection signal="body_exited" from="skulls/Skull4/area4" to="." method="_on_area_4_body_exited"]
+[connection signal="body_entered" from="skulls/Skull5/area5" to="." method="_on_area_5_body_entered"]
+[connection signal="body_exited" from="skulls/Skull5/area5" to="." method="_on_area_5_body_exited"]
+[connection signal="body_entered" from="skulls/Skull6/area6" to="." method="_on_area_6_body_entered"]
+[connection signal="body_exited" from="skulls/Skull6/area6" to="." method="_on_area_6_body_exited"]
+[connection signal="timeout" from="to_next_scene" to="." method="_on_to_next_scene_timeout"]

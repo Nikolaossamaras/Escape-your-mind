@@ -9,8 +9,7 @@ func _process(delta: float) -> void:
 		self.visible=true
 	if body_entered:
 		if Input.is_action_pressed("action"):
-			get_tree().change_scene_to_file("res://characters/code_input.tscn")
-			Global.intrDoor3 = true
+			get_tree().change_scene_to_file("res://light_puzzle.tscn")
 			print("interacted with door3")
 
 func _on_use_area_body_entered(body: Node2D) -> void:

@@ -1,3 +1,89 @@
 [gd_scene format=3 uid="uid://bemsdvxnfc33v"]
 
-[node name="statue1_loc" type="Node2D"]
+[ext_resource type="Script" uid="uid://58luh6w3ffys" path="res://scripts/statue_1_loc.gd" id="1_5jilq"]
+[ext_resource type="Texture2D" uid="uid://dwsmap26fp0q6" path="res://assets/statues.png" id="1_sweve"]
+[ext_resource type="Script" uid="uid://cmqqoi3810f2w" path="res://scripts/pos_statue1.gd" id="3_d28i1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sweve"]
+size = Vector2(134.5, 130.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jilq"]
+size = Vector2(382.5, 186)
+
+[node name="statue1_loc" type="Node2D" unique_id=1648060007]
+script = ExtResource("1_5jilq")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1137018827]
+position = Vector2(570, 304)
+scale = Vector2(4, 3)
+texture = ExtResource("1_sweve")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 259.32617)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=113215665]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1847173724]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -123.99997
+offset_right = -92.0
+offset_bottom = -83.99997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(7, 7)
+
+[node name="statue_text" type="Label" parent="CanvasLayer/Panel" unique_id=570606671]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "it goes here"
+
+[node name="statue1" type="Sprite2D" parent="." unique_id=632297628]
+position = Vector2(213, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("1_sweve")
+region_enabled = true
+region_rect = Rect2(0, 285.15234, 256, 226.84766)
+
+[node name="area1" type="Area2D" parent="statue1" unique_id=276023789]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue1/area1" unique_id=607174735]
+position = Vector2(-15.75, 13.75)
+shape = SubResource("RectangleShape2D_sweve")
+
+[node name="statue2" type="Sprite2D" parent="." unique_id=1901599597]
+position = Vector2(1027, 444)
+scale = Vector2(2, 2)
+texture = ExtResource("1_sweve")
+region_enabled = true
+region_rect = Rect2(0, 298.6073, 256, 213.3927)
+
+[node name="area2" type="Area2D" parent="statue2" unique_id=911212092]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue2/area2" unique_id=67122243]
+position = Vector2(-15.75, 13.75)
+shape = SubResource("RectangleShape2D_sweve")
+
+[node name="statue3" type="Sprite2D" parent="." unique_id=603206851]
+position = Vector2(223, 155)
+scale = Vector2(2, 2)
+texture = ExtResource("1_sweve")
+region_enabled = true
+region_rect = Rect2(0, 289.63733, 256, 222.36267)
+
+[node name="area3" type="Area2D" parent="statue3" unique_id=699924854]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue3/area3" unique_id=844129839]
+position = Vector2(-15.75, 13.75)
+shape = SubResource("RectangleShape2D_sweve")
+
+[node name="pos" type="StaticBody2D" parent="." unique_id=663451826]
+script = ExtResource("3_d28i1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos" unique_id=1396487304]
+position = Vector2(562.75, 348)
+shape = SubResource("RectangleShape2D_5jilq")

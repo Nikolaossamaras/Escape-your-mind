@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwsmap26fp0q6"
-path="res://.godot/imported/statues.png-82de04bcf9bfb5c872d41649c565ff8f.ctex"
+path="res://.godot/imported/statues.png-c0f292754fb200c370db3adf219b8dfb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/statues.png"
-dest_files=["res://.godot/imported/statues.png-82de04bcf9bfb5c872d41649c565ff8f.ctex"]
+source_file="res://statues.png"
+dest_files=["res://.godot/imported/statues.png-c0f292754fb200c370db3adf219b8dfb.ctex"]
 
 [params]
 

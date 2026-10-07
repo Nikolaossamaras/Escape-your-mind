@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b4curmhjjnwqj"]
+
+[node name="Win" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = 276.0
+offset_top = 233.0
+offset_right = 807.0
+offset_bottom = 408.0
+theme_override_font_sizes/font_size = 128
+text = "VICTORY"

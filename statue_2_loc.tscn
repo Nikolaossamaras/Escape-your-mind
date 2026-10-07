@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://dpokcr0hb1pob"]
 
 [ext_resource type="Script" uid="uid://c83w1bxhysbvd" path="res://scripts/statue_2_loc.gd" id="1_j3nhw"]
-[ext_resource type="Texture2D" uid="uid://dwsmap26fp0q6" path="res://assets/statues.png" id="2_vi2ef"]
+[ext_resource type="Texture2D" uid="uid://dwsmap26fp0q6" path="res://statues.png" id="2_vi2ef"]
 [ext_resource type="Script" uid="uid://djdlixscls5sv" path="res://pos.gd" id="3_j3nhw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_07rew"]
@@ -94,5 +94,8 @@ shape = SubResource("RectangleShape2D_505ib")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="statue1/area1" to="." method="_on_area_1_body_entered"]
+[connection signal="body_exited" from="statue1/area1" to="." method="_on_area_1_body_exited"]
 [connection signal="body_entered" from="statue2/area2" to="." method="_on_area_2_body_entered"]
+[connection signal="body_exited" from="statue2/area2" to="." method="_on_area_2_body_exited"]
 [connection signal="body_entered" from="statue3/area3" to="." method="_on_area_3_body_entered"]
+[connection signal="body_exited" from="statue3/area3" to="." method="_on_area_3_body_exited"]

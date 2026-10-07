@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3 uid="uid://rt50m7vyi4go"]
+
+[ext_resource type="Texture2D" uid="uid://d2qswp5878hkq" path="res://assets/light_puzzle/wal.png" id="1_f1tkj"]
+[ext_resource type="Script" uid="uid://dnpb07c644j13" path="res://scripts/touch_cross_1.gd" id="1_gdg34"]
+[ext_resource type="Texture2D" uid="uid://r13doljieuve" path="res://assets/light_puzzle/cross.png" id="1_kjesd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1tkj"]
+size = Vector2(411, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gdg34"]
+size = Vector2(111, 456)
+
+[node name="touch_cross1" type="Node2D"]
+script = ExtResource("1_gdg34")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = 10
+position = Vector2(563, 193.5)
+shape = SubResource("RectangleShape2D_f1tkj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+z_index = 11
+position = Vector2(561.5, 289)
+shape = SubResource("RectangleShape2D_gdg34")
+
+[node name="bg" type="Node" parent="."]
+
+[node name="Wal6" type="Sprite2D" parent="bg"]
+position = Vector2(99.000046, 332)
+rotation = -3.1415925
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f1tkj")
+
+[node name="Wal" type="Sprite2D" parent="bg"]
+position = Vector2(323.00003, 794)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f1tkj")
+
+[node name="Wal5" type="Sprite2D" parent="bg"]
+position = Vector2(326, -205.99994)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f1tkj")
+
+[node name="Wal4" type="Sprite2D" parent="bg"]
+position = Vector2(1210, 352.00003)
+rotation = -3.1396074
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f1tkj")
+
+[node name="Wal2" type="Sprite2D" parent="bg"]
+position = Vector2(1205, 831)
+rotation = -3.1396074
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f1tkj")
+
+[node name="Wal3" type="Sprite2D" parent="bg"]
+position = Vector2(1205, -120)
+rotation = -3.1396074
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_f1tkj")
+
+[node name="Cross" type="Sprite2D" parent="bg"]
+position = Vector2(575, 322)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_kjesd")

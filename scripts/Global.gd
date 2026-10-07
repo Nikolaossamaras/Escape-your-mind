@@ -16,3 +16,6 @@ var devil_crest_puzzle_state = false
 
 var statues_collected = 0
 var statues_correct =0
+var unlock_crest = false
+
+var cross_pressed=0

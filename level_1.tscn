@@ -179,6 +179,8 @@ position = Vector2(132.5, 236.625)
 shape = SubResource("RectangleShape2D_5rr72")
 debug_color = Color(0.8279601, 0.3780421, 0.32193235, 0.41960785)
 
+[connection signal="body_entered" from="interaction_areas2/escape_area" to="." method="_on_escape_area_body_entered"]
+[connection signal="body_exited" from="interaction_areas2/escape_area" to="." method="_on_escape_area_body_exited"]
 [connection signal="body_entered" from="interaction_areas2/chair_puzzle" to="." method="_on_chair_puzzle_body_entered"]
 [connection signal="body_exited" from="interaction_areas2/chair_puzzle" to="." method="_on_chair_puzzle_body_exited"]
 [connection signal="body_entered" from="interaction_areas2/picture1" to="." method="_on_picture_1_body_entered"]
@@ -197,6 +199,10 @@ debug_color = Color(0.8279601, 0.3780421, 0.32193235, 0.41960785)
 [connection signal="body_exited" from="interaction_areas2/cabinet_room3" to="." method="_on_cabinet_room_3_body_exited"]
 [connection signal="body_entered" from="interaction_areas2/cabinet_room1" to="." method="_on_cabinet_room_1_body_entered"]
 [connection signal="body_exited" from="interaction_areas2/cabinet_room1" to="." method="_on_cabinet_room_1_body_exited"]
+[connection signal="body_entered" from="interaction_areas2/cross1" to="." method="_on_cross_1_body_entered"]
+[connection signal="body_exited" from="interaction_areas2/cross1" to="." method="_on_cross_1_body_exited"]
+[connection signal="body_entered" from="interaction_areas2/cross2" to="." method="_on_cross_2_body_entered"]
+[connection signal="body_exited" from="interaction_areas2/cross2" to="." method="_on_cross_2_body_exited"]
 [connection signal="body_entered" from="interaction_areas2/statue_loc1" to="." method="_on_statue_loc_1_body_entered"]
 [connection signal="body_exited" from="interaction_areas2/statue_loc1" to="." method="_on_statue_loc_1_body_exited"]
 [connection signal="body_entered" from="interaction_areas2/statue_loc2" to="." method="_on_statue_loc_2_body_entered"]

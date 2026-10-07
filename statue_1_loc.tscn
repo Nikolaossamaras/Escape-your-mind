@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://bemsdvxnfc33v"]
 
 [ext_resource type="Script" uid="uid://58luh6w3ffys" path="res://scripts/statue_1_loc.gd" id="1_5jilq"]
-[ext_resource type="Texture2D" uid="uid://dwsmap26fp0q6" path="res://assets/statues.png" id="1_sweve"]
+[ext_resource type="Texture2D" uid="uid://dwsmap26fp0q6" path="res://statues.png" id="1_sweve"]
 [ext_resource type="Script" uid="uid://cmqqoi3810f2w" path="res://scripts/pos_statue1.gd" id="3_d28i1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sweve"]
@@ -37,12 +37,14 @@ offset_bottom = -130.85713
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(7, 7)
+metadata/_edit_use_anchors_ = true
 
 [node name="statue_text" type="Label" parent="CanvasLayer/Panel"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "it goes here"
+metadata/_edit_use_anchors_ = true
 
 [node name="statue1" type="Sprite2D" parent="."]
 position = Vector2(213, 492)
@@ -92,5 +94,8 @@ shape = SubResource("RectangleShape2D_5jilq")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="statue1/area1" to="." method="_on_area_1_body_entered"]
+[connection signal="body_exited" from="statue1/area1" to="." method="_on_area_1_body_exited"]
 [connection signal="body_entered" from="statue2/area2" to="." method="_on_area_2_body_entered"]
+[connection signal="body_exited" from="statue2/area2" to="." method="_on_area_2_body_exited"]
 [connection signal="body_entered" from="statue3/area3" to="." method="_on_area_3_body_entered"]
+[connection signal="body_exited" from="statue3/area3" to="." method="_on_area_3_body_exited"]

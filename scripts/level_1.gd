@@ -1,14 +1,26 @@
 extends Node2D
 
-
+var escape = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Global.cross_pressed>=2:
+		escape = true
+	if Global.statues_correct ==3:
+		Global.unlock_crest = true
+	else:
+		Global.unlock_crest = false
 	$Player.position = Global.cur_position_level1
 	print(Global.cur_position_level1)
 
-
+var can_escape = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if escape:
+		if Input.is_action_just_pressed("action") and can_escape:
+			get_tree().change_scene_to_file("res://win.tscn")
+	if Global.unlock_crest:
+		if Input.is_action_just_pressed("action") and cross:
+			get_tree().change_scene_to_file("res://touch_cross_1.tscn")
 	if Global.statues_collected >=3:
 		if Input.is_action_just_pressed("action") and sta1:
 			get_tree().change_scene_to_file("res://statue_1_loc.tscn")
@@ -175,3 +187,33 @@ func _on_statue_loc_3_body_exited(body: Node2D) -> void:
 func _on_statue_loc_3_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		sta3=true
+
+var cross = false
+func _on_cross_1_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cross=true
+
+
+
+func _on_cross_2_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cross=true
+
+
+func _on_escape_area_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		can_escape=true
+
+
+func _on_cross_1_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cross=false
+
+func _on_cross_2_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cross=false
+
+
+func _on_escape_area_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		can_escape=false

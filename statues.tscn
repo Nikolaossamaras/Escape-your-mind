@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://bb7w06wito5kv"]
 
 [ext_resource type="Script" uid="uid://bkqdtdkgo26w7" path="res://scripts/statues.gd" id="1_54fvj"]
-[ext_resource type="Texture2D" uid="uid://c6rumoy71vi05" path="res://assets/note.png" id="1_jujl0"]
 [ext_resource type="Texture2D" uid="uid://btvrcep2n2rea" path="res://assets/bg.png" id="2_ohepx"]
+[ext_resource type="Texture2D" uid="uid://dwsmap26fp0q6" path="res://statues.png" id="3_ohepx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jujl0"]
 size = Vector2(102, 158)
@@ -17,7 +17,9 @@ texture = ExtResource("2_ohepx")
 
 [node name="statue1" type="Sprite2D" parent="."]
 position = Vector2(273, 246)
-texture = ExtResource("1_jujl0")
+texture = ExtResource("3_ohepx")
+region_enabled = true
+region_rect = Rect2(43.190964, 295.33325, 146.53743, 179.54282)
 
 [node name="area1" type="Area2D" parent="statue1"]
 position = Vector2(1, 4)
@@ -27,7 +29,9 @@ shape = SubResource("RectangleShape2D_jujl0")
 
 [node name="statue2" type="Sprite2D" parent="."]
 position = Vector2(927, 235)
-texture = ExtResource("1_jujl0")
+texture = ExtResource("3_ohepx")
+region_enabled = true
+region_rect = Rect2(47.008484, 290.33496, 151.23969, 179.39499)
 
 [node name="area2" type="Area2D" parent="statue2"]
 position = Vector2(1, 4)
@@ -37,7 +41,9 @@ shape = SubResource("RectangleShape2D_jujl0")
 
 [node name="statue3" type="Sprite2D" parent="."]
 position = Vector2(610, 234)
-texture = ExtResource("1_jujl0")
+texture = ExtResource("3_ohepx")
+region_enabled = true
+region_rect = Rect2(36.039764, 308.63495, 160.93005, 203.36505)
 
 [node name="area3" type="Area2D" parent="statue3"]
 position = Vector2(1, 4)

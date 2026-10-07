@@ -9,6 +9,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Global.statues_collected >=3:
+		if Input.is_action_just_pressed("action") and sta1:
+			get_tree().change_scene_to_file("res://statue_1_loc.tscn")
+		if Input.is_action_just_pressed("action") and sta2:
+			get_tree().change_scene_to_file("res://statue_2_loc.tscn")
+		if Input.is_action_just_pressed("action") and sta3:
+			get_tree().change_scene_to_file("res://statue_3_loc.tscn")
 	Global.cur_position_level1 = $Player.position
 	if chair_puzzle:
 		if Input.is_action_just_pressed("action"):
@@ -139,3 +146,32 @@ func _on_cabinet_room_3_body_exited(body: Node2D) -> void:
 func _on_cabinet_room_3_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		cab3=true
+
+var sta1 =false
+func _on_statue_loc_1_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		sta1=false
+
+
+func _on_statue_loc_1_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		sta1=true
+var sta2=false
+func _on_statue_loc_2_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		sta2=false
+
+
+func _on_statue_loc_2_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		sta2=true
+
+var sta3=false
+func _on_statue_loc_3_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		sta3=false
+
+
+func _on_statue_loc_3_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		sta3=true

@@ -1,0 +1,98 @@
+[gd_scene load_steps=6 format=3 uid="uid://bkmh0p0vqm3l7"]
+
+[ext_resource type="Script" uid="uid://d1fj2qrtgrepg" path="res://scripts/statue_3_loc.gd" id="1_npsu0"]
+[ext_resource type="Texture2D" uid="uid://dwsmap26fp0q6" path="res://assets/statues.png" id="2_fgfpc"]
+[ext_resource type="Script" uid="uid://cu27pcrb0jkxf" path="res://scripts/pos.gd" id="3_w0mom"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b8bxi"]
+size = Vector2(134.5, 130.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2rt3"]
+size = Vector2(382.5, 186)
+
+[node name="statue_3_loc" type="Node2D"]
+script = ExtResource("1_npsu0")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(570, 304)
+scale = Vector2(4, 3)
+texture = ExtResource("2_fgfpc")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 259.32617)
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -311.0
+offset_top = -181.99998
+offset_right = -221.7143
+offset_bottom = -130.85713
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(7, 7)
+metadata/_edit_use_anchors_ = true
+
+[node name="statue_text" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "it goes here"
+metadata/_edit_use_anchors_ = true
+
+[node name="statue1" type="Sprite2D" parent="."]
+position = Vector2(213, 492)
+scale = Vector2(2, 2)
+texture = ExtResource("2_fgfpc")
+region_enabled = true
+region_rect = Rect2(0, 285.15234, 256, 226.84766)
+
+[node name="area1" type="Area2D" parent="statue1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue1/area1"]
+position = Vector2(-15.75, 13.75)
+shape = SubResource("RectangleShape2D_b8bxi")
+
+[node name="statue2" type="Sprite2D" parent="."]
+position = Vector2(1027, 444)
+scale = Vector2(2, 2)
+texture = ExtResource("2_fgfpc")
+region_enabled = true
+region_rect = Rect2(0, 298.6073, 256, 213.3927)
+
+[node name="area2" type="Area2D" parent="statue2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue2/area2"]
+position = Vector2(-15.75, 13.75)
+shape = SubResource("RectangleShape2D_b8bxi")
+
+[node name="statue3" type="Sprite2D" parent="."]
+position = Vector2(228, 162)
+scale = Vector2(2, 2)
+texture = ExtResource("2_fgfpc")
+region_enabled = true
+region_rect = Rect2(0, 289.63733, 256, 222.36267)
+
+[node name="area3" type="Area2D" parent="statue3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue3/area3"]
+position = Vector2(-15.75, 13.75)
+shape = SubResource("RectangleShape2D_b8bxi")
+
+[node name="pos" type="StaticBody2D" parent="."]
+script = ExtResource("3_w0mom")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pos"]
+position = Vector2(562.75, 348)
+shape = SubResource("RectangleShape2D_m2rt3")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="statue1/area1" to="." method="_on_area_1_body_entered"]
+[connection signal="body_entered" from="statue2/area2" to="." method="_on_area_2_body_entered"]
+[connection signal="body_entered" from="statue3/area3" to="." method="_on_area_3_body_entered"]

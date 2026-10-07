@@ -15,3 +15,4 @@ var cur_position_level1 = Vector2(765, 625)
 var devil_crest_puzzle_state = false
 
 var statues_collected = 0
+var statues_correct =0

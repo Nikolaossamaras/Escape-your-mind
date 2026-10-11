@@ -1,20 +1,73 @@
 extends Node2D
 
+@export var debug = false
+
+var nun = preload("res://characters/nun.tscn")
 var escape = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Global.spawnnun4:
+		Global.spawnnun4=false
+		spawn_nun($spawn2/CollisionShape2D, 0)
+	if Global.spawnnun3:
+		Global.spawnnun3=false
+		spawn_nun($spawn3/CollisionShape2D, 2)
+	if Global.spawnnun5:
+		Global.spawnnun5=false
+		get_tree().change_scene_to_file("res://boo.tscn")
+	if Global.spawnnun2:
+		Global.spawnnun2=false
+		spawn_nun($spawn1/CollisionShape2D, 1)
 	if Global.cross_pressed>=2:
 		escape = true
 	if Global.statues_correct ==3:
 		Global.unlock_crest = true
 	else:
 		Global.unlock_crest = false
+	if Global.spawnnun1:
+		Global.spawnnun1 = false
+		spawn_nun($spawn1/CollisionShape2D, 1)
 	$Player.position = Global.cur_position_level1
 	print(Global.cur_position_level1)
 
+var spawn1 = false
+var spawn2 = false
+var spawn3 = false
 var can_escape = false
+
+@export var spawn_point_1: Node2D
+@export var spawn_point_2: Node2D
+@export var spawn_point_3: Node2D
+
+func spawn_nun(spawn_point: Node2D, dir: int) -> void:
+	if spawn_point == null:
+		push_warning("Spawn point not assigned")
+		return
+	var enemy = nun.instantiate()
+	enemy.direction = dir
+	add_child(enemy)
+	enemy.global_position = spawn_point.global_position
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("action"):
+		var chance = randf()
+
+		if chance < 0.25:
+			get_tree().change_scene_to_file("res://boo.tscn")
+	if spawn1:
+		spawn1 = false
+		spawn_nun($spawn1/CollisionShape2D, 1)  # UP
+	if spawn2:
+		spawn2 = false
+		spawn_nun($spawn2/CollisionShape2D, 0)  # DOWN
+	if spawn3:
+		spawn3 = false
+		spawn_nun($spawn3/CollisionShape2D, 2)  # LEFT
+	if debug:
+		if Input.is_action_just_pressed("back"):
+			spawn2 =true
+			spawn1=true
+			spawn3=true
 	if escape:
 		if Input.is_action_just_pressed("action") and can_escape:
 			get_tree().change_scene_to_file("res://win.tscn")

@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://dydj5hp32dfiy"]
+
+[ext_resource type="Texture2D" uid="uid://xtl05mo7l2hc" path="res://assets/escape_room_nun.png" id="1_yssw3"]
+
+[node name="jumpscare" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -2325.0
+offset_top = -2317.0
+offset_right = -2285.0
+offset_bottom = -2277.0
+scale = Vector2(150, 150)
+
+[node name="EscapeRoomNun" type="Sprite2D" parent="."]
+position = Vector2(565.00006, 325)
+scale = Vector2(15, 15)
+texture = ExtResource("1_yssw3")
+region_enabled = true
+region_rect = Rect2(70.447205, 106.868965, 51.31581, 46.183678)

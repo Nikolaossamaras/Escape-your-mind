@@ -1,0 +1,81 @@
+[gd_scene load_steps=7 format=3 uid="uid://fcxcxwt13v2k"]
+
+[ext_resource type="Script" uid="uid://s4fslgg3knpu" path="res://scripts/boo.gd" id="1_ao4oo"]
+[ext_resource type="Texture2D" uid="uid://xtl05mo7l2hc" path="res://assets/escape_room_nun.png" id="1_c8l44"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="3_i680w"]
+
+[sub_resource type="Animation" id="Animation_i680w"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(208, -537), Vector2(208, 661)]
+}
+
+[sub_resource type="Animation" id="Animation_faa31"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(208, -537)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e2018"]
+_data = {
+&"RESET": SubResource("Animation_faa31"),
+&"new_animation": SubResource("Animation_i680w")
+}
+
+[node name="boo" type="Node2D"]
+script = ExtResource("1_ao4oo")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -2325.0
+offset_top = -2317.0
+offset_right = -2285.0
+offset_bottom = -2277.0
+scale = Vector2(150, 150)
+
+[node name="EscapeRoomNun" type="Sprite2D" parent="."]
+position = Vector2(565.00006, 325)
+scale = Vector2(15, 15)
+texture = ExtResource("1_c8l44")
+region_enabled = true
+region_rect = Rect2(70.447205, 106.868965, 51.31581, 46.183678)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../booo")
+libraries = {
+&"": SubResource("AnimationLibrary_e2018")
+}
+autoplay = "new_animation"
+
+[node name="booo" type="Label" parent="."]
+offset_left = 208.0
+offset_top = -537.0
+offset_right = 982.0
+offset_bottom = -25.0
+rotation = -0.0034438372
+theme_override_colors/font_color = Color(1, 0.06666667, 0.4117647, 1)
+theme_override_constants/outline_size = 70
+theme_override_fonts/font = ExtResource("3_i680w")
+theme_override_font_sizes/font_size = 556
+text = "BOOO!!!!"
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

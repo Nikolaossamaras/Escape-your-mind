@@ -106,6 +106,11 @@ func _on_sumbit_pressed() -> void:
 			2:Global.Door2state="opened"
 			3:Global.Door3state="opened"
 			4:Global.Door4state="opened"
+		match door:
+			1:Global.spawnnun1 = true
+			2:Global.spawnnun2 = true
+			3:pass
+			4:Global.spawnnun5 = true
 		get_tree().change_scene_to_file("res://level_1.tscn")
 	else:
 		print("wrong")

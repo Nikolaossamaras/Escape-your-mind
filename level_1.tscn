@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b4w2um67g04o1"]
+[gd_scene load_steps=16 format=3 uid="uid://b4w2um67g04o1"]
 
 [ext_resource type="Texture2D" uid="uid://00c1mo6b6p07" path="res://assets/level1_map.png" id="1_3hls8"]
 [ext_resource type="Script" uid="uid://doy12g0ajqo50" path="res://scripts/level_1.gd" id="1_j7kpp"]
@@ -28,8 +28,12 @@ size = Vector2(37, 39)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rr72"]
 size = Vector2(145, 152.75)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sof0w"]
+size = Vector2(120, 84)
+
 [node name="Level1" type="Node2D"]
 script = ExtResource("1_j7kpp")
+debug = true
 
 [node name="Level1Map" type="Sprite2D" parent="."]
 position = Vector2(445.00003, 317)
@@ -178,6 +182,28 @@ polygon = PackedVector2Array(20, 83, 359, 85, 359, 98, 361, 98, 362, 85, 537, 84
 position = Vector2(132.5, 236.625)
 shape = SubResource("RectangleShape2D_5rr72")
 debug_color = Color(0.8279601, 0.3780421, 0.32193235, 0.41960785)
+
+[node name="spawn1" type="Area2D" parent="."]
+position = Vector2(575, 568)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawn1"]
+position = Vector2(-127, 38)
+shape = SubResource("RectangleShape2D_sof0w")
+
+[node name="spawn2" type="Area2D" parent="."]
+position = Vector2(577, 95)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawn2"]
+position = Vector2(-166, 41)
+shape = SubResource("RectangleShape2D_sof0w")
+
+[node name="spawn3" type="Area2D" parent="."]
+position = Vector2(789.00006, 471.00006)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawn3"]
+position = Vector2(-127, 38)
+shape = SubResource("RectangleShape2D_sof0w")
 
 [connection signal="body_entered" from="interaction_areas2/escape_area" to="." method="_on_escape_area_body_entered"]
 [connection signal="body_exited" from="interaction_areas2/escape_area" to="." method="_on_escape_area_body_exited"]

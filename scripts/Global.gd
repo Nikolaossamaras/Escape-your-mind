@@ -5,6 +5,13 @@ var intrDoor2 = false
 var intrDoor3 = false
 var intrDoor4 = false
 
+var spawnnun1=false
+var spawnnun2 =  false
+var spawnnun3=false
+var spawnnun4=false
+var spawnnun5 = false
+
+
 var Door1state = "closed"
 var Door2state = "closed"
 var Door3state = "closed"

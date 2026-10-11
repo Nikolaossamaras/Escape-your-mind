@@ -1,3 +1,17 @@
-[gd_scene format=3 uid="uid://dgef1l2k8t5w2"]
+[gd_scene load_steps=2 format=3 uid="uid://dgef1l2k8t5w2"]
+
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="1_o5qli"]
 
 [node name="main" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 45.0
+offset_right = 947.0
+offset_bottom = 281.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = ExtResource("1_o5qli")
+theme_override_font_sizes/font_size = 200
+text = "Escape your Mind"

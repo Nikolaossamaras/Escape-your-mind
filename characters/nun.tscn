@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://cfyth1m77dcku"]
+
+[ext_resource type="Texture2D" uid="uid://xtl05mo7l2hc" path="res://assets/escape_room_nun.png" id="1_xvxff"]
+[ext_resource type="Script" uid="uid://bhsl5wny1238d" path="res://scripts/nun.gd" id="2_qe2vi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvxff"]
+atlas = ExtResource("1_xvxff")
+region = Rect2(0, 0, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qe2vi"]
+atlas = ExtResource("1_xvxff")
+region = Rect2(0, 256, 128, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8yf01"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvxff")
+}],
+"loop": false,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qe2vi")
+}],
+"loop": false,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wuqup"]
+radius = 15.0
+height = 74.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qe2vi"]
+radius = 30.0
+height = 88.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j5ck2"]
+radius = 53.009434
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("2_qe2vi")
+
+[node name="life" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8yf01")
+animation = &"down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 16)
+shape = SubResource("CapsuleShape2D_wuqup")
+debug_color = Color(0.97791487, 0.15013555, 0, 0.41960785)
+
+[node name="death" type="Area2D" parent="."]
+position = Vector2(32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="death"]
+shape = SubResource("CapsuleShape2D_qe2vi")
+debug_color = Color(0.39731503, 0.48776567, 0.95015794, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(32, 16)
+shape = SubResource("CircleShape2D_j5ck2")
+
+[connection signal="timeout" from="life" to="." method="_on_life_timeout"]
+[connection signal="body_entered" from="death" to="." method="_on_death_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 		$statue1.visible=false
 		$statue3.visible=false
 	if Input.is_action_just_pressed("back"):
-		get_tree().change_scene_to_file("res://level_1.tscn")
+		get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 	if Input.is_action_just_pressed("left_click") and  hovered_area:
 		dragged_piece = hovered_area.get_parent()
 		drag_offset = dragged_piece.global_position - get_global_mouse_position()

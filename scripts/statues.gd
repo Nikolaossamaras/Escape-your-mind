@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("back"):
-		get_tree().change_scene_to_file("res://level_1.tscn")
+		get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 	if Input.is_action_just_pressed("left_click") and  hovered_area:
 		Global.statues_collected+=1
 		hovered_area.get_parent().visible = false

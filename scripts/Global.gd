@@ -5,12 +5,11 @@ var intrDoor2 = false
 var intrDoor3 = false
 var intrDoor4 = false
 
-var spawnnun1=false
-var spawnnun2 =  false
-var spawnnun3=false
-var spawnnun4=false
+var spawnnun1 = false
+var spawnnun2 = false
+var spawnnun3 = false
+var spawnnun4 = false
 var spawnnun5 = false
-
 
 var Door1state = "closed"
 var Door2state = "closed"
@@ -22,7 +21,69 @@ var cur_position_level1 = Vector2(765, 625)
 var devil_crest_puzzle_state = false
 
 var statues_collected = 0
-var statues_correct =0
+var statues_correct = 0
 var unlock_crest = false
 
-var cross_pressed=0
+var cross_pressed = 0
+
+var music_player: AudioStreamPlayer
+
+var music_volume := 0.5 # 0.0 to 1.0
+var sfx_volume := 0.5   # 0.0 to 1.0
+
+
+func _ready() -> void:
+	pass
+
+
+func _process(_delta: float) -> void:
+	# Clamp so the value can never leave 0..1, no matter who changes it
+	music_volume = clampf(music_volume, 0.0, 1.0)
+	sfx_volume = clampf(sfx_volume, 0.0, 1.0)
+
+	if music_player:
+		music_player.volume_db = linear_to_db(music_volume)
+	for p in get_tree().get_nodes_in_group("sfx"):
+		p.volume_db = linear_to_db(sfx_volume)
+
+
+func play_music(path: String) -> void:
+	if music_player and music_player.playing:
+		return # don't restart if already playing
+	var stream = load(path)
+	if stream == null:
+		push_warning("Could not load audio: " + path)
+		return
+	stream.loop = true
+	if music_player == null:
+		music_player = AudioStreamPlayer.new()
+		add_child(music_player)
+	music_player.stream = stream
+	music_player.volume_db = linear_to_db(music_volume)
+	music_player.play()
+
+var play =true
+func play_sound(path: String) -> AudioStreamPlayer:
+	# Is this exact sound already playing? If so, leave it alone and let it finish.
+	for p in get_tree().get_nodes_in_group("sfx"):
+		if p.has_meta("sfx_path") and p.get_meta("sfx_path") == path and p.playing:
+			return p
+
+	var stream = load(path)
+	if stream == null:
+		push_warning("Could not load audio: " + path)
+		return null
+
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = linear_to_db(sfx_volume)
+	player.set_meta("sfx_path", path)
+	player.add_to_group("sfx") # so _process keeps its volume updated
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+	return player
+		
+
+		
+	

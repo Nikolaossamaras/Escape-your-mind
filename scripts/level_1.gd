@@ -40,9 +40,12 @@ var can_escape = false
 @export var spawn_point_3: Node2D
 
 func spawn_nun(spawn_point: Node2D, dir: int) -> void:
+	
 	if spawn_point == null:
 		push_warning("Spawn point not assigned")
 		return
+	else:
+		Global.play_sound("res://assets/music/sfx/spawn.mp3")
 	var enemy = nun.instantiate()
 	enemy.direction = dir
 	add_child(enemy)
@@ -53,7 +56,7 @@ func _process(delta: float) -> void:
 		var chance = randf()
 
 		if chance < 0.25:
-			get_tree().change_scene_to_file("res://boo.tscn")
+			get_tree().change_scene_to_file("res://scenes/boo.tscn")
 	if spawn1:
 		spawn1 = false
 		spawn_nun($spawn1/CollisionShape2D, 1)  # UP
@@ -70,21 +73,21 @@ func _process(delta: float) -> void:
 			spawn3=true
 	if escape:
 		if Input.is_action_just_pressed("action") and can_escape:
-			get_tree().change_scene_to_file("res://win.tscn")
+			get_tree().change_scene_to_file("res://scenes/win.tscn")
 	if Global.unlock_crest:
 		if Input.is_action_just_pressed("action") and cross:
-			get_tree().change_scene_to_file("res://touch_cross_1.tscn")
+			get_tree().change_scene_to_file("res://scenes/touch_cross_1.tscn")
 	if Global.statues_collected >=3:
 		if Input.is_action_just_pressed("action") and sta1:
-			get_tree().change_scene_to_file("res://statue_1_loc.tscn")
+			get_tree().change_scene_to_file("res://scenes/statue_1_loc.tscn")
 		if Input.is_action_just_pressed("action") and sta2:
-			get_tree().change_scene_to_file("res://statue_2_loc.tscn")
+			get_tree().change_scene_to_file("res://scenes/statue_2_loc.tscn")
 		if Input.is_action_just_pressed("action") and sta3:
-			get_tree().change_scene_to_file("res://statue_3_loc.tscn")
+			get_tree().change_scene_to_file("res://scenes/statue_3_loc.tscn")
 	Global.cur_position_level1 = $Player.position
 	if chair_puzzle:
 		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://table_puzzle.tscn")
+			get_tree().change_scene_to_file("res://scenes/table_puzzle.tscn")
 	if picture1:
 		if Input.is_action_just_pressed("action"):
 			get_tree().change_scene_to_file("res://scenes/pic_1.tscn")
@@ -103,13 +106,13 @@ func _process(delta: float) -> void:
 
 	if cabinet1:
 		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://book_puzzle.tscn")
+			get_tree().change_scene_to_file("res://scenes/book_puzzle.tscn")
 	if Input.is_action_pressed("q"):
-		get_tree().change_scene_to_file("res://note_puzzle.tscn")
+		get_tree().change_scene_to_file("res://scenes/note_puzzle.tscn")
 	if Input.is_action_just_pressed("action") and cab2:
-		get_tree().change_scene_to_file("res://devil_crest_puzzle.tscn")
+		get_tree().change_scene_to_file("res://scenes/devil_crest_puzzle.tscn")
 	if Input.is_action_just_pressed("action") and cab3 and Global.devil_crest_puzzle_state:
-		get_tree().change_scene_to_file("res://statues.tscn")
+		get_tree().change_scene_to_file("res://scenes/table_puzzle.tscn")
 
 
 var cabinet1= false

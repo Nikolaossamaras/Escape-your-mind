@@ -36,12 +36,13 @@ func _process(delta: float) -> void:
 		$pieces_place/piece6.visible = false
 		
 	if Input.is_action_just_pressed("reset"):
-		get_tree().change_scene_to_file("res://table_puzzle.tscn")
+		get_tree().change_scene_to_file("res://scenes/table_puzzle.tscn")
 	if Input.is_action_just_pressed("left_click") and hovered_area:
 		dragged_piece = hovered_area.get_parent()
 		drag_offset = dragged_piece.global_position - get_global_mouse_position()
 
 	if Input.is_action_just_released("left_click"):
+		Global.play_sound("res://assets/music/sfx/chair.mp3")
 		dragged_piece = null
 
 	if dragged_piece:
@@ -118,4 +119,4 @@ func _on_area_6_body_exited(body: Node2D) -> void:
 
 
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://level_1.tscn")
+	get_tree().change_scene_to_file("res://scenes/level_1.tscn")

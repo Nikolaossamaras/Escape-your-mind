@@ -23,11 +23,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
-		get_tree().change_scene_to_file("res://devil_crest_puzzle.tscn")
+		get_tree().change_scene_to_file("res://scenes/devil_crest_puzzle.tscn")
 	if correct == 6:
 		print("all correct")
 		Global.devil_crest_puzzle_state = true		
 		$correct.visible=true
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
 		$to_next_scene.start()
 		correct =0
 	if Input.is_action_just_pressed("left_click") and  hovered_area:
@@ -36,6 +37,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("action") and  hovered_area:
 		$backSkull.visible=true
 		$Timer.start()
+		if hovered_area.get_parent() != null:
+			Global.play_sound("res://assets/music/sfx/creak.mp3") #replace
 		match hovered_area.get_parent().name:
 			"Skull1":$backSkull/Panel/Label.text="    !    "
 			"Skull2":$backSkull/Panel/Label.text="    B    "
@@ -50,7 +53,7 @@ func _process(delta: float) -> void:
 	if dragged_piece:
 		dragged_piece.global_position = get_global_mouse_position() + drag_offset
 	if Input.is_action_just_pressed("back"):
-		get_tree().change_scene_to_file("res://level_1.tscn")
+		get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 
 
@@ -151,4 +154,4 @@ func _on_area_6_body_exited(body: Node2D) -> void:
 
 
 func _on_to_next_scene_timeout() -> void:
-	get_tree().change_scene_to_file("res://level_1.tscn")
+	get_tree().change_scene_to_file("res://scenes/level_1.tscn")

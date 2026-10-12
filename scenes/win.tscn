@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://b4curmhjjnwqj"]
+
+[ext_resource type="Script" uid="uid://pddatrisqv8l" path="res://characters/win.gd" id="1_iiocm"]
+[ext_resource type="Texture2D" uid="uid://dwk3ih04t0owg" path="res://assets/bg_main.png" id="2_yxbqr"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="3_tylv2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hgi8f"]
+
+[node name="Win" type="Node2D"]
+script = ExtResource("1_iiocm")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(954, 519)
+zoom = Vector2(0.61, 0.645)
+
+[node name="BgMain" type="Sprite2D" parent="."]
+position = Vector2(954, 541)
+texture = ExtResource("2_yxbqr")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 521.0
+offset_top = 128.0
+offset_right = 1925.0
+offset_bottom = 1048.0
+theme_override_colors/font_color = Color(0, 0, 0, 0.5647059)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 0.43137255)
+theme_override_constants/outline_size = 100
+theme_override_fonts/font = ExtResource("3_tylv2")
+theme_override_font_sizes/font_size = 600
+text = "VICTORY"
+
+[node name="Button" type="Button" parent="."]
+offset_left = 641.0
+offset_top = 786.0
+offset_right = 1221.0
+offset_bottom = 978.0
+theme_override_colors/font_color = Color(0.9928414, 0.48911858, 0, 1)
+theme_override_constants/outline_size = 50
+theme_override_fonts/font = ExtResource("3_tylv2")
+theme_override_font_sizes/font_size = 200
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hgi8f")
+text = "BACK TO MENU"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

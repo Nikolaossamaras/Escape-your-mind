@@ -47,7 +47,7 @@ func _fit_darkness() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_pressed("back"):		
-		get_tree().change_scene_to_file("res://level_1.tscn")
+		get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 	_fit_darkness()
 
 	var mouse := get_global_mouse_position()

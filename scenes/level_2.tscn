@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://covd6ec3w11ap"]
+[gd_scene load_steps=13 format=3 uid="uid://covd6ec3w11ap"]
 
 [ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://assets/level2.png" id="1_3bmlt"]
+[ext_resource type="Script" uid="uid://boeb665p3tlaw" path="res://scripts/level_2.gd" id="1_eqxsl"]
 [ext_resource type="Texture2D" uid="uid://crat2cce0rv5w" path="res://assets/gray.png" id="1_pbc48"]
 [ext_resource type="PackedScene" uid="uid://ivqxo2qt1ub" path="res://characters/player.tscn" id="3_eqxsl"]
 
@@ -16,7 +17,20 @@ size = Vector2(38, 37)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wo48x"]
 size = Vector2(30, 66)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0kc7"]
+size = Vector2(36, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ne2mo"]
+size = Vector2(119, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvei"]
+size = Vector2(20, 148)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_que50"]
+size = Vector2(8.5737915, 24.30629)
+
 [node name="level2" type="Node2D"]
+script = ExtResource("1_eqxsl")
 
 [node name="bg" type="Sprite2D" parent="."]
 position = Vector2(602.75, 355.25)
@@ -100,3 +114,53 @@ position = Vector2(464, 62)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab3"]
 position = Vector2(369, 58)
 shape = SubResource("RectangleShape2D_wo48x")
+
+[node name="name1" type="Area2D" parent="interactions"]
+position = Vector2(664, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name1"]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_y0kc7")
+
+[node name="name2" type="Area2D" parent="interactions"]
+position = Vector2(664, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name2"]
+position = Vector2(90, -168)
+shape = SubResource("RectangleShape2D_y0kc7")
+
+[node name="name3" type="Area2D" parent="interactions"]
+position = Vector2(664, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name3"]
+position = Vector2(-134, -168)
+shape = SubResource("RectangleShape2D_y0kc7")
+
+[node name="name4" type="Area2D" parent="interactions"]
+position = Vector2(664, 608)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name4"]
+position = Vector2(-460, -88)
+shape = SubResource("RectangleShape2D_y0kc7")
+
+[node name="town" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/town"]
+position = Vector2(802.5, 211)
+shape = SubResource("RectangleShape2D_ne2mo")
+
+[node name="roses" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/roses"]
+position = Vector2(865, 530)
+shape = SubResource("RectangleShape2D_6cvei")
+debug_color = Color(0.6778225, 0.49974203, 0.21329537, 0.41960785)
+
+[node name="number" type="Area2D" parent="interactions"]
+position = Vector2(534, 323.00003)
+scale = Vector2(2.8046875, 2.5862746)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/number"]
+position = Vector2(115.172745, -4.806679)
+scale = Vector2(1.0000001, 1)
+shape = SubResource("RectangleShape2D_que50")

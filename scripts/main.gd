@@ -8,7 +8,11 @@ func _on_level_1_pressed() -> void:
 
 
 func _on_level_2_pressed() -> void:
-	pass # Replace with function body.
+	Global.Door5state ="closed"
+	Global.Door6state ="closed"
+	Global.Door7state ="closed"
+	Global.Door8state ="closed"
+	get_tree().change_scene_to_file("res://scenes/level_2.tscn")
 
 
 func _on_level_3_pressed() -> void:

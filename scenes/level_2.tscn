@@ -1,9 +1,14 @@
-[gd_scene load_steps=13 format=3 uid="uid://covd6ec3w11ap"]
+[gd_scene load_steps=18 format=3 uid="uid://covd6ec3w11ap"]
 
 [ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://assets/level2.png" id="1_3bmlt"]
 [ext_resource type="Script" uid="uid://boeb665p3tlaw" path="res://scripts/level_2.gd" id="1_eqxsl"]
 [ext_resource type="Texture2D" uid="uid://crat2cce0rv5w" path="res://assets/gray.png" id="1_pbc48"]
 [ext_resource type="PackedScene" uid="uid://ivqxo2qt1ub" path="res://characters/player.tscn" id="3_eqxsl"]
+[ext_resource type="PackedScene" uid="uid://b5ileapys2105" path="res://characters/door_1_level_2.tscn" id="5_b4j7a"]
+[ext_resource type="PackedScene" uid="uid://bne1iiys35ufu" path="res://characters/door_3_level_2.tscn" id="6_ne2mo"]
+[ext_resource type="PackedScene" uid="uid://ind56l887qtk" path="res://characters/door_2_level_2.tscn" id="6_wo48x"]
+[ext_resource type="PackedScene" uid="uid://dbxkkjqartckd" path="res://characters/door_4_level_2.tscn" id="7_6cvei"]
+[ext_resource type="PackedScene" uid="uid://cwmwai42in8bl" path="res://characters/finish.tscn" id="9_6cvei"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pbc48"]
 size = Vector2(34, 25)
@@ -164,3 +169,31 @@ scale = Vector2(2.8046875, 2.5862746)
 position = Vector2(115.172745, -4.806679)
 scale = Vector2(1.0000001, 1)
 shape = SubResource("RectangleShape2D_que50")
+
+[node name="door1_level2" parent="." instance=ExtResource("5_b4j7a")]
+position = Vector2(346, 467.99997)
+rotation = 1.5707964
+scale = Vector2(3.6905565, 3.6905565)
+
+[node name="door3_level2" parent="." instance=ExtResource("6_ne2mo")]
+position = Vector2(423.00003, 221)
+scale = Vector2(5.7000027, 3.849999)
+
+[node name="door4_level2" parent="." instance=ExtResource("7_6cvei")]
+position = Vector2(412, 408.96332)
+scale = Vector2(4.814677, 3.807335)
+
+[node name="door4_level1" parent="." instance=ExtResource("6_wo48x")]
+position = Vector2(351, 128)
+rotation = -1.5707964
+scale = Vector2(5.021739, 4.2)
+
+[node name="finish" parent="." instance=ExtResource("9_6cvei")]
+position = Vector2(188.30888, 468)
+rotation = 1.5707964
+scale = Vector2(3.8390002, 2.5772223)
+
+[connection signal="body_entered" from="interactions/cab4" to="." method="_on_cab_4_body_entered"]
+[connection signal="body_exited" from="interactions/cab4" to="." method="_on_cab_4_body_exited"]
+[connection signal="body_entered" from="interactions/roses" to="." method="_on_roses_body_entered"]
+[connection signal="body_exited" from="interactions/roses" to="." method="_on_roses_body_exited"]

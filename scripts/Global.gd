@@ -4,7 +4,11 @@ var intrDoor1 = false
 var intrDoor2 = false
 var intrDoor3 = false
 var intrDoor4 = false
-
+var intrDoor5 =false
+var intrDoor6 =false
+var intrDoor7 = false
+var intrDoor8 =false
+var cur_level = 0
 var spawnnun1 = false
 var spawnnun2 = false
 var spawnnun3 = false
@@ -15,15 +19,21 @@ var Door1state = "closed"
 var Door2state = "closed"
 var Door3state = "closed"
 var Door4state = "closed"
+var Door5state = "closed"
+var Door6state = "closed"
+var Door7state = "closed"
+var Door8state = "closed"
+
+
 
 var cur_position_level1 = Vector2(765, 625)
-
+var cur_position_level2 = Vector2(258, 595)
 var devil_crest_puzzle_state = false
 
 var statues_collected = 0
 var statues_correct = 0
 var unlock_crest = false
-
+var level2_com = true
 var cross_pressed = 0
 
 var music_player: AudioStreamPlayer

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ccp65rrt6nx72"]
+
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://assets/level2.png" id="1_sv6ls"]
+[ext_resource type="Script" uid="uid://7hgv5ohihll6" path="res://scripts/roses_hint.gd" id="1_vw21j"]
+
+[node name="roses_puizzle" type="Node2D"]
+script = ExtResource("1_vw21j")
+
+[node name="Level2" type="Sprite2D" parent="."]
+position = Vector2(579.4053, 327)
+scale = Vector2(4.510979, 2.8641734)
+texture = ExtResource("1_sv6ls")
+region_enabled = true
+region_rect = Rect2(511.93958, 0, 256.06042, 254.69826)

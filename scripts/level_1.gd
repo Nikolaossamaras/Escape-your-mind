@@ -6,6 +6,7 @@ var nun = preload("res://characters/nun.tscn")
 var escape = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.cur_level=1
 	if Global.spawnnun4:
 		Global.spawnnun4=false
 		spawn_nun($spawn2/CollisionShape2D, 0)

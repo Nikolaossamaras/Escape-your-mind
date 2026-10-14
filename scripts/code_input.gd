@@ -15,7 +15,11 @@ var door = 0
 var listOfCodes = {
 	1: "1379", #code for door1
 	2: "6327", #code for door2
-	4: "7374" #code for door4
+	4: "7374", #code for door4
+	5: "1111",
+	6: "1111",
+	7: "1111",
+	8: "1111"
 }
 var correct_code
 
@@ -38,6 +42,23 @@ func _ready():
 		Global.intrDoor4 = false
 		door = 4
 		print("test4")
+	elif Global.intrDoor5:
+		Global.intrDoor5=false
+		door = 5
+		print("test5")
+	elif Global.intrDoor6:
+		Global.intrDoor6=false
+		door = 6
+		print("test6")
+	elif Global.intrDoor7:
+		Global.intrDoor7=false
+		door = 7
+		print("test7")
+	elif Global.intrDoor8:
+		Global.intrDoor8=false
+		door = 8
+		print("test8")
+	
 
 	correct_code = listOfCodes[door]
 	print(correct_code)
@@ -116,12 +137,19 @@ func _on_sumbit_pressed() -> void:
 			2:Global.Door2state="opened"
 			3:Global.Door3state="opened"
 			4:Global.Door4state="opened"
+			5:Global.Door5state="opened"
+			6:Global.Door6state="opened"
+			7:Global.Door7state="opened"
+			8:Global.Door8state="opened"
 		match door:
 			1:Global.spawnnun1 = true
 			2:Global.spawnnun2 = true
 			3:pass
 			4:Global.spawnnun5 = true
-		get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+		if Global.cur_level == 1:
+			get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+		elif Global.cur_level == 2:
+			get_tree().change_scene_to_file("res://scenes/level_2.tscn")
 	else:
 		print("wrong")
 

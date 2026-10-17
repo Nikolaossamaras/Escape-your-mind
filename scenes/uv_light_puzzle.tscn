@@ -82,3 +82,61 @@ theme_override_colors/font_color = Color(0.25882354, 0.22745098, 0.31764707, 1)
 theme_override_fonts/font = ExtResource("2_hke2e")
 theme_override_font_sizes/font_size = 230
 text = "G=3"
+
+[node name="gen" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="gen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -234.0
+offset_top = -234.0
+offset_right = 223.0
+offset_bottom = 223.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="gen"]
+offset_left = 378.0
+offset_top = 109.0
+offset_right = 769.0
+offset_bottom = 201.0
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("2_hke2e")
+theme_override_font_sizes/font_size = 100
+text = "FIX THE GENERATOR"
+
+[node name="switch1" type="CheckButton" parent="gen"]
+offset_left = 378.0
+offset_top = 263.0
+offset_right = 490.0
+offset_bottom = 294.0
+text = "1 switch"
+
+[node name="switch2" type="CheckButton" parent="gen"]
+offset_left = 634.0
+offset_top = 262.0
+offset_right = 746.0
+offset_bottom = 293.0
+text = "2 switch"
+
+[node name="switch3" type="CheckButton" parent="gen"]
+offset_left = 381.0
+offset_top = 399.0
+offset_right = 493.0
+offset_bottom = 430.0
+text = "3 switch"
+
+[node name="switch4" type="CheckButton" parent="gen"]
+offset_left = 636.0
+offset_top = 396.0
+offset_right = 748.0
+offset_bottom = 427.0
+text = "4 switch"
+
+[connection signal="toggled" from="gen/switch1" to="." method="_on_switch_1_toggled"]
+[connection signal="toggled" from="gen/switch2" to="." method="_on_switch_2_toggled"]
+[connection signal="toggled" from="gen/switch3" to="." method="_on_switch_3_toggled"]
+[connection signal="toggled" from="gen/switch4" to="." method="_on_switch_4_toggled"]

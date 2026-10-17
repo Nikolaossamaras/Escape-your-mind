@@ -15,6 +15,11 @@ var spawnnun3 = false
 var spawnnun4 = false
 var spawnnun5 = false
 
+var intrcab3 = false
+var intrcab2 = false
+var cab2state ="closed"
+var cab3state ="closed"
+
 var Door1state = "closed"
 var Door2state = "closed"
 var Door3state = "closed"
@@ -33,7 +38,7 @@ var devil_crest_puzzle_state = false
 var statues_collected = 0
 var statues_correct = 0
 var unlock_crest = false
-var level2_com = true
+var level2_com = false
 var cross_pressed = 0
 
 var music_player: AudioStreamPlayer

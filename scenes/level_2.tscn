@@ -1,6 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://covd6ec3w11ap"]
+[gd_scene load_steps=19 format=3 uid="uid://covd6ec3w11ap"]
 
-[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://assets/level2.png" id="1_3bmlt"]
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_3bmlt"]
 [ext_resource type="Script" uid="uid://boeb665p3tlaw" path="res://scripts/level_2.gd" id="1_eqxsl"]
 [ext_resource type="Texture2D" uid="uid://crat2cce0rv5w" path="res://assets/gray.png" id="1_pbc48"]
 [ext_resource type="PackedScene" uid="uid://ivqxo2qt1ub" path="res://characters/player.tscn" id="3_eqxsl"]
@@ -13,14 +13,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pbc48"]
 size = Vector2(34, 25)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eqxsl"]
-size = Vector2(66, 24)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wo48x"]
+size = Vector2(30, 66)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4j7a"]
 size = Vector2(38, 37)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wo48x"]
-size = Vector2(30, 66)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eqxsl"]
+size = Vector2(66, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0kc7"]
 size = Vector2(36, 18)
@@ -33,6 +33,9 @@ size = Vector2(20, 148)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_que50"]
 size = Vector2(8.5737915, 24.30629)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hey2k"]
+size = Vector2(30, 286)
 
 [node name="level2" type="Node2D"]
 script = ExtResource("1_eqxsl")
@@ -91,11 +94,11 @@ shape = SubResource("RectangleShape2D_pbc48")
 debug_color = Color(0.9987348, 0.033078052, 7.70092e-07, 0.41960785)
 
 [node name="cab1" type="Area2D" parent="interactions"]
+position = Vector2(464, 62)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab1"]
-position = Vector2(467, 586)
-shape = SubResource("RectangleShape2D_eqxsl")
-debug_color = Color(0.72339886, 0.46917218, 0.25845376, 0.41960785)
+position = Vector2(369, 58)
+shape = SubResource("RectangleShape2D_wo48x")
 
 [node name="cab2" type="Area2D" parent="interactions"]
 position = Vector2(467, 586)
@@ -105,6 +108,13 @@ position = Vector2(52, -30)
 shape = SubResource("RectangleShape2D_b4j7a")
 debug_color = Color(0.65898937, 0.49857312, 0.3699097, 0.41960785)
 
+[node name="cab3" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab3"]
+position = Vector2(467, 586)
+shape = SubResource("RectangleShape2D_eqxsl")
+debug_color = Color(0.72339886, 0.46917218, 0.25845376, 0.41960785)
+
 [node name="cab4" type="Area2D" parent="interactions"]
 position = Vector2(664, 608)
 
@@ -112,13 +122,6 @@ position = Vector2(664, 608)
 position = Vector2(52, -30)
 shape = SubResource("RectangleShape2D_b4j7a")
 debug_color = Color(0.65898937, 0.49857312, 0.3699097, 0.41960785)
-
-[node name="cab3" type="Area2D" parent="interactions"]
-position = Vector2(464, 62)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab3"]
-position = Vector2(369, 58)
-shape = SubResource("RectangleShape2D_wo48x")
 
 [node name="name1" type="Area2D" parent="interactions"]
 position = Vector2(664, 608)
@@ -170,6 +173,12 @@ position = Vector2(115.172745, -4.806679)
 scale = Vector2(1.0000001, 1)
 shape = SubResource("RectangleShape2D_que50")
 
+[node name="uv_light" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/uv_light"]
+position = Vector2(203, 212)
+shape = SubResource("RectangleShape2D_hey2k")
+
 [node name="door1_level2" parent="." instance=ExtResource("5_b4j7a")]
 position = Vector2(346, 467.99997)
 rotation = 1.5707964
@@ -189,11 +198,21 @@ rotation = -1.5707964
 scale = Vector2(5.021739, 4.2)
 
 [node name="finish" parent="." instance=ExtResource("9_6cvei")]
-position = Vector2(188.30888, 468)
+position = Vector2(188.30888, 461)
 rotation = 1.5707964
 scale = Vector2(3.8390002, 2.5772223)
 
+[connection signal="body_entered" from="interactions/cab2" to="." method="_on_cab_2_body_entered"]
+[connection signal="body_exited" from="interactions/cab2" to="." method="_on_cab_2_body_exited"]
 [connection signal="body_entered" from="interactions/cab4" to="." method="_on_cab_4_body_entered"]
 [connection signal="body_exited" from="interactions/cab4" to="." method="_on_cab_4_body_exited"]
+[connection signal="body_entered" from="interactions/name1" to="." method="_on_name_1_body_entered"]
+[connection signal="body_exited" from="interactions/name1" to="." method="_on_name_1_body_exited"]
+[connection signal="body_entered" from="interactions/name2" to="." method="_on_name_2_body_entered"]
+[connection signal="body_exited" from="interactions/name2" to="." method="_on_name_2_body_exited"]
+[connection signal="body_entered" from="interactions/name3" to="." method="_on_name_3_body_entered"]
+[connection signal="body_exited" from="interactions/name3" to="." method="_on_name_3_body_exited"]
+[connection signal="body_entered" from="interactions/name4" to="." method="_on_name_4_body_entered"]
+[connection signal="body_exited" from="interactions/name4" to="." method="_on_name_4_body_exited"]
 [connection signal="body_entered" from="interactions/roses" to="." method="_on_roses_body_entered"]
 [connection signal="body_exited" from="interactions/roses" to="." method="_on_roses_body_exited"]

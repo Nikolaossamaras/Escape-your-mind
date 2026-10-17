@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://ccp65rrt6nx72"]
 
-[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://assets/level2.png" id="1_sv6ls"]
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_sv6ls"]
 [ext_resource type="Script" uid="uid://7hgv5ohihll6" path="res://scripts/roses_hint.gd" id="1_vw21j"]
 
 [node name="roses_puizzle" type="Node2D"]

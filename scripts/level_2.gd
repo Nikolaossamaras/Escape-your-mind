@@ -7,12 +7,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	Global.cur_position_level2 = $Player.position
 	if Input.is_action_just_pressed("action") and cab4:
-		print("tp")
 		get_tree().change_scene_to_file("res://scenes/roses_hint.tscn")
 	if Input.is_action_just_pressed("action") and roses:
-		print("tp")
 		get_tree().change_scene_to_file("res://scenes/roses_puizzle.tscn")
-
+	if Input.is_action_just_pressed("action") and cab2:
+		Global.intrcab2 = true
+		get_tree().change_scene_to_file("res://characters/code_input.tscn")
+	if Input.is_action_just_pressed("action"):
+		match cur_name:
+			1:get_tree().change_scene_to_file("res://scenes/name1.tscn")
+			2:get_tree().change_scene_to_file("res://scenes/name1.tscn")
+			3:get_tree().change_scene_to_file("res://scenes/name1.tscn")
+			4:get_tree().change_scene_to_file("res://scenes/name1.tscn")
+			
 var cab4=false
 func _on_cab_4_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
@@ -23,6 +30,9 @@ func _on_cab_4_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		cab4=false
 
+
+
+
 var  roses = false
 func _on_roses_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
@@ -31,3 +41,52 @@ func _on_roses_body_entered(body: Node2D) -> void:
 func _on_roses_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		roses = false
+
+var cab2 = false
+func _on_cab_2_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab2 = true
+
+
+func _on_cab_2_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab2 = false
+
+var cur_name = null
+func _on_name_1_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =1
+
+
+func _on_name_1_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =null
+
+
+func _on_name_2_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =2
+
+
+
+func _on_name_2_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =null
+
+
+func _on_name_3_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =null
+
+func _on_name_3_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =3
+
+
+func _on_name_4_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =4
+
+func _on_name_4_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_name =null

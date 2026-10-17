@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://bptl5ihu88hfk"]
+
+[ext_resource type="Script" uid="uid://7hgv5ohihll6" path="res://scripts/roses_hint.gd" id="1_o86vw"]
+[ext_resource type="Texture2D" uid="uid://doa75b7a2y4db" path="res://assets/bg_bricks.png" id="1_u1mfb"]
+[ext_resource type="Texture2D" uid="uid://c05rkltildwpb" path="res://assets/names_level2.png" id="2_o86vw"]
+
+[node name="name3" type="Node2D"]
+script = ExtResource("1_o86vw")
+
+[node name="BgBricks" type="Sprite2D" parent="."]
+position = Vector2(1008.90814, 510.45313)
+scale = Vector2(2.6521084, 2.5585938)
+texture = ExtResource("1_u1mfb")
+region_enabled = true
+region_rect = Rect2(0, 0, 106.6779, 112.87615)
+
+[node name="BgBricks2" type="Sprite2D" parent="."]
+position = Vector2(1025.0001, 184)
+scale = Vector2(2.6521084, 2.5585938)
+texture = ExtResource("1_u1mfb")
+region_enabled = true
+region_rect = Rect2(1.5537109, 103.619415, 150.4133, 152.0662)
+
+[node name="BgBricks3" type="Sprite2D" parent="."]
+position = Vector2(94, 330)
+rotation = -3.1403646
+scale = Vector2(2.6521084, 2.5585938)
+texture = ExtResource("1_u1mfb")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(151.96701, -2.9922066, 105.78516, 258.67783)
+
+[node name="NamesLevel2" type="Sprite2D" parent="."]
+position = Vector2(548, 324)
+scale = Vector2(2.5511813, 2.551181)
+texture = ExtResource("2_o86vw")
+region_enabled = true
+region_rect = Rect2(0, 255.18918, 255.78743, 256.1995)

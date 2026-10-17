@@ -16,10 +16,12 @@ var listOfCodes = {
 	1: "1379", #code for door1
 	2: "6327", #code for door2
 	4: "7374", #code for door4
-	5: "1111",
+	5: "1039",
 	6: "1111",
 	7: "1111",
-	8: "1111"
+	8: "1111",
+	9: "3142",
+	10:"1111"
 }
 var correct_code
 
@@ -30,6 +32,10 @@ func _physics_process(delta: float) -> void:
 	char4L.text=str(char4)
 
 func _ready():
+	if Global.intrcab3:
+		Global.intrcab3=false
+		door=10
+		print("test10")
 	if Global.intrDoor1:
 		Global.intrDoor1 = false
 		door = 1
@@ -58,7 +64,10 @@ func _ready():
 		Global.intrDoor8=false
 		door = 8
 		print("test8")
-	
+	if Global.intrcab2:
+		Global.intrcab2=false
+		door=9
+		print("test8")
 
 	correct_code = listOfCodes[door]
 	print(correct_code)
@@ -141,18 +150,29 @@ func _on_sumbit_pressed() -> void:
 			6:Global.Door6state="opened"
 			7:Global.Door7state="opened"
 			8:Global.Door8state="opened"
+			9:Global.cab2state="opened"
+			10:Global.cab3state="opened"
 		match door:
 			1:Global.spawnnun1 = true
 			2:Global.spawnnun2 = true
 			3:pass
 			4:Global.spawnnun5 = true
-		if Global.cur_level == 1:
-			get_tree().change_scene_to_file("res://scenes/level_1.tscn")
-		elif Global.cur_level == 2:
-			get_tree().change_scene_to_file("res://scenes/level_2.tscn")
-	else:
-		print("wrong")
+			
+	if door == 9 or door == 10:
+		if door == 9 and Global.cab2state == "opened": 
+			Global.cab2state = "closed"
+			get_tree().change_scene_to_file("res://cab_2_puzzle.tscn")
+		else: 
+			Global.cab3state = "closed"
+			get_tree().change_scene_to_file("res://cab_2_puzzle.tscn")
+		return
+
+	match Global.cur_level:
+		1: get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+		2: get_tree().change_scene_to_file("res://scenes/level_2.tscn")
 
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+	match Global.cur_level:
+		1: get_tree().change_scene_to_file("res://scenes/level_1.tscn")
+		2: get_tree().change_scene_to_file("res://scenes/level_2.tscn")

@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3 uid="uid://bns06dwdahwvx"]
+
+[ext_resource type="Script" uid="uid://cdsm7wmtapb73" path="res://cab_2_puzzle.gd" id="1_5w2nf"]
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://assets/level2.png" id="1_s8pjv"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="2_t0fvh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t0fvh"]
+
+[node name="cab2_puzzle" type="Node2D"]
+script = ExtResource("1_5w2nf")
+
+[node name="Level2" type="Sprite2D" parent="."]
+position = Vector2(577, 331.00003)
+scale = Vector2(3.754464, 3.7544641)
+texture = ExtResource("1_s8pjv")
+region_enabled = true
+region_rect = Rect2(70.33184, 283.84576, 112.947945, 195.30173)
+
+[node name="text" type="Label" parent="."]
+offset_left = 418.0
+offset_top = 14.0
+offset_right = 1345.0
+offset_bottom = 478.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/line_spacing = 15
+theme_override_constants/paragraph_spacing = 7
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_t0fvh")
+theme_override_font_sizes/font_size = 50
+text = "It was a bright night when 
+Em 1ly , went out for a 
+walk with her dog Plut0.
+Pluto was a GooD doggy
+but that night he wasn't
+listening to emily."
+
+[node name="next" type="Button" parent="."]
+offset_left = 694.0
+offset_top = 472.0
+offset_right = 761.0
+offset_bottom = 716.0
+theme_override_colors/font_color = Color(0.65032196, 0, 0.24994469, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_t0fvh")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_t0fvh")
+text = "--)"
+
+[node name="previous" type="Button" parent="."]
+offset_left = 386.0
+offset_top = 472.0
+offset_right = 453.0
+offset_bottom = 716.0
+theme_override_colors/font_color = Color(0.65032196, 0, 0.24994469, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_t0fvh")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_t0fvh")
+text = "(--"

@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3 uid="uid://cvkmggnx7x3ri"]
+
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_n8bit"]
+[ext_resource type="Script" uid="uid://b0manme56cal3" path="res://scenes/uv_light_puzzle.gd" id="1_s4why"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="2_hke2e"]
+[ext_resource type="Shader" uid="uid://bm2sae4r5mxwx" path="res://shaders/darkness.gdshader" id="3_m5b15"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8exnb"]
+resource_local_to_scene = true
+shader = ExtResource("3_m5b15")
+shader_parameter/light_pos = Vector2(0, 0)
+shader_parameter/light_radius = 90.0
+shader_parameter/softness = 0.7
+shader_parameter/darkness = 0.97
+shader_parameter/strength = 0.0
+
+[node name="uv_light_puzzle" type="Node2D"]
+script = ExtResource("1_s4why")
+
+[node name="Level2" type="Sprite2D" parent="."]
+position = Vector2(574, 329.5)
+scale = Vector2(4.5078125, 3)
+texture = ExtResource("1_n8bit")
+region_enabled = true
+region_rect = Rect2(0, 511.9085, 256.19476, 257.93555)
+
+[node name="fit" type="ColorRect" parent="."]
+offset_left = 0.5
+offset_top = 138.0
+offset_right = 1142.5
+offset_bottom = 534.0
+color = Color(0.28627452, 0.12156863, 0.57254905, 1)
+
+[node name="Darkness" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_8exnb")
+use_parent_material = true
+offset_left = -7.0
+offset_top = -6.0
+offset_right = 1147.0
+offset_bottom = 646.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8235294)
+
+[node name="text" type="Node" parent="."]
+
+[node name="text1" type="Label" parent="text"]
+offset_left = 15.0
+offset_top = 167.0
+offset_right = 154.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(0.25882354, 0.22745098, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("2_hke2e")
+theme_override_font_sizes/font_size = 230
+text = "1=*"
+
+[node name="text2" type="Label" parent="text"]
+offset_left = 304.0
+offset_top = 315.0
+offset_right = 479.0
+offset_bottom = 528.0
+theme_override_colors/font_color = Color(0.25882354, 0.22745098, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("2_hke2e")
+theme_override_font_sizes/font_size = 230
+text = "2=F"
+
+[node name="text3" type="Label" parent="text"]
+offset_left = 691.0
+offset_top = 159.0
+offset_right = 827.0
+offset_bottom = 372.0
+theme_override_colors/font_color = Color(0.25882354, 0.22745098, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("2_hke2e")
+theme_override_font_sizes/font_size = 230
+text = "!=3"
+
+[node name="text4" type="Label" parent="text"]
+offset_left = 922.0
+offset_top = 297.0
+offset_right = 1099.0
+offset_bottom = 510.0
+theme_override_colors/font_color = Color(0.25882354, 0.22745098, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("2_hke2e")
+theme_override_font_sizes/font_size = 230
+text = "G=3"

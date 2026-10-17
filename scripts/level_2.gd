@@ -16,9 +16,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("action"):
 		match cur_name:
 			1:get_tree().change_scene_to_file("res://scenes/name1.tscn")
-			2:get_tree().change_scene_to_file("res://scenes/name1.tscn")
-			3:get_tree().change_scene_to_file("res://scenes/name1.tscn")
-			4:get_tree().change_scene_to_file("res://scenes/name1.tscn")
+			2:get_tree().change_scene_to_file("res://scenes/name_2.tscn")
+			3:get_tree().change_scene_to_file("res://scenes/name_3.tscn")
+			4:get_tree().change_scene_to_file("res://scenes/name_4.tscn")
 			
 var cab4=false
 func _on_cab_4_body_entered(body: Node2D) -> void:

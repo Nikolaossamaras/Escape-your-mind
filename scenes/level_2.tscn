@@ -216,3 +216,5 @@ scale = Vector2(3.8390002, 2.5772223)
 [connection signal="body_exited" from="interactions/name4" to="." method="_on_name_4_body_exited"]
 [connection signal="body_entered" from="interactions/roses" to="." method="_on_roses_body_entered"]
 [connection signal="body_exited" from="interactions/roses" to="." method="_on_roses_body_exited"]
+[connection signal="body_entered" from="interactions/uv_light" to="." method="_on_uv_light_body_entered"]
+[connection signal="body_exited" from="interactions/uv_light" to="." method="_on_uv_light_body_exited"]

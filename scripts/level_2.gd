@@ -19,6 +19,8 @@ func _process(delta: float) -> void:
 			2:get_tree().change_scene_to_file("res://scenes/name_2.tscn")
 			3:get_tree().change_scene_to_file("res://scenes/name_3.tscn")
 			4:get_tree().change_scene_to_file("res://scenes/name_4.tscn")
+	if Input.is_action_just_pressed("action") and uv_light:
+		get_tree().change_scene_to_file("res://scenes/uv_light_puzzle.tscn")		
 			
 var cab4=false
 func _on_cab_4_body_entered(body: Node2D) -> void:
@@ -90,3 +92,13 @@ func _on_name_4_body_entered(body: Node2D) -> void:
 func _on_name_4_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		cur_name =null
+
+var uv_light = false
+func _on_uv_light_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		uv_light = true
+
+
+func _on_uv_light_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		uv_light = false

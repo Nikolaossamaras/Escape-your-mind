@@ -29,6 +29,20 @@ var Door6state = "closed"
 var Door7state = "closed"
 var Door8state = "closed"
 
+var cur_statue = null
+var cur_correct_statues_level2 =0
+var statues_place_2 = 0 
+
+var statue1_entered_level2 = false
+var statue2_entered_level2 = false
+var statue3_entered_level2 = false
+var statue4_entered_level2 = false
+var statue_scene_that_the_statue_disapearead_statue1 = 0
+var statue_scene_that_the_statue_disapearead_statue2 = 0
+var statue_scene_that_the_statue_disapearead_statue3 = 0
+var statue_scene_that_the_statue_disapearead_statue4 = 0
+
+var collected_statues_level2_all = false
 
 
 var cur_position_level1 = Vector2(765, 625)

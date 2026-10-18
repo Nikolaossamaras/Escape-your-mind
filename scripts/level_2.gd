@@ -5,7 +5,27 @@ func _ready() -> void:
 	Global.cur_level=2
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("action")and Global.collected_statues_level2_all:
+		if cur_statue != null:
+			match cur_statue:
+				1:Global.cur_statue = 1
+				2:Global.cur_statue = 2
+				3:Global.cur_statue = 3
+				4:Global.cur_statue = 4
+			get_tree().change_scene_to_file("res://scenes/statue_place_level_2.tscn")
+		else:
+			print("you haven't entered a statue_position area")
+	if Input.is_action_just_pressed("action")and cab3:
+		Global.intrcab3 = true
+		get_tree().change_scene_to_file("res://characters/code_input.tscn")
 	Global.cur_position_level2 = $Player.position
+	if Input.is_action_just_pressed("action")and gap_fill:
+		get_tree().change_scene_to_file("res://scenes/gap_filling_puz.tscn")
+	if Input.is_action_just_pressed("action")and map:
+		get_tree().change_scene_to_file("res://scenes/map_level.tscn")
+	if Input.is_action_just_pressed("action")and cab1:
+		get_tree().change_scene_to_file("res://scenes/note_level_2_map.tscn")
+	
 	if Input.is_action_just_pressed("action") and cab4:
 		get_tree().change_scene_to_file("res://scenes/roses_hint.tscn")
 	if Input.is_action_just_pressed("action") and roses:
@@ -102,3 +122,85 @@ func _on_uv_light_body_entered(body: Node2D) -> void:
 func _on_uv_light_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		uv_light = false
+
+var cab1 =false
+func _on_cab_1_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab1 =true
+
+
+func _on_cab_1_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab1 =false
+
+var map = false
+
+func _on_town_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		map =false
+
+
+func _on_town_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		map =true
+
+
+
+var gap_fill = false
+func _on_number_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		gap_fill =true
+
+func _on_number_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		gap_fill =false
+
+var cab3 = false
+func _on_cab_3_body_entered(body: Node2D) -> void:
+		if body.has_method("player"):
+			cab3 =true
+
+
+func _on_cab_3_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cab3 =false
+
+var cur_statue = null
+func _on_statue_1_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=1
+
+
+func _on_statue_1_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=null
+
+
+func _on_statue_2_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=2
+
+
+func _on_statue_2_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=null
+
+
+func _on_statue_3_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=null
+
+
+func _on_statue_3_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=3
+
+
+func _on_statue_4_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=4
+
+
+func _on_statue_4_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		cur_statue=null

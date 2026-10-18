@@ -18,10 +18,10 @@ var listOfCodes = {
 	4: "7374", #code for door4
 	5: "1039",
 	6: "8617",
-	7: "1111",
-	8: "1111",
+	7: "2987",
+	8: "8976",
 	9: "3142",
-	10:"1111"
+	10:"8976"
 }
 var correct_code
 
@@ -164,7 +164,7 @@ func _on_sumbit_pressed() -> void:
 			get_tree().change_scene_to_file("res://cab_2_puzzle.tscn")
 		else: 
 			Global.cab3state = "closed"
-			get_tree().change_scene_to_file("res://cab_2_puzzle.tscn")
+			get_tree().change_scene_to_file("res://scenes/statues_collect_level_2.tscn")
 		return
 
 	match Global.cur_level:

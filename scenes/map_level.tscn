@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bh83s1oyik2y2"]
+
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_i3kdw"]
+[ext_resource type="Script" uid="uid://7hgv5ohihll6" path="res://scripts/roses_hint.gd" id="1_jb73y"]
+
+[node name="map_level" type="Node2D"]
+script = ExtResource("1_jb73y")
+
+[node name="Level2" type="Sprite2D" parent="."]
+position = Vector2(575, 325.00003)
+scale = Vector2(4.5078125, 2.5511813)
+texture = ExtResource("1_i3kdw")
+region_enabled = true
+region_rect = Rect2(511.9916, 511.89996, 256.0084, 254.80103)

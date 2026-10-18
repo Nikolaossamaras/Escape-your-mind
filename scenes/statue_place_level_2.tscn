@@ -1,0 +1,123 @@
+[gd_scene load_steps=6 format=3 uid="uid://bjm7meq6n4ihb"]
+
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_2jcfm"]
+[ext_resource type="Script" uid="uid://bvd3rhhinauxt" path="res://scripts/statue_place_level_2.gd" id="1_88qfr"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="2_1nquf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1nquf"]
+size = Vector2(105.5, 132.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88qfr"]
+size = Vector2(313, 175.25)
+
+[node name="statue_place_level2" type="Node2D"]
+script = ExtResource("1_88qfr")
+debug = true
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(588.25, 352.75)
+scale = Vector2(4.5941176, 2.7627451)
+texture = ExtResource("1_2jcfm")
+region_enabled = true
+region_rect = Rect2(256.22015, 256.02597, 255.77673, 255.73438)
+
+[node name="right_statue_indecator" type="Label" parent="."]
+offset_left = 520.0
+offset_top = 324.0
+offset_right = 560.0
+offset_bottom = 389.0
+theme_override_colors/font_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_1nquf")
+theme_override_font_sizes/font_size = 70
+text = "1"
+
+[node name="statue1" type="Sprite2D" parent="."]
+position = Vector2(372, 530)
+texture = ExtResource("1_2jcfm")
+region_enabled = true
+region_rect = Rect2(564.45435, 307.83966, 148.16711, 172.32483)
+
+[node name="area1" type="Area2D" parent="statue1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue1/area1"]
+position = Vector2(1, 11)
+shape = SubResource("RectangleShape2D_1nquf")
+
+[node name="statue2" type="Sprite2D" parent="."]
+position = Vector2(1008, 530)
+texture = ExtResource("1_2jcfm")
+region_enabled = true
+region_rect = Rect2(564.45435, 307.83966, 148.16711, 172.32483)
+
+[node name="area2" type="Area2D" parent="statue2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue2/area2"]
+position = Vector2(1, 11)
+shape = SubResource("RectangleShape2D_1nquf")
+
+[node name="statue3" type="Sprite2D" parent="."]
+position = Vector2(163, 528)
+texture = ExtResource("1_2jcfm")
+region_enabled = true
+region_rect = Rect2(564.45435, 307.83966, 148.16711, 172.32483)
+
+[node name="area3" type="Area2D" parent="statue3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue3/area3"]
+position = Vector2(1, 11)
+shape = SubResource("RectangleShape2D_1nquf")
+
+[node name="statue4" type="Sprite2D" parent="."]
+position = Vector2(786, 528)
+texture = ExtResource("1_2jcfm")
+region_enabled = true
+region_rect = Rect2(564.45435, 307.83966, 148.16711, 172.32483)
+
+[node name="area4" type="Area2D" parent="statue4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="statue4/area4"]
+position = Vector2(1, 11)
+shape = SubResource("RectangleShape2D_1nquf")
+
+[node name="statue_indicator" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="statue_indicator"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -148.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="statue_indicator_label" type="Label" parent="statue_indicator"]
+offset_left = 554.0
+offset_top = 275.0
+offset_right = 594.0
+offset_bottom = 506.0
+theme_override_fonts/font = ExtResource("2_1nquf")
+theme_override_font_sizes/font_size = 250
+text = "1"
+
+[node name="position" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="position"]
+position = Vector2(580, 365)
+shape = SubResource("RectangleShape2D_88qfr")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="statue1/area1" to="." method="_on_area_1_body_entered"]
+[connection signal="body_exited" from="statue1/area1" to="." method="_on_area_1_body_exited"]
+[connection signal="body_entered" from="statue2/area2" to="." method="_on_area_2_body_entered"]
+[connection signal="body_exited" from="statue2/area2" to="." method="_on_area_2_body_exited"]
+[connection signal="body_entered" from="statue3/area3" to="." method="_on_area_3_body_entered"]
+[connection signal="body_exited" from="statue3/area3" to="." method="_on_area_3_body_exited"]
+[connection signal="body_entered" from="statue4/area4" to="." method="_on_area_4_body_entered"]
+[connection signal="body_exited" from="statue4/area4" to="." method="_on_area_4_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

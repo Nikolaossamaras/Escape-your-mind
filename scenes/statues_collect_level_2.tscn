@@ -1,0 +1,75 @@
+[gd_scene load_steps=5 format=3 uid="uid://cw46xhnvnm75n"]
+
+[ext_resource type="Texture2D" uid="uid://btvrcep2n2rea" path="res://assets/bg.png" id="1_ksjla"]
+[ext_resource type="Script" uid="uid://dltrdt31qqgt1" path="res://scenes/statues_collect_level_2.gd" id="1_rnpga"]
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="2_u4slv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4slv"]
+size = Vector2(109, 130)
+
+[node name="statues_collect_level2" type="Node2D"]
+script = ExtResource("1_rnpga")
+
+[node name="Bg" type="Sprite2D" parent="."]
+position = Vector2(576, 326.5)
+scale = Vector2(5.647059, 7.2111115)
+texture = ExtResource("1_ksjla")
+
+[node name="statue1" type="Sprite2D" parent="."]
+position = Vector2(926, 313)
+scale = Vector2(2, 2)
+texture = ExtResource("2_u4slv")
+region_enabled = true
+region_rect = Rect2(569.93616, 296.27148, 139.0896, 181.54865)
+
+[node name="area1" type="Area2D" parent="statue1"]
+
+[node name="collisionshape1" type="CollisionShape2D" parent="statue1/area1"]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_u4slv")
+debug_color = Color(0.8672694, 0.00055735407, 0.85863984, 0.41960785)
+
+[node name="statue2" type="Sprite2D" parent="."]
+position = Vector2(543, 447)
+rotation = -0.40993035
+scale = Vector2(2, 2)
+texture = ExtResource("2_u4slv")
+region_enabled = true
+region_rect = Rect2(569.93616, 296.27148, 139.0896, 181.54865)
+
+[node name="area2" type="Area2D" parent="statue2"]
+
+[node name="collisionshape1" type="CollisionShape2D" parent="statue2/area2"]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_u4slv")
+debug_color = Color(0.8672694, 0.00055735407, 0.85863984, 0.41960785)
+
+[node name="statue3" type="Sprite2D" parent="."]
+position = Vector2(241, 304)
+rotation = 2.3480546
+scale = Vector2(2, 2)
+texture = ExtResource("2_u4slv")
+region_enabled = true
+region_rect = Rect2(569.93616, 296.27148, 139.0896, 181.54865)
+
+[node name="area3" type="Area2D" parent="statue3"]
+
+[node name="collisionshape1" type="CollisionShape2D" parent="statue3/area3"]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_u4slv")
+debug_color = Color(0.8672694, 0.00055735407, 0.85863984, 0.41960785)
+
+[node name="statue4" type="Sprite2D" parent="."]
+position = Vector2(606, 130)
+rotation = 5.3509655
+scale = Vector2(2, 2)
+texture = ExtResource("2_u4slv")
+region_enabled = true
+region_rect = Rect2(569.93616, 296.27148, 139.0896, 181.54865)
+
+[node name="area4" type="Area2D" parent="statue4"]
+
+[node name="collisionshape1" type="CollisionShape2D" parent="statue4/area4"]
+position = Vector2(0.5, 17)
+shape = SubResource("RectangleShape2D_u4slv")
+debug_color = Color(0.8672694, 0.00055735407, 0.85863984, 0.41960785)

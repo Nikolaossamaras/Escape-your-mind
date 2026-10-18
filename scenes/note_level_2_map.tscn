@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://ct0jbtofrseoc"]
+
+[ext_resource type="Script" uid="uid://7hgv5ohihll6" path="res://scripts/roses_hint.gd" id="1_ee5st"]
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_mtw7c"]
+[ext_resource type="Shader" uid="uid://bm2sae4r5mxwx" path="res://shaders/darkness.gdshader" id="1_qp1h8"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="3_kwel2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kwel2"]
+resource_local_to_scene = true
+shader = ExtResource("1_qp1h8")
+shader_parameter/light_pos = Vector2(0, 0)
+shader_parameter/light_radius = 90.0
+shader_parameter/softness = 0.7
+shader_parameter/darkness = 0.97
+shader_parameter/strength = 0.0
+
+[node name="note_level2_map" type="Node2D"]
+script = ExtResource("1_ee5st")
+
+[node name="Darkness" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_kwel2")
+use_parent_material = true
+offset_right = 1154.0
+offset_bottom = 652.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.8235294)
+
+[node name="Level2" type="Sprite2D" parent="."]
+position = Vector2(568, 325)
+scale = Vector2(4.2459025, 3.4795086)
+texture = ExtResource("1_mtw7c")
+region_enabled = true
+region_rect = Rect2(62.814598, 286.70532, 122.55225, 192.06384)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 359.0
+offset_top = 81.0
+offset_right = 3171.0
+offset_bottom = 550.0
+theme_override_colors/font_color = Color(0.08529089, 0.4942634, 0.99999994, 1)
+theme_override_colors/font_shadow_color = Color(0.632074, 0.18989965, 0.23486558, 0)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("3_kwel2")
+theme_override_font_sizes/font_size = 60
+text = "While walking pluto in the park , 
+ i saw billy laying under the 
+tree . he had been hit hard so 
+i got him to the hospital and
+then went to police to file a 
+report of violence in the 
+park. Then i returned back to 
+the tree to find evidence"

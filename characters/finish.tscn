@@ -29,5 +29,15 @@ position = Vector2(0, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 shape = SubResource("RectangleShape2D_ykeqw")
 
+[node name="Label" type="Label" parent="."]
+offset_left = 9.0
+offset_top = 22.0
+offset_right = 49.0
+offset_bottom = 49.0
+rotation = 3.1402602
+theme_override_font_sizes/font_size = 8
+text = "
+exit"
+
 [connection signal="body_entered" from="use_area" to="." method="_on_use_area_body_entered"]
 [connection signal="body_exited" from="use_area" to="." method="_on_use_area_body_exited"]

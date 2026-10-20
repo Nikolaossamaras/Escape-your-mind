@@ -17,17 +17,27 @@ var correct_statue = "area"+str(Global.cur_statue)
 @export var debug:bool = false
 
 func _ready() -> void:
+	for i in range (1,5):
+		var statue = get_node('statue'+str(i))
+		statue.visible = true
+		statue.process_mode = Node.PROCESS_MODE_INHERIT
+	
+	
+	$statue1.visible = true
+	$statue2.visible = true
+	$statue3.visible = true
+	$statue4.visible = true
+	for n in range(1,5):
+		var piece = get_node("statue"+str(n))
+		piece.global_position.x = Global.statues_positions_level2[n]["x"]
+		piece.global_position.y = Global.statues_positions_level2[n]["y"]
 	if Global.statue1_entered_level2:
-		print("statue1 down")
 		$statue1.visible = false
 	if Global.statue2_entered_level2:
-		print("statue2 down")
 		$statue2.visible = false
 	if Global.statue3_entered_level2:
-		print("statue3 down")
 		$statue3.visible = false
 	if Global.statue4_entered_level2:
-		print("statue4 down")
 		$statue4.visible = false
 	if Global.statue_scene_that_the_statue_disapearead_statue1 == Global.cur_statue:
 		$statue1.visible = true
@@ -41,17 +51,18 @@ func _ready() -> void:
 		if Global.cur_statue == null:
 			get_tree().change_scene_to_file("res://scenes/level_2.tscn")
 			return
-	print(correct_statue)
 	for path in AREAPATH:
 		var area:Area2D = get_node(path)
 		area.mouse_entered.connect(enter.bind(area))
 		area.mouse_exited.connect(exit.bind(area))
 	rsi.text = str(Global.cur_statue)
 	si.visible = false
-	
+	if debug:
+		debug_dump()
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("back"):
 		leaving=true
+		save_all_positions()
 		get_tree().change_scene_to_file("res://scenes/level_2.tscn")
 	if Input.is_action_just_pressed("action") and hovered:
 		match hovered.name:
@@ -79,42 +90,65 @@ func exit(area:Area2D):
 		hovered = null
 		
 	
-
+func save_all_positions():
+	if leaving:
+		for n in range (1,5):
+			var piece = get_node("statue"+str(n))
+			Global.statues_positions_level2[n]={
+				"x":piece.global_position.x,
+				"y":piece.global_position.y
+			}
+		
 
 func _on_area_1_body_entered(body: Node2D) -> void:
-	if body == $position:
-		Global.statue1_entered_level2 =true	
-		Global.statue_scene_that_the_statue_disapearead_statue1 = Global.cur_statue
-		if correct_statue == 'area1':
-			Global.cur_correct_statues_level2+=1
+	if not $statue1.visible:
+		return
+	if Global.statue1_entered_level2 !=true:
+		if body == $position:
+			Global.statue1_entered_level2 =true	
+			Global.statue_scene_that_the_statue_disapearead_statue1 = Global.cur_statue
+
+			if correct_statue == 'area1':
+				Global.cur_correct_statues_level2+=1
 
 
 
 
 func _on_area_2_body_entered(body: Node2D) -> void:
-	if body == $position:
-		Global.statue2_entered_level2 =true	
-		Global.statue_scene_that_the_statue_disapearead_statue2 = Global.cur_statue
-		if correct_statue == 'area2':
-			Global.cur_correct_statues_level2+=1
+	if not $statue2.visible:
+		return
+	if Global.statue2_entered_level2 !=true:
+		if body == $position:
+			Global.statue2_entered_level2 =true	
+			Global.statue_scene_that_the_statue_disapearead_statue2 = Global.cur_statue
+			
+			if correct_statue == 'area2':
+				Global.cur_correct_statues_level2+=1
 
 
 
 
 func _on_area_3_body_entered(body: Node2D) -> void:
-	if body == $position:
-		Global.statue3_entered_level2 =true
-		Global.statue_scene_that_the_statue_disapearead_statue3 = Global.cur_statue
-		if correct_statue == 'area3':
-			Global.cur_correct_statues_level2+=1
+	if not $statue3.visible:
+		return
+	if Global.statue3_entered_level2 !=true:
+		if body == $position:
+			Global.statue3_entered_level2 =true
+			Global.statue_scene_that_the_statue_disapearead_statue3 = Global.cur_statue
+				
+			if correct_statue == 'area3':
+				Global.cur_correct_statues_level2+=1
 
 
 func _on_area_4_body_entered(body: Node2D) -> void:
-	if body == $position:
-		Global.statue4_entered_level2 =true
-		Global.statue_scene_that_the_statue_disapearead_statue4 = Global.cur_statue
-		if correct_statue == 'area4':
-			Global.cur_correct_statues_level2+=1
+	if not $statue4.visible:
+		return
+	if Global.statue4_entered_level2 !=true:	
+		if body == $position:
+			Global.statue4_entered_level2 =true
+			Global.statue_scene_that_the_statue_disapearead_statue4 = Global.cur_statue
+			if correct_statue == 'area4':
+				Global.cur_correct_statues_level2+=1
 
 
 func _on_area_1_body_exited(body: Node2D) -> void:
@@ -122,7 +156,6 @@ func _on_area_1_body_exited(body: Node2D) -> void:
 		return
 	if body == $position:
 		Global.statue1_entered_level2 =false
-		Global.statue_scene_that_the_statue_disapearead_statue1 = Global.cur_statue
 		if correct_statue == 'area1':
 			Global.cur_correct_statues_level2-=1
 
@@ -132,7 +165,6 @@ func _on_area_2_body_exited(body: Node2D) -> void:
 		return
 	if body == $position:
 		Global.statue2_entered_level2 =false
-		Global.statue_scene_that_the_statue_disapearead_statue2 = Global.cur_statue
 		if correct_statue == 'area2':
 			Global.cur_correct_statues_level2-=1
 
@@ -142,7 +174,6 @@ func _on_area_3_body_exited(body: Node2D) -> void:
 		return
 	if body == $position:
 		Global.statue3_entered_level2 =false
-		Global.statue_scene_that_the_statue_disapearead_statue3 = Global.cur_statue
 		if correct_statue == 'area3':
 			Global.cur_correct_statues_level2-=1
 
@@ -152,10 +183,29 @@ func _on_area_4_body_exited(body: Node2D) -> void:
 		return
 	if body == $position:
 		Global.statue4_entered_level2 =false
-		Global.statue_scene_that_the_statue_disapearead_statue4 = Global.cur_statue
 		if correct_statue == 'area4':
 			Global.cur_correct_statues_level2-=1
 
 
 func _on_timer_timeout() -> void:
 	si.visible = false
+
+func debug_dump(tag: String = "") -> void:
+	print("========== DEBUG DUMP ", tag, " ==========")
+	print("leaving=", leaving, " | debug=", debug)
+	print("Global.cur_statue=", Global.cur_statue, " | correct_statue=", correct_statue)
+	print("hovered=", hovered.name if hovered else null,
+		" | dragged_piece=", dragged_piece.name if dragged_piece else null,
+		" | drag_offset=", drag_offset)
+	print("Global.cur_correct_statues_level2=", Global.cur_correct_statues_level2)
+
+	for n in range(1, 5):
+		var piece = get_node("statue" + str(n))
+		print("--- statue", n, " ---")
+		print("  node:    visible=", piece.visible,
+			" | process_mode=", piece.process_mode,
+			" | global_position=", piece.global_position)
+		print("  saved:   ", Global.statues_positions_level2[n])
+		print("  flags:   entered=", Global.get("statue%d_entered_level2" % n),
+			" | placed_from=", Global.get("statue_scene_that_the_statue_disapearead_statue%d" % n))
+	print("=================================================")

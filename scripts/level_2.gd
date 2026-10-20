@@ -1,10 +1,48 @@
 extends Node2D
 
+var monkey =preload("res://characters/monkey.tscn")
+var spawn1 = false
+var spawn2 = false
+var spawn3 = false
+@export var debug = false
+func spawn_nun(spawn_point: Node2D, dir: int) -> void:
+	
+	if spawn_point == null:
+		push_warning("Spawn point not assigned")
+		return
+	else:
+		Global.play_sound("res://assets/music/sfx/spawn.mp3")
+	var enemy = monkey.instantiate()
+	enemy.direction = dir
+	add_child(enemy)
+	enemy.global_position = spawn_point.global_position
+
 func _ready() -> void:
+	if Global.cur_correct_statues_level2 == 4:
+		Global.level2_com = true
 	$Player.position = Global.cur_position_level2
 	Global.cur_level=2
 
 func _process(delta: float) -> void:
+	if spawn1:
+		spawn1 = false
+		spawn_nun($spawns/spawn1/CollisionShape2D, 0)  # UP
+	if spawn2:
+		spawn2 = false
+		spawn_nun($spawns/spawn2/CollisionShape2D, 2)  # DOWN
+	if spawn3:
+		spawn3 = false
+		spawn_nun($spawns/spawn3/CollisionShape2D, 2)  # LEFT
+	if debug:
+		if Input.is_action_just_pressed("back"):
+			spawn2 =true
+			spawn1=true
+			spawn3=true
+	if Input.is_action_just_pressed("action"):
+		var chance = randf()
+
+		if chance < 0.20:
+			get_tree().change_scene_to_file("res://scenes/jumpscare_level_2.tscn")
 	if Input.is_action_just_pressed("action")and Global.collected_statues_level2_all:
 		if cur_statue != null:
 			match cur_statue:

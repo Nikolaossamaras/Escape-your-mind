@@ -12,7 +12,6 @@ size = Vector2(313, 175.25)
 
 [node name="statue_place_level2" type="Node2D"]
 script = ExtResource("1_88qfr")
-debug = true
 
 [node name="bg" type="Sprite2D" parent="."]
 position = Vector2(588.25, 352.75)

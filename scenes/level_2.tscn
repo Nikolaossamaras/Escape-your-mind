@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://covd6ec3w11ap"]
+[gd_scene load_steps=20 format=3 uid="uid://covd6ec3w11ap"]
 
 [ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_3bmlt"]
 [ext_resource type="Script" uid="uid://boeb665p3tlaw" path="res://scripts/level_2.gd" id="1_eqxsl"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://ind56l887qtk" path="res://characters/door_2_level_2.tscn" id="6_wo48x"]
 [ext_resource type="PackedScene" uid="uid://dbxkkjqartckd" path="res://characters/door_4_level_2.tscn" id="7_6cvei"]
 [ext_resource type="PackedScene" uid="uid://cwmwai42in8bl" path="res://characters/finish.tscn" id="9_6cvei"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_172wr"]
+size = Vector2(89, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pbc48"]
 size = Vector2(34, 25)
@@ -39,6 +42,7 @@ size = Vector2(30, 286)
 
 [node name="level2" type="Node2D"]
 script = ExtResource("1_eqxsl")
+debug = true
 
 [node name="bg" type="Sprite2D" parent="."]
 position = Vector2(602.75, 355.25)
@@ -62,6 +66,29 @@ polygon = PackedVector2Array(188, 510, 359, 510, 359, 513, 188, 512, 188, 624, 4
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="border"]
 polygon = PackedVector2Array(356, 427, 359, 427, 359, 316, 813, 316, 813, 312, 377, 313, 359, 313, 359, 176, 355, 176)
+
+[node name="spawns" type="Node" parent="."]
+
+[node name="spawn1" type="Area2D" parent="spawns"]
+position = Vector2(274, 89)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn1"]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_172wr")
+
+[node name="spawn2" type="Area2D" parent="spawns"]
+position = Vector2(641, 272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn2"]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_172wr")
+
+[node name="spawn3" type="Area2D" parent="spawns"]
+position = Vector2(820, 476)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn3"]
+position = Vector2(0.5, 1)
+shape = SubResource("RectangleShape2D_172wr")
 
 [node name="interactions" type="Node" parent="."]
 

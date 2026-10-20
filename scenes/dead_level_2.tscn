@@ -1,0 +1,219 @@
+[gd_scene load_steps=11 format=3 uid="uid://fw5qudhv8d1o"]
+
+[ext_resource type="Script" uid="uid://cch7ki0hktn53" path="res://scripts/dead_level_2.gd" id="1_nlt0u"]
+[ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_pa64y"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="2_cf16n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cf16n"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlt0u"]
+bg_color = Color(0.5351803, 0.54860556, 0.23145306, 0.5764706)
+
+[sub_resource type="Animation" id="Animation_nlt0u"]
+resource_name = "new_animation"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DEAD:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.4537856, 0.5235988]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DEAD:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(872, 186), Vector2(872, 83.00003)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("YOU:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-10.000008, 127), Vector2(-10.000008, 217)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("YOU:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.62831855, -0.4537856]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ARE:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(484, -6), Vector2(484, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_7xvdw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DEAD:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.4537856]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DEAD:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(872, 186)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("YOU:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-10.000008, 292)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("YOU:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.4537856]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ARE:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(484, -6)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pev5x"]
+_data = {
+&"RESET": SubResource("Animation_7xvdw"),
+&"new_animation": SubResource("Animation_nlt0u")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cf16n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nlt0u"]
+
+[node name="Dead_level2" type="Node2D"]
+script = ExtResource("1_nlt0u")
+
+[node name="Panel2" type="Panel" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cf16n")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1152.0
+offset_bottom = 649.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nlt0u")
+
+[node name="Level2" type="Sprite2D" parent="."]
+position = Vector2(587.99994, 307.99997)
+scale = Vector2(10, 10)
+texture = ExtResource("1_pa64y")
+region_enabled = true
+region_rect = Rect2(76.8176, 852.54846, 97.19316, 70.381226)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_pev5x")
+}
+autoplay = "new_animation"
+
+[node name="DEAD" type="Label" parent="."]
+offset_left = 872.0
+offset_top = 186.0
+offset_right = 1333.0039
+offset_bottom = 587.9981
+rotation = 0.4537856
+theme_override_fonts/font = ExtResource("2_cf16n")
+theme_override_font_sizes/font_size = 300
+text = "DEAD"
+
+[node name="YOU" type="Label" parent="."]
+offset_left = -10.000008
+offset_top = 292.0
+offset_right = 451.00024
+offset_bottom = 693.9927
+rotation = -0.4537856
+theme_override_fonts/font = ExtResource("2_cf16n")
+theme_override_font_sizes/font_size = 300
+text = "YOU"
+
+[node name="ARE" type="Label" parent="."]
+offset_left = 484.0
+offset_top = -6.0
+offset_right = 1227.0
+offset_bottom = 540.0
+theme_override_fonts/font = ExtResource("2_cf16n")
+theme_override_font_sizes/font_size = 300
+text = "ARE"
+
+[node name="restart" type="Button" parent="."]
+offset_left = 465.0
+offset_top = 494.0
+offset_right = 697.20496
+offset_bottom = 627.0
+theme_override_colors/font_color = Color(0.9280526, 0.64817816, 0.792213, 1)
+theme_override_colors/font_outline_color = Color(0.2627451, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("2_cf16n")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cf16n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nlt0u")
+text = "restart"
+
+[connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]

@@ -44,7 +44,12 @@ var statue_scene_that_the_statue_disapearead_statue4 = 0
 
 var collected_statues_level2_all = false
 
-
+var statues_positions_level2 = {
+	1:{"x":372,"y":530},
+	2:{"x":1008.0,"y":530.0},
+	3:{"x":163.0,"y":528.0},
+	4:{"x":786.0,"y":528.0}
+}
 var cur_position_level1 = Vector2(765, 625)
 var cur_position_level2 = Vector2(258, 595)
 var devil_crest_puzzle_state = false
@@ -66,6 +71,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+
 	# Clamp so the value can never leave 0..1, no matter who changes it
 	music_volume = clampf(music_volume, 0.0, 1.0)
 	sfx_volume = clampf(sfx_volume, 0.0, 1.0)

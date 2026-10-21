@@ -157,7 +157,8 @@ func _on_sumbit_pressed() -> void:
 			2:Global.spawnnun2 = true
 			3:pass
 			4:Global.spawnnun5 = true
-			
+			5:Global.spawnMonkey3 = true
+			6:Global.spawnMonkey1 = true
 	if door == 9 or door == 10:
 		if door == 9 and Global.cab2state == "opened": 
 			Global.cab2state = "closed"

@@ -22,8 +22,27 @@ func _ready() -> void:
 		Global.level2_com = true
 	$Player.position = Global.cur_position_level2
 	Global.cur_level=2
-
+var can_m3_spawn =true
 func _process(delta: float) -> void:
+	if sm2:
+		sm2 = false
+		await get_tree().create_timer(0.3).timeout
+		Global.spawnMonkey2 = true
+	if Global.spawnMonkey1:
+		Global.spawnMonkey1 = false
+		await get_tree().create_timer(0.4).timeout
+		spawn1 = true
+	elif Global.spawnMonkey2:
+		Global.spawnMonkey2 = false
+		if can_m3_spawn:
+			spawn2 = true
+			can_m3_spawn = false
+			$m2_cd.start()
+	elif Global.spawnMonkey3:
+		Global.spawnMonkey3 = false
+		spawn3 = true
+	else:
+		pass
 	if spawn1:
 		spawn1 = false
 		spawn_nun($spawns/spawn1/CollisionShape2D, 0)  # UP
@@ -242,3 +261,16 @@ func _on_statue_4_body_entered(body: Node2D) -> void:
 func _on_statue_4_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		cur_statue=null
+
+var sm2 = false
+func _on_spawn_2_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		sm2 = true
+
+func _on_spawn_2_body_exited(body: Node2D) -> void:
+	if body.has_method("player"):
+		sm2 = false
+
+
+func _on_m_2_cd_timeout() -> void:
+	can_m3_spawn = true

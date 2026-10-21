@@ -44,6 +44,9 @@ size = Vector2(30, 286)
 script = ExtResource("1_eqxsl")
 debug = true
 
+[node name="m2_cd" type="Timer" parent="."]
+wait_time = 5.0
+
 [node name="bg" type="Sprite2D" parent="."]
 position = Vector2(602.75, 355.25)
 scale = Vector2(6.9293785, 17.695122)
@@ -57,7 +60,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 256.6003, 255.38573)
 
 [node name="Player" parent="." instance=ExtResource("3_eqxsl")]
-position = Vector2(258, 597)
+position = Vector2(266, 583)
 
 [node name="border" type="StaticBody2D" parent="."]
 
@@ -229,6 +232,9 @@ position = Vector2(188.30888, 461)
 rotation = 1.5707964
 scale = Vector2(3.8390002, 2.5772223)
 
+[connection signal="timeout" from="m2_cd" to="." method="_on_m_2_cd_timeout"]
+[connection signal="body_entered" from="spawns/spawn2" to="." method="_on_spawn_2_body_entered"]
+[connection signal="body_exited" from="spawns/spawn2" to="." method="_on_spawn_2_body_exited"]
 [connection signal="body_entered" from="interactions/statue1" to="." method="_on_statue_1_body_entered"]
 [connection signal="body_exited" from="interactions/statue1" to="." method="_on_statue_1_body_exited"]
 [connection signal="body_entered" from="interactions/statue2" to="." method="_on_statue_2_body_entered"]

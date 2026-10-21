@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 enum Direction { DOWN, UP, LEFT, RIGHT }
 
-@export var speed := 300.0
+@export var speed := 200.0
 @export var direction: Direction = Direction.DOWN
 
 var player_ref: Node2D = null

@@ -60,6 +60,10 @@ var unlock_crest = false
 var level2_com = false
 var cross_pressed = 0
 
+var spawnMonkey1 = false
+var spawnMonkey2 = false
+var spawnMonkey3 = false
+
 var music_player: AudioStreamPlayer
 
 var music_volume := 0.5 # 0.0 to 1.0
@@ -68,10 +72,15 @@ var sfx_volume := 0.5   # 0.0 to 1.0
 
 func _ready() -> void:
 	pass
-
-
+var previous_scene: String = ""
+func open_pause() -> void:
+	previous_scene = get_tree().current_scene.scene_file_path
+	if previous_scene == "res://scenes/main.tscn":
+		return
+	get_tree().change_scene_to_file("res://scenes/pause.tscn")
 func _process(_delta: float) -> void:
-
+	if Input.is_action_just_pressed("pause"):
+		open_pause()
 	# Clamp so the value can never leave 0..1, no matter who changes it
 	music_volume = clampf(music_volume, 0.0, 1.0)
 	sfx_volume = clampf(sfx_volume, 0.0, 1.0)

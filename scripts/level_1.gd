@@ -6,6 +6,7 @@ var nun = preload("res://characters/nun.tscn")
 var escape = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.count(Global.cur_level)
 	Global.cur_level=1
 	if Global.spawnnun4:
 		Global.spawnnun4=false
@@ -16,6 +17,8 @@ func _ready() -> void:
 	if Global.spawnnun5:
 		Global.spawnnun5=false
 		get_tree().change_scene_to_file("res://boo.tscn")
+		Global.cur_position_level1 = $Player.position
+		print(Global.cur_position_level1)
 	if Global.spawnnun2:
 		Global.spawnnun2=false
 		spawn_nun($spawn1/CollisionShape2D, 1)
@@ -36,6 +39,20 @@ var spawn2 = false
 var spawn3 = false
 var can_escape = false
 
+var cabinet1= false
+var picture1 = false
+var picture2 = false
+var picture3 = false
+var picture4 = false
+var picture5 = false
+var cross = false
+var chair_puzzle = false
+var cab2 = false
+var cab3 = false
+var sta1 =false
+var sta2=false
+var sta3=false
+
 @export var spawn_point_1: Node2D
 @export var spawn_point_2: Node2D
 @export var spawn_point_3: Node2D
@@ -53,10 +70,14 @@ func spawn_nun(spawn_point: Node2D, dir: int) -> void:
 	enemy.global_position = spawn_point.global_position
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Global.intrDoor1 or Global.intrDoor2 or Global.intrDoor3 or Global.intrDoor4:
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://characters/code_input.tscn")
 	if Input.is_action_just_pressed("action"):
 		var chance = randf()
 
 		if chance < 0.25:
+			Global.cur_position_level1 = $Player.position
 			get_tree().change_scene_to_file("res://scenes/boo.tscn")
 	if spawn1:
 		spawn1 = false
@@ -74,54 +95,74 @@ func _process(delta: float) -> void:
 			spawn3=true
 	if escape:
 		if Input.is_action_just_pressed("action") and can_escape:
+			Global.cur_position_level1 = $Player.position
 			get_tree().change_scene_to_file("res://scenes/win.tscn")
+			
 	if Global.unlock_crest:
 		if Input.is_action_just_pressed("action") and cross:
+			Global.cur_position_level1 = $Player.position
 			get_tree().change_scene_to_file("res://scenes/touch_cross_1.tscn")
+			
 	if Global.statues_collected >=3:
 		if Input.is_action_just_pressed("action") and sta1:
+			Global.cur_position_level1 = $Player.position
 			get_tree().change_scene_to_file("res://scenes/statue_1_loc.tscn")
+			
 		if Input.is_action_just_pressed("action") and sta2:
+			Global.cur_position_level1 = $Player.position
 			get_tree().change_scene_to_file("res://scenes/statue_2_loc.tscn")
+			
 		if Input.is_action_just_pressed("action") and sta3:
+			Global.cur_position_level1 = $Player.position
 			get_tree().change_scene_to_file("res://scenes/statue_3_loc.tscn")
-	Global.cur_position_level1 = $Player.position
-	if chair_puzzle:
-		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://scenes/table_puzzle.tscn")
-	if picture1:
-		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://scenes/pic_1.tscn")
-	if picture2:
-		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://scenes/pic_2.tscn")
-	if picture3:
-		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://scenes/pic_3.tscn")
-	if picture4:
-		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://scenes/pic_4.tscn")
-	if picture5:
-		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://scenes/pic_5.tscn")
-
-	if cabinet1:
-		if Input.is_action_just_pressed("action"):
-			get_tree().change_scene_to_file("res://scenes/book_puzzle.tscn")
-	if Input.is_action_pressed("q"):
-		get_tree().change_scene_to_file("res://scenes/note_puzzle.tscn")
-	if Input.is_action_just_pressed("action") and cab2:
-		get_tree().change_scene_to_file("res://scenes/devil_crest_puzzle.tscn")
-	if Input.is_action_just_pressed("action") and cab3 and Global.devil_crest_puzzle_state:
+			
+	if Input.is_action_just_pressed("action") and chair_puzzle:
+		Global.cur_position_level1 = $Player.position
 		get_tree().change_scene_to_file("res://scenes/table_puzzle.tscn")
+		
+	if Input.is_action_just_pressed("action") and picture1:
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/pic_1.tscn")
+		
+	if Input.is_action_just_pressed("action") and picture2:
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/pic_2.tscn")
+		
+	if Input.is_action_just_pressed("action") and picture3:
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/pic_3.tscn")
+		
+	if Input.is_action_just_pressed("action") and picture4:
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/pic_4.tscn")
+		
+	if Input.is_action_just_pressed("action") and picture5:
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/pic_5.tscn")
+		
+	
+	if Input.is_action_just_pressed("action") and cabinet1:
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/book_puzzle.tscn")
+		
+	if Input.is_action_pressed("q"):
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/note_puzzle.tscn")
+		
+	if Input.is_action_just_pressed("action") and cab2:
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/devil_crest_puzzle.tscn")
+		
+	if Input.is_action_just_pressed("action") and cab3 and Global.devil_crest_puzzle_state:
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
+		Global.cur_position_level1 = $Player.position
+		get_tree().change_scene_to_file("res://scenes/table_puzzle.tscn")
+		
 
 
-var cabinet1= false
-var picture1 = false
-var picture2 = false
-var picture3 = false
-var picture4 = false
-var picture5 = false
+
 func _on_cabinet_room_1_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		cabinet1=true
@@ -182,7 +223,7 @@ func _on_picture_5_body_exited(body: Node2D) -> void:
 		picture5=false
 
 
-var chair_puzzle = false
+
 
 func _on_chair_puzzle_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
@@ -194,7 +235,7 @@ func _on_chair_puzzle_body_exited(body: Node2D) -> void:
 		chair_puzzle = false
 
 
-var cab2 = false
+
 func _on_cabinet_2_room_3_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		cab2=true
@@ -205,7 +246,6 @@ func _on_cabinet_2_room_3_body_exited(body: Node2D) -> void:
 		cab2=false
 
 
-var cab3 = false
 
 func _on_cabinet_room_3_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
@@ -216,7 +256,7 @@ func _on_cabinet_room_3_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		cab3=true
 
-var sta1 =false
+
 func _on_statue_loc_1_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		sta1=false
@@ -225,7 +265,7 @@ func _on_statue_loc_1_body_exited(body: Node2D) -> void:
 func _on_statue_loc_1_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		sta1=true
-var sta2=false
+
 func _on_statue_loc_2_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		sta2=false
@@ -235,7 +275,7 @@ func _on_statue_loc_2_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		sta2=true
 
-var sta3=false
+
 func _on_statue_loc_3_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		sta3=false
@@ -245,7 +285,7 @@ func _on_statue_loc_3_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		sta3=true
 
-var cross = false
+
 func _on_cross_1_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):
 		cross=true

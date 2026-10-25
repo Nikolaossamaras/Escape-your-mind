@@ -9,7 +9,6 @@ func _process(delta: float) -> void:
 		self.visible=true
 	if body_entered:
 		if Input.is_action_pressed("action"):
-			get_tree().change_scene_to_file("res://characters/code_input.tscn")
 			Global.intrDoor1 = true
 			print("interacted with door1")
 

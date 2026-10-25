@@ -18,6 +18,7 @@ func spawn_nun(spawn_point: Node2D, dir: int) -> void:
 	enemy.global_position = spawn_point.global_position
 
 func _ready() -> void:
+	Global.count(Global.cur_level)
 	if Global.cur_correct_statues_level2 == 4:
 		Global.level2_com = true
 	$Player.position = Global.cur_position_level2
@@ -73,6 +74,7 @@ func _process(delta: float) -> void:
 		else:
 			print("you haven't entered a statue_position area")
 	if Input.is_action_just_pressed("action")and cab3:
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
 		Global.intrcab3 = true
 		get_tree().change_scene_to_file("res://characters/code_input.tscn")
 	Global.cur_position_level2 = $Player.position
@@ -81,13 +83,16 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("action")and map:
 		get_tree().change_scene_to_file("res://scenes/map_level.tscn")
 	if Input.is_action_just_pressed("action")and cab1:
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
 		get_tree().change_scene_to_file("res://scenes/note_level_2_map.tscn")
 	
 	if Input.is_action_just_pressed("action") and cab4:
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
 		get_tree().change_scene_to_file("res://scenes/roses_hint.tscn")
 	if Input.is_action_just_pressed("action") and roses:
 		get_tree().change_scene_to_file("res://scenes/roses_puizzle.tscn")
 	if Input.is_action_just_pressed("action") and cab2:
+		Global.play_sound("res://assets/music/sfx/creak.mp3")
 		Global.intrcab2 = true
 		get_tree().change_scene_to_file("res://characters/code_input.tscn")
 	if Input.is_action_just_pressed("action"):

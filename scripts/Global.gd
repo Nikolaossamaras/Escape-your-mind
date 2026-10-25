@@ -59,7 +59,6 @@ var statues_correct = 0
 var unlock_crest = false
 var level2_com = false
 var cross_pressed = 0
-
 var spawnMonkey1 = false
 var spawnMonkey2 = false
 var spawnMonkey3 = false
@@ -69,6 +68,14 @@ var music_player: AudioStreamPlayer
 var music_volume := 0.5 # 0.0 to 1.0
 var sfx_volume := 0.5   # 0.0 to 1.0
 
+var counter=[0,0,0]
+
+func count(level:int):
+	while true:
+		if level <1 or level >3:
+			return
+		await get_tree().create_timer(1.0).timeout
+		counter[level -1]+=1
 
 func _ready() -> void:
 	pass

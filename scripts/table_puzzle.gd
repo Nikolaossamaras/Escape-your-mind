@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 		dragged_piece = hovered_area.get_parent()
 		drag_offset = dragged_piece.global_position - get_global_mouse_position()
 
-	if Input.is_action_just_released("left_click"):
+	if Input.is_action_just_released("left_click") :
 		Global.play_sound("res://assets/music/sfx/chair.mp3")
 		dragged_piece = null
 

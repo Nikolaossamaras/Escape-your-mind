@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://5pjab88kgbh5"]
+
+[ext_resource type="Script" uid="uid://dgc6bh1ane00a" path="res://scripts/roof_room_3_level_3.gd" id="1_uu7m3"]
+[ext_resource type="Texture2D" uid="uid://dpk187f88p3s2" path="res://assets/level3_scenes_items_etc.png" id="2_8jbhx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uu7m3"]
+size = Vector2(104.59453, 258)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jbhx"]
+size = Vector2(41.83786, 58.81079)
+
+[node name="roof_room3_level3" type="Node2D"]
+script = ExtResource("1_uu7m3")
+
+[node name="bg" type="ColorRect" parent="."]
+offset_top = 2.0
+offset_right = 1153.0
+offset_bottom = 659.0
+color = Color(0.23529412, 0.2, 0.2, 1)
+
+[node name="bg" type="Sprite2D" parent="bg"]
+position = Vector2(324, 320.31854)
+scale = Vector2(0.31854042, 0.31854045)
+texture = ExtResource("2_8jbhx")
+region_enabled = true
+region_rect = Rect2(0, 6146.5664, 2028.2911, 2045.4336)
+
+[node name="not_allowed_area" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="not_allowed_area"]
+polygon = PackedVector2Array(37, 44, 36, 55, 352, 55, 485, 78, 508, 200, 432, 221, 415, 137, 286, 137, 282, 83, 164, 89, 145, 96, 125, 129, 111, 247, 122, 256, 127, 271, 121, 288, 99, 290, 90, 272, 87, 202, 28, 195, 23, 229, 30, 246, 33, 265, 37, 278, 38, 290, 41, 384, 83, 389, 172, 393, 173, 517, 127, 518, 130, 424, 130, 416, 49, 417, 48, 580, 82, 600, 128, 611, 178, 618, 361, 620, 360, 526, 256, 527, 250, 446, 287, 442, 281, 363, 194, 358, 204, 261, 265, 261, 275, 199, 334, 201, 329, 276, 371, 282, 371, 381, 431, 384, 430, 331, 472, 330, 475, 495, 401, 495, 398, 612, 581, 624, 580, 461, 621, 458, 624, 269, 571, 273, 567, 263, 549, 262, 537, 275, 538, 295, 556, 297, 569, 289, 578, 286, 610, 286, 609, 445, 571, 448, 570, 613, 413, 605, 409, 509, 486, 507, 485, 317, 420, 319, 419, 369, 384, 372, 384, 267, 340, 268, 347, 190, 265, 187, 253, 248, 193, 250, 182, 369, 266, 372, 269, 428, 238, 431, 237, 540, 347, 544, 347, 609, 247, 608, 61, 576, 58, 431, 120, 431, 117, 527, 187, 530, 185, 499, 182, 381, 52, 372, 53, 317, 51, 273, 36, 216, 74, 219, 76, 298, 107, 307, 134, 303, 143, 283, 143, 256, 136, 241, 123, 232, 144, 130, 176, 104, 268, 102, 273, 149, 401, 152, 405, 203, 416, 235, 451, 235, 511, 217, 521, 211, 519, 194, 519, 134, 514, 97, 495, 60, 368, 42, 41, 43, -92, -12, 530, -44, 799, 498, 721, 680, -5, 687, -118, 453, -149, -42, 35, 43, 35, 54)
+
+[node name="key" type="Sprite2D" parent="."]
+position = Vector2(47.000004, 62)
+scale = Vector2(0.14341085, 0.14341086)
+texture = ExtResource("2_8jbhx")
+region_enabled = true
+region_rect = Rect2(3034.273, 7159.6084, 129.10718, 290.1582)
+
+[node name="Area2D" type="Area2D" parent="key"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="key/Area2D"]
+position = Vector2(3.4865417, 3.4865112)
+scale = Vector2(0.9999998, 1)
+shape = SubResource("RectangleShape2D_uu7m3")
+debug_color = Color(1, 0, 0.10583592, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="key"]
+position = Vector2(0, -90.64862)
+scale = Vector2(0.99999976, 1)
+shape = SubResource("RectangleShape2D_8jbhx")
+
+[connection signal="body_entered" from="not_allowed_area" to="." method="_on_not_allowed_area_body_entered"]

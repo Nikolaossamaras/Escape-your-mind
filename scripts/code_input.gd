@@ -21,7 +21,9 @@ var listOfCodes = {
 	7: "2987",
 	8: "8976",
 	9: "3142",
-	10:"8976"
+	10:"8976",
+	11:"9954",
+	12:"3030"
 }
 var correct_code
 
@@ -63,6 +65,14 @@ func _ready():
 	elif Global.intrDoor8:
 		Global.intrDoor8=false
 		door = 8
+		print("test8")
+	elif Global.intrDoor9:
+		Global.intrDoor9=false
+		door = 11
+		print("test8")
+	elif Global.intrDoor10:
+		Global.intrDoor10=false
+		door = 12
 		print("test8")
 	if Global.intrcab2:
 		Global.intrcab2=false
@@ -141,7 +151,7 @@ func _on_sumbit_pressed() -> void:
 	if cur_code == str(correct_code):
 		if door == 1 or 2 or 3 or 4:
 			Global.play_sound("res://assets/music/sfx/unlock.mp3")
-		match door:
+		match door: #opened check
 			1:Global.Door1state="opened"
 			2:Global.Door2state="opened"
 			3:Global.Door3state="opened"
@@ -152,6 +162,8 @@ func _on_sumbit_pressed() -> void:
 			8:Global.Door8state="opened"
 			9:Global.cab2state="opened"
 			10:Global.cab3state="opened"
+			11:Global.Door9state="opened"
+			12:Global.Door10state="opened"
 		match door:
 			1:Global.spawnnun1 = true
 			2:Global.spawnnun2 = true
@@ -168,12 +180,14 @@ func _on_sumbit_pressed() -> void:
 			get_tree().change_scene_to_file("res://scenes/statues_collect_level_2.tscn")
 		return
 
-	match Global.cur_level:
+	match Global.cur_level: #change levels after sumbit
 		1: get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 		2: get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+		3: get_tree().change_scene_to_file("res://scenes/level_3.tscn")
 
 
 func _on_back_pressed() -> void:
-	match Global.cur_level:
+	match Global.cur_level: #after back
 		1: get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 		2: get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+		3: get_tree().change_scene_to_file("res://scenes/level_3.tscn")

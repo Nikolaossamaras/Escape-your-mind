@@ -4,6 +4,10 @@ const VOLUME_STEP := 0.1
 
 
 func _on_level_1_pressed() -> void:
+	Global.Door1state ="closed"
+	Global.Door2state ="closed"
+	Global.Door3state ="closed"
+	Global.Door4state ="closed"
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 
@@ -16,7 +20,7 @@ func _on_level_2_pressed() -> void:
 
 
 func _on_level_3_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().change_scene_to_file("res://scenes/level_3.tscn")
 
 
 func _on_close_pressed() -> void:

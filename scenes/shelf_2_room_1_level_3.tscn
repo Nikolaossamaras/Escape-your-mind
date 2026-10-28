@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3 uid="uid://dflwtkiqvaepq"]
+
+[ext_resource type="Script" uid="uid://omi2nimmi86a" path="res://scripts/shelf_2_room_1_level_3.gd" id="1_8gjgv"]
+[ext_resource type="Texture2D" uid="uid://dpk187f88p3s2" path="res://assets/level3_scenes_items_etc.png" id="1_w52av"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w52av"]
+size = Vector2(651.75, 1460.2502)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w52av"]
+radius = 131.99976
+height = 1517.9995
+
+[node name="shelf2_room1_level3" type="Node2D"]
+script = ExtResource("1_8gjgv")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(573, 343.99997)
+scale = Vector2(0.3959248, 0.3959248)
+texture = ExtResource("1_w52av")
+region_enabled = true
+region_rect = Rect2(4094.0671, 4092.8752, 2049.5852, 2049.4978)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(573, 314)
+zoom = Vector2(1.45, 1)
+
+[node name="water" type="Sprite2D" parent="."]
+position = Vector2(349, 264.93936)
+scale = Vector2(0.121212125, 0.11521768)
+texture = ExtResource("1_w52av")
+region_enabled = true
+region_rect = Rect2(2710.1296, 2390.5645, 726.57056, 1648.2388)
+
+[node name="area1" type="Area2D" parent="water"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="water/area1"]
+position = Vector2(-33, 37.12549)
+scale = Vector2(1, 0.9999996)
+shape = SubResource("RectangleShape2D_w52av")
+
+[node name="Grape" type="Sprite2D" parent="."]
+position = Vector2(817, 251.50002)
+scale = Vector2(0.121212125, 0.12412588)
+texture = ExtResource("1_w52av")
+region_enabled = true
+region_rect = Rect2(6747.0146, 2360.1099, 810.4375, 1716.2192)
+
+[node name="area2" type="Area2D" parent="Grape"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grape/area2"]
+position = Vector2(-33, 37.12549)
+scale = Vector2(1, 0.99999964)
+shape = SubResource("RectangleShape2D_w52av")
+
+[node name="lemon" type="Sprite2D" parent="."]
+position = Vector2(638, 261.00003)
+scale = Vector2(0.121212125, 0.12121212)
+texture = ExtResource("1_w52av")
+region_enabled = true
+region_rect = Rect2(4762.793, 2482.3938, 647.8916, 1520.9373)
+
+[node name="area3" type="Area2D" parent="lemon"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lemon/area3"]
+position = Vector2(4.125, 37.12549)
+scale = Vector2(1, 0.9999996)
+shape = SubResource("RectangleShape2D_w52av")
+
+[node name="strawberry" type="Sprite2D" parent="."]
+position = Vector2(490, 257.00003)
+scale = Vector2(0.121212125, 0.12121212)
+texture = ExtResource("1_w52av")
+region_enabled = true
+region_rect = Rect2(700.72327, 4549.15, 639.1809, 1477.1641)
+
+[node name="area4" type="Area2D" parent="strawberry"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="strawberry/area4"]
+position = Vector2(-33, 37.12549)
+scale = Vector2(1, 0.99999964)
+shape = SubResource("RectangleShape2D_w52av")
+
+[node name="ruler" type="Sprite2D" parent="."]
+position = Vector2(238, 292.00003)
+scale = Vector2(0.121212125, 0.12121212)
+texture = ExtResource("1_w52av")
+region_enabled = true
+region_rect = Rect2(2349.1506, 4541.3887, 345.57275, 1508.2197)
+
+[node name="area5" type="Area2D" parent="ruler"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ruler/area5"]
+position = Vector2(0, 8.249748)
+shape = SubResource("CapsuleShape2D_w52av")

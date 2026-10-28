@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0spyd4lgq3kl"]
+
+[ext_resource type="Texture2D" uid="uid://cdoq8vdagfn46" path="res://assets/level3.png" id="1_70nk6"]
+[ext_resource type="Texture2D" uid="uid://crat2cce0rv5w" path="res://assets/gray.png" id="1_h23n6"]
+[ext_resource type="PackedScene" uid="uid://co6qiwh1006yd" path="res://characters/door_1_level_3.tscn" id="3_uwxec"]
+[ext_resource type="PackedScene" uid="uid://ivqxo2qt1ub" path="res://characters/player.tscn" id="4_1pn4d"]
+
+[node name="level3" type="Node2D"]
+
+[node name="Gray" type="Sprite2D" parent="."]
+position = Vector2(575.75006, 331.25)
+scale = Vector2(6.5451984, 16.036585)
+texture = ExtResource("1_h23n6")
+
+[node name="Level3" type="Sprite2D" parent="."]
+position = Vector2(566, 333)
+scale = Vector2(0.26480612, 0.26480612)
+texture = ExtResource("1_70nk6")
+region_enabled = true
+region_rect = Rect2(512.37396, 553.00006, 3437.9077, 2342.244)
+
+[node name="door1_level3" parent="." instance=ExtResource("3_uwxec")]
+position = Vector2(958.2549, 502.81403)
+rotation = 3.1415927
+scale = Vector2(4.8482494, 2.762806)
+
+[node name="Player" parent="." instance=ExtResource("4_1pn4d")]
+position = Vector2(831, 598)

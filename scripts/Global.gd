@@ -8,6 +8,9 @@ var intrDoor5 =false
 var intrDoor6 =false
 var intrDoor7 = false
 var intrDoor8 =false
+var intrDoor9 = false
+var intrDoor10 = false
+var intrDoor11= false
 var cur_level = 0
 var spawnnun1 = false
 var spawnnun2 = false
@@ -28,9 +31,15 @@ var Door5state = "closed"
 var Door6state = "closed"
 var Door7state = "closed"
 var Door8state = "closed"
+var Door9state = "closed"
+var Door10state = "closed"
+var Door11state = "closed"
+var generator_com = false
+var level3_com = false
 
 var cur_statue = null
 var cur_correct_statues_level2 =0
+
 var statues_place_2 = 0 
 
 var statue1_entered_level2 = false
@@ -43,7 +52,7 @@ var statue_scene_that_the_statue_disapearead_statue3 = 0
 var statue_scene_that_the_statue_disapearead_statue4 = 0
 
 var collected_statues_level2_all = false
-
+var glasses_level3_room2 = false
 var statues_positions_level2 = {
 	1:{"x":372,"y":530},
 	2:{"x":1008.0,"y":530.0},
@@ -52,6 +61,7 @@ var statues_positions_level2 = {
 }
 var cur_position_level1 = Vector2(765, 625)
 var cur_position_level2 = Vector2(258, 595)
+var cur_position_level3= Vector2(831,598)
 var devil_crest_puzzle_state = false
 
 var statues_collected = 0
@@ -62,6 +72,7 @@ var cross_pressed = 0
 var spawnMonkey1 = false
 var spawnMonkey2 = false
 var spawnMonkey3 = false
+var key_room3_level3 = false
 
 var music_player: AudioStreamPlayer
 

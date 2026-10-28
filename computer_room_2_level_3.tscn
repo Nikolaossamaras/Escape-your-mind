@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5vokv2103shm"]
+
+[ext_resource type="Script" uid="uid://nxtbjt0vt4y3" path="res://scripts/computer_room_2_level_3.gd" id="1_dxdar"]
+[ext_resource type="Texture2D" uid="uid://daps75iv8u6n7" path="res://assets/bg_light.png" id="1_ye2oc"]
+[ext_resource type="Texture2D" uid="uid://8rjmu0rib6lx" path="res://assets/computer.png" id="2_dxdar"]
+[ext_resource type="Texture2D" uid="uid://d22sn3i4i84if" path="res://assets/music/sfx/notepad.png" id="4_h416w"]
+[ext_resource type="FontFile" uid="uid://dhtqh1p2ineln" path="res://assets/music/sfx/DS-TERM.TTF" id="5_tn6x7"]
+
+[node name="computer_room2_level3" type="Node2D"]
+script = ExtResource("1_dxdar")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(577.75, 323.5)
+scale = Vector2(28.207317, 12.388889)
+texture = ExtResource("1_ye2oc")
+
+[node name="Computer" type="Sprite2D" parent="bg"]
+position = Vector2(-0.06204033, -3.8340797)
+scale = Vector2(0.014073392, 0.032042634)
+texture = ExtResource("2_dxdar")
+
+[node name="blue" type="ColorRect" parent="."]
+visible = false
+offset_left = 290.0
+offset_top = 58.0
+offset_right = 875.0
+offset_bottom = 366.0
+color = Color(0, 0.015686275, 0.5803922, 1)
+
+[node name="Notepad" type="Sprite2D" parent="blue"]
+position = Vector2(309, 134)
+scale = Vector2(0.23449707, 0.23449707)
+texture = ExtResource("4_h416w")
+
+[node name="Label" type="Label" parent="blue/Notepad"]
+offset_left = -511.73343
+offset_top = -307.04007
+offset_right = 19.266571
+offset_bottom = 179.95993
+scale = Vector2(1.9, 1.9)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_tn6x7")
+theme_override_font_sizes/font_size = 40
+text = "#include <iostream>
+using namespace std;
+
+int main() {
+    cout << (7 / 2) % 5;
+    cout << (0.2 < 0.3 < 0.4);
+    cout << (int)(9.8 / 3);
+    cout << (8 > 5 && 2 < 1);
+    return 0;
+}"

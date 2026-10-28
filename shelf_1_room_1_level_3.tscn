@@ -1,0 +1,136 @@
+[gd_scene load_steps=12 format=3 uid="uid://22y7g3t16ltp"]
+
+[ext_resource type="Script" uid="uid://gml1umcimqrl" path="res://scripts/shelf_1_room_1_level_3.gd" id="1_a7mbu"]
+[ext_resource type="Texture2D" uid="uid://dpk187f88p3s2" path="res://assets/level3_scenes_items_etc.png" id="1_tjmdk"]
+[ext_resource type="Texture2D" uid="uid://c6rumoy71vi05" path="res://assets/note.png" id="2_m70rb"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="3_vuska"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vuska"]
+size = Vector2(81, 123)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7mbu"]
+size = Vector2(154, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7qc0i"]
+size = Vector2(190.34409, 218.54321)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rhmc"]
+size = Vector2(209, 117)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g37om"]
+size = Vector2(179, 79)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7q8mj"]
+size = Vector2(58, 71)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a27sg"]
+size = Vector2(92, 62)
+
+[node name="shelf1_room1_level3" type="Node2D"]
+script = ExtResource("1_a7mbu")
+
+[node name="Level3ScenesItemsEtc" type="Sprite2D" parent="."]
+position = Vector2(576.3514, 233.5)
+scale = Vector2(0.5673935, 0.5673935)
+texture = ExtResource("1_tjmdk")
+region_enabled = true
+region_rect = Rect2(0, 2061.5535, 2034.2445, 2018.5471)
+
+[node name="note" type="CanvasLayer" parent="."]
+
+[node name="Note" type="Sprite2D" parent="note"]
+position = Vector2(1011, 448)
+scale = Vector2(2.1328125, 2.1328125)
+texture = ExtResource("2_m70rb")
+
+[node name="Label" type="Label" parent="note"]
+offset_left = 939.0
+offset_top = 316.0
+offset_right = 1085.0
+offset_bottom = 363.0
+theme_override_colors/font_color = Color(0, 0.6392157, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0.29803923, 0, 0.81960785)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_vuska")
+theme_override_font_sizes/font_size = 50
+text = "LIST OF ITEMS"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="note"]
+offset_left = 947.0
+offset_top = 380.0
+offset_right = 1081.0
+offset_bottom = 580.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_vuska")
+theme_override_font_sizes/font_size = 45
+text = "1. BOAT
+2. CAR
+3. flower
+4 donut"
+metadata/_edit_use_anchors_ = true
+
+[node name="back_text" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="back_text"]
+offset_left = 312.0
+offset_top = 83.0
+offset_right = 807.0
+offset_bottom = 578.0
+
+[node name="back_text_label" type="Label" parent="back_text"]
+offset_left = 350.0
+offset_top = 221.0
+offset_right = 783.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("3_vuska")
+theme_override_font_sizes/font_size = 150
+text = "strawberry"
+
+[node name="interactions" type="Node" parent="."]
+
+[node name="flower" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/flower"]
+position = Vector2(271, 102)
+shape = SubResource("RectangleShape2D_vuska")
+
+[node name="car" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/car"]
+position = Vector2(435, 121.5)
+shape = SubResource("RectangleShape2D_a7mbu")
+
+[node name="pillar" type="Area2D" parent="interactions"]
+position = Vector2(576.3514, 233.5)
+scale = Vector2(0.5673935, 0.5673935)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/pillar"]
+position = Vector2(152.71344, -237.04889)
+shape = SubResource("RectangleShape2D_7qc0i")
+
+[node name="boat" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/boat"]
+position = Vector2(499.5, 248.5)
+shape = SubResource("RectangleShape2D_0rhmc")
+
+[node name="sword" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/sword"]
+position = Vector2(711.5, 268.5)
+shape = SubResource("RectangleShape2D_g37om")
+
+[node name="water" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/water"]
+position = Vector2(262, 368.5)
+shape = SubResource("RectangleShape2D_7q8mj")
+
+[node name="donut" type="Area2D" parent="interactions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/donut"]
+position = Vector2(513, 376)
+shape = SubResource("RectangleShape2D_a27sg")

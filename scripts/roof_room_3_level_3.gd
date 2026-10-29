@@ -6,6 +6,8 @@ var startposy = 0
 ]
 
 func _ready() -> void:
+	$key2.visible=false
+	take_checkpoints()
 	for path in AREAPATHS:
 		var area:Area2D = get_node(path)
 		area.mouse_entered.connect(enter.bind(area))
@@ -33,9 +35,20 @@ func _process(delta: float) -> void:
 		dragpiece.global_position = get_global_mouse_position() +dragoffset
 func _on_not_allowed_area_body_entered(body: Node2D) -> void:
 	dragpiece = null
-	$key.position = Vector2(startposx, startposy)
+	$key.position = check_point_pos
 
 
 func _on_win_body_entered(body: Node2D) -> void:
 	Global.key_room3_level3 = true
 	$key.visible = false
+	$key2.visible=true
+	$AnimationPlayer.play("win")
+	await $AnimationPlayer.animation_finished
+	get_tree().change_scene_to_file("res://scenes/level_3.tscn")
+	
+var check_point_pos
+func take_checkpoints():
+	while true:
+		check_point_pos= $key.global_position
+		print($key.global_position)
+		await get_tree().create_timer(6.0).timeout

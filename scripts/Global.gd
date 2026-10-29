@@ -64,6 +64,8 @@ var cur_position_level2 = Vector2(258, 595)
 var cur_position_level3= Vector2(831,598)
 var devil_crest_puzzle_state = false
 
+
+var wires = false
 var statues_collected = 0
 var statues_correct = 0
 var unlock_crest = false

@@ -16,9 +16,9 @@ func _process(delta: float) -> void:
 			2:get_tree().change_scene_to_file("res://scenes/shelf_2_room_1_level_3.tscn")
 			3:get_tree().change_scene_to_file("res://computer_room_2_level_3.tscn")
 			4:get_tree().change_scene_to_file("res://cab1_room2_level3.tscn")
+			7:get_tree().change_scene_to_file("res://roof_room_3_level_3.tscn")
 			5:pass
-			6:pass
-			7:pass
+			6:get_tree().change_scene_to_file("res://cab_1_room_3_level_3.tscn")
 			8:pass
 			9:pass
 var itemIntrId = null

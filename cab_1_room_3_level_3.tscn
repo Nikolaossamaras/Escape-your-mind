@@ -1,0 +1,172 @@
+[gd_scene load_steps=12 format=3 uid="uid://dryj0ujd1hnvt"]
+
+[ext_resource type="Script" uid="uid://dx3iwxfmwsc85" path="res://scripts/cab_1_room_3_level_3.gd" id="1_b2ega"]
+[ext_resource type="Texture2D" uid="uid://ct40ppp8narm5" path="res://assets/bg_darrk.png" id="1_omvso"]
+[ext_resource type="Texture2D" uid="uid://dpk187f88p3s2" path="res://assets/level3_scenes_items_etc.png" id="1_w64mj"]
+[ext_resource type="Texture2D" uid="uid://cmg16eh6kqd2d" path="res://assets/bg_grey_dark.png" id="3_6k268"]
+[ext_resource type="Texture2D" uid="uid://b4avgckdfeix2" path="res://assets/wires.png" id="4_rrwjr"]
+[ext_resource type="Texture2D" uid="uid://c6jumu0hjpgks" path="res://assets/glasses.png" id="6_x3oa0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrwjr"]
+size = Vector2(1385.0002, 485)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omvso"]
+size = Vector2(310.9043, 477.15445)
+
+[sub_resource type="Animation" id="Animation_ur2t1"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("key:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(488.77805, 493.59344), Vector2(657.99994, 493.59344)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Glasses:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.73, 0.86),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("key:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.84),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_k57w1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("key:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(488.77805, 493.59344)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Glasses:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("key:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iogtn"]
+_data = {
+&"RESET": SubResource("Animation_k57w1"),
+&"open": SubResource("Animation_ur2t1")
+}
+
+[node name="cab1_room3_level3" type="Node2D"]
+script = ExtResource("1_b2ega")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(568.25, 326.5)
+scale = Vector2(14.879746, 18.972221)
+texture = ExtResource("1_omvso")
+
+[node name="opened" type="Sprite2D" parent="."]
+position = Vector2(567.188, 326.318)
+scale = Vector2(0.399, 0.399)
+texture = ExtResource("1_w64mj")
+region_enabled = true
+region_rect = Rect2(6477.5264, 322.80566, 1494.8516, 1524.4529)
+
+[node name="BgGreyDark" type="Sprite2D" parent="opened"]
+position = Vector2(-2.977417, -35.884705)
+scale = Vector2(18.653639, 22.893772)
+texture = ExtResource("3_6k268")
+
+[node name="Wires_black" type="Sprite2D" parent="."]
+position = Vector2(560.7, 525.10004)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_rrwjr")
+region_enabled = true
+region_rect = Rect2(382.94287, 1023.68115, 1487.4515, 384.19653)
+
+[node name="Wires_red" type="Sprite2D" parent="Wires_black"]
+position = Vector2(10, -260.00024)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("4_rrwjr")
+region_enabled = true
+region_rect = Rect2(452.37378, 3109.3164, 1343.5051, 281.70264)
+
+[node name="area2" type="Area2D" parent="Wires_black"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wires_black/area2"]
+position = Vector2(19, -108.000244)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_rrwjr")
+
+[node name="lock" type="Sprite2D" parent="."]
+position = Vector2(567.1875, 326.31763)
+scale = Vector2(0.398511, 0.39851108)
+texture = ExtResource("1_w64mj")
+region_enabled = true
+region_rect = Rect2(4393.958, 262.8623, 1595.0693, 1651.1448)
+
+[node name="area1" type="Area2D" parent="lock"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lock/area1"]
+position = Vector2(340.92688, 282.56848)
+shape = SubResource("RectangleShape2D_omvso")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_iogtn")
+}
+
+[node name="key" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(488.77805, 493.59344)
+rotation = -1.5734129
+scale = Vector2(0.2628895, 0.2628895)
+texture = ExtResource("1_w64mj")
+region_enabled = true
+region_rect = Rect2(3027.6704, 7111.4756, 144.30518, 345.57227)
+
+[node name="Glasses" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-730.99805, -677)
+scale = Vector2(17.339844, 17.339844)
+texture = ExtResource("6_x3oa0")

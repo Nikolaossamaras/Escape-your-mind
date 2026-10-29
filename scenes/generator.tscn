@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwycl75kpc7wj"]
+
+[ext_resource type="Texture2D" uid="uid://dpk187f88p3s2" path="res://assets/level3_scenes_items_etc.png" id="1_5yxne"]
+[ext_resource type="Script" uid="uid://debw060if2sru" path="res://scripts/generator.gd" id="1_ef8yp"]
+[ext_resource type="Texture2D" uid="uid://b4avgckdfeix2" path="res://assets/wires.png" id="2_w5vnv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5yxne"]
+radius = 32.06244
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w5vnv"]
+radius = 24.186773
+
+[node name="generator" type="Node2D"]
+script = ExtResource("1_ef8yp")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(572.50006, 268.38022)
+scale = Vector2(0.5685305, 0.461391)
+texture = ExtResource("1_5yxne")
+region_enabled = true
+region_rect = Rect2(0, 0, 2021.0123, 2027.2275)
+
+[node name="red1" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="red1"]
+position = Vector2(417, 548)
+shape = SubResource("CircleShape2D_5yxne")
+debug_color = Color(0.8482095, 0.08214494, 0.32563344, 0.41960785)
+
+[node name="red2" type="Area2D" parent="."]
+position = Vector2(317, -87)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="red2"]
+position = Vector2(426, 549)
+shape = SubResource("CircleShape2D_5yxne")
+debug_color = Color(0.8074238, 0.17088622, 0.4147855, 0.41960785)
+
+[node name="black1" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="black1"]
+position = Vector2(425, 471)
+shape = SubResource("CircleShape2D_w5vnv")
+
+[node name="black2" type="Area2D" parent="."]
+position = Vector2(318, 74)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="black2"]
+position = Vector2(425, 471)
+shape = SubResource("CircleShape2D_w5vnv")
+
+[node name="red_wire" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(572.99994, 520)
+rotation = -0.25296962
+scale = Vector2(0.28686598, 0.20973381)
+texture = ExtResource("2_w5vnv")
+region_enabled = true
+region_rect = Rect2(410.28033, 3090.6965, 1352.3796, 439.3806)
+
+[node name="black_wire" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(595.1127, 525.9386)
+rotation = 0.2298711
+scale = Vector2(0.28686598, 0.20973381)
+texture = ExtResource("2_w5vnv")
+region_enabled = true
+region_rect = Rect2(408.00366, 866.2318, 1507.6523, 825.9313)

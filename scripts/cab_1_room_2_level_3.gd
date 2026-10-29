@@ -19,6 +19,7 @@ var digits := [0, 0, 0, 0]
 
 var hovered = null
 func _ready() -> void:
+	$Glasses/area1/CollisionShape2D.disabled = true
 	for path in AREAPATHS:
 		var area:Area2D = get_node(path)
 		area.mouse_entered.connect(enter.bind(area))
@@ -74,6 +75,7 @@ func _on_sumbit_pressed() -> void:
 		$input_code.visible = false
 		Global.play_sound("res://assets/music/sfx/unlock.mp3")
 		$lock.visible = false
+		$Glasses/area1/CollisionShape2D.disabled = false
 	else:
 		digits = [0, 0, 0, 0]
 		_update_labels()

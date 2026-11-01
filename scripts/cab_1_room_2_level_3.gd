@@ -47,6 +47,7 @@ func _process(delta: float) -> void:
 			print("glasses")
 			Global.glasses_level3_room2 = true
 			$Glasses.visible=false
+			Global.hint_number_level3 =3
 func _change_digit(index: int, amount: int) -> void:
 	Global.play_sound("res://assets/music/sfx/mechanism.mp3")
 	digits[index] = posmod(digits[index] + amount, 10)  

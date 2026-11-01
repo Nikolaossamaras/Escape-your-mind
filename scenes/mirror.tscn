@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkyc4oylxeewa"]
+
+[ext_resource type="Texture2D" uid="uid://dpk187f88p3s2" path="res://assets/level3_scenes_items_etc.png" id="1_5o7h0"]
+[ext_resource type="Script" uid="uid://gxi4j00w7get" path="res://scripts/mirror.gd" id="1_652kc"]
+
+[node name="mirror" type="Node2D"]
+script = ExtResource("1_652kc")
+
+[node name="bg" type="ColorRect" parent="."]
+offset_right = 1155.5509
+offset_bottom = 453.0
+color = Color(0.28627452, 0.10980392, 0, 1)
+
+[node name="bg3" type="ColorRect" parent="."]
+offset_left = -46.0
+offset_top = 452.0
+offset_right = 1195.0
+offset_bottom = 905.0
+color = Color(0.25882354, 0.12941177, 0.047058824, 1)
+
+[node name="bg2" type="Sprite2D" parent="."]
+position = Vector2(598, 341)
+scale = Vector2(0.33852383, 0.3385238)
+texture = ExtResource("1_5o7h0")
+region_enabled = true
+region_rect = Rect2(6146.395, 4096.452, 2039.9932, 2042.5464)

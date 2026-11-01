@@ -19,6 +19,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("action") and $back_text.visible:
 		$back_text.visible = false
 	if Input.is_action_just_pressed("left_click") and hovered:
+		Global.hint_number_level3 =2
 		match hovered.name:
 			"flower":b_text="water"
 			"car":b_text="grape"

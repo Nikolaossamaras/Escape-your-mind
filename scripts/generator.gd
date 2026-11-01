@@ -20,6 +20,7 @@ func exit(area) -> void:
 func _process(delta: float) -> void:
 	if $black_wire.visible ==true and $red_wire.visible == true:
 		Global.generator_com = true
+		Global.hint_number_level3 =8
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("left_click") and hovered:
 		pressed[hovered.name] = true

@@ -44,6 +44,7 @@ func _on_win_body_entered(body: Node2D) -> void:
 	$key2.visible=true
 	$AnimationPlayer.play("win")
 	await $AnimationPlayer.animation_finished
+	Global.hint_number_level3 =6
 	get_tree().change_scene_to_file("res://scenes/level_3.tscn")
 	
 var check_point_pos

@@ -34,7 +34,7 @@ var Door8state = "closed"
 var Door9state = "closed"
 var Door10state = "closed"
 var Door11state = "closed"
-var generator_com = false
+var generator_com = true
 var level3_com = false
 
 var cur_statue = null
@@ -59,12 +59,17 @@ var statues_positions_level2 = {
 	3:{"x":163.0,"y":528.0},
 	4:{"x":786.0,"y":528.0}
 }
+var spawn_ghost = null
 var cur_position_level1 = Vector2(765, 625)
 var cur_position_level2 = Vector2(258, 595)
 var cur_position_level3= Vector2(831,598)
 var devil_crest_puzzle_state = false
-
-
+var hints_available_level3 = 3
+var hints_available_level1 = 3
+var hints_available_level2 = 3
+var hint_number_level3 = 1
+var hint_number_level2 = 1
+var hint_number_level1 = 1
 var wires = false
 var statues_collected = 0
 var statues_correct = 0

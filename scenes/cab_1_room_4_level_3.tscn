@@ -1,0 +1,194 @@
+[gd_scene load_steps=7 format=3 uid="uid://da0th7sucvyfs"]
+
+[ext_resource type="Script" uid="uid://dnsw457pcigf6" path="res://scripts/cab_1_room_4_level_3.gd" id="1_blr0q"]
+[ext_resource type="Texture2D" uid="uid://dpk187f88p3s2" path="res://assets/level3_scenes_items_etc.png" id="1_xgpun"]
+[ext_resource type="Texture2D" uid="uid://ct40ppp8narm5" path="res://assets/bg_darrk.png" id="1_ywjrc"]
+[ext_resource type="Texture2D" uid="uid://cmg16eh6kqd2d" path="res://assets/bg_grey_dark.png" id="4_l1b86"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blr0q"]
+size = Vector2(157.92883, 344.28494)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywjrc"]
+size = Vector2(319.2782, 483.2621)
+
+[node name="cab1_room4_level3" type="Node2D"]
+script = ExtResource("1_blr0q")
+
+[node name="bg" type="Sprite2D" parent="."]
+position = Vector2(538.5, 328)
+scale = Vector2(15.759493, 19.888887)
+texture = ExtResource("1_ywjrc")
+
+[node name="opened" type="Sprite2D" parent="."]
+position = Vector2(565, 334)
+scale = Vector2(0.31659836, 0.3165984)
+texture = ExtResource("1_xgpun")
+region_enabled = true
+region_rect = Rect2(6239.599, 0, 1952.4009, 2100.8845)
+
+[node name="key" type="Area2D" parent="opened"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="opened/key"]
+position = Vector2(-22.109985, 86.86072)
+shape = SubResource("RectangleShape2D_blr0q")
+
+[node name="locked" type="Sprite2D" parent="."]
+position = Vector2(565, 334)
+scale = Vector2(0.31659836, 0.3165984)
+texture = ExtResource("1_xgpun")
+region_enabled = true
+region_rect = Rect2(4105.52, -0.99063873, 2014.7959, 2029.8286)
+
+[node name="lock" type="Area2D" parent="locked"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="locked/lock"]
+position = Vector2(412.063, 355.33984)
+shape = SubResource("RectangleShape2D_ywjrc")
+
+[node name="input_code" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="Panel" parent="input_code"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -319.5
+offset_top = -247.5
+offset_right = 319.5
+offset_bottom = 247.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="back" type="Button" parent="input_code/Panel"]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 1.5
+offset_right = 72.5
+offset_bottom = 70.388885
+theme_override_font_sizes/font_size = 32
+text = "X"
+
+[node name="sumbit" type="Button" parent="input_code/Panel"]
+layout_mode = 0
+offset_left = 264.5
+offset_top = 435.5
+offset_right = 382.5
+offset_bottom = 485.5
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 32
+text = "Sumbit"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="input_code/Panel"]
+layout_mode = 0
+offset_left = 300.5
+offset_top = 55.5
+offset_right = 340.5
+offset_bottom = 247.5
+scale = Vector2(2, 2)
+
+[node name="character1" type="Label" parent="input_code/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="remove1" type="Button" parent="input_code/Panel/VBoxContainer/character1"]
+layout_mode = 0
+offset_left = -27.0
+offset_top = 7.0
+offset_right = -9.0
+offset_bottom = 38.0
+text = "<"
+
+[node name="add1" type="Button" parent="input_code/Panel/VBoxContainer/character1"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 7.0
+offset_right = 48.0
+offset_bottom = 38.0
+text = ">"
+
+[node name="character2" type="Label" parent="input_code/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="remove2" type="Button" parent="input_code/Panel/VBoxContainer/character2"]
+layout_mode = 0
+offset_left = -27.0
+offset_top = 7.0
+offset_right = -9.0
+offset_bottom = 38.0
+text = "<"
+
+[node name="add2" type="Button" parent="input_code/Panel/VBoxContainer/character2"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 7.0
+offset_right = 48.0
+offset_bottom = 38.0
+text = ">"
+
+[node name="character3" type="Label" parent="input_code/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="remove3" type="Button" parent="input_code/Panel/VBoxContainer/character3"]
+layout_mode = 0
+offset_left = -27.0
+offset_top = 7.0
+offset_right = -9.0
+offset_bottom = 38.0
+text = "<"
+
+[node name="add3" type="Button" parent="input_code/Panel/VBoxContainer/character3"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 7.0
+offset_right = 48.0
+offset_bottom = 38.0
+text = ">"
+
+[node name="character4" type="Label" parent="input_code/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="remove4" type="Button" parent="input_code/Panel/VBoxContainer/character4"]
+layout_mode = 0
+offset_left = -27.0
+offset_top = 7.0
+offset_right = -9.0
+offset_bottom = 38.0
+text = "<"
+
+[node name="add4" type="Button" parent="input_code/Panel/VBoxContainer/character4"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 7.0
+offset_right = 48.0
+offset_bottom = 38.0
+text = ">"
+
+[node name="no_key" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(553.25, 345)
+scale = Vector2(3.4142857, 7.3076925)
+texture = ExtResource("4_l1b86")
+
+[connection signal="pressed" from="input_code/Panel/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="input_code/Panel/sumbit" to="." method="_on_sumbit_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character1/remove1" to="." method="_on_remove_1_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character1/add1" to="." method="_on_add_1_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character2/remove2" to="." method="_on_remove_2_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character2/add2" to="." method="_on_add_2_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character3/remove3" to="." method="_on_remove_3_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character3/add3" to="." method="_on_add_3_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character4/remove4" to="." method="_on_remove_4_pressed"]
+[connection signal="pressed" from="input_code/Panel/VBoxContainer/character4/add4" to="." method="_on_add_4_pressed"]

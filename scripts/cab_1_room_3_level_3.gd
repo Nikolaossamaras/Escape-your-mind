@@ -35,5 +35,6 @@ func _process(delta: float) -> void:
 					$lock.visible =false
 			"area2":
 				print("area2")
-				$Wires_black.visible = false 
+				$Wires_black.visible = false
+				Global.hint_number_level3 =7 
 				Global.wires = true

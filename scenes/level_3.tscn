@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://b0spyd4lgq3kl"]
+[gd_scene load_steps=19 format=3 uid="uid://b0spyd4lgq3kl"]
 
 [ext_resource type="Texture2D" uid="uid://cdoq8vdagfn46" path="res://assets/level3.png" id="1_70nk6"]
 [ext_resource type="Script" uid="uid://dfyy2shstloxm" path="res://scripts/level_3.gd" id="1_ah8om"]
@@ -33,7 +33,14 @@ size = Vector2(71, 57)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xqnf"]
 size = Vector2(42, 91)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_una4e"]
+size = Vector2(108, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ema3p"]
+size = Vector2(115, 61)
+
 [node name="level3" type="Node2D"]
+position = Vector2(-1, 0)
 script = ExtResource("1_ah8om")
 
 [node name="Gray" type="Sprite2D" parent="."]
@@ -51,6 +58,30 @@ region_rect = Rect2(512.37396, 553.00006, 3437.9077, 2342.244)
 [node name="Player" parent="." instance=ExtResource("4_1pn4d")]
 position = Vector2(831, 598)
 limit_right_offset = 1050
+
+[node name="Hint" type="CanvasLayer" parent="Player"]
+visible = false
+
+[node name="Panel" type="Panel" parent="Player/Hint"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -253.99997
+offset_right = -197.79999
+offset_bottom = -205.29999
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(10, 10)
+
+[node name="hint_text" type="Label" parent="Player/Hint"]
+offset_left = 423.0
+offset_top = 170.0
+offset_right = 463.0
+offset_bottom = 193.0
+text = "HINT"
 
 [node name="doors" type="Node" parent="."]
 
@@ -135,6 +166,29 @@ shape = SubResource("RectangleShape2D_p3r0x")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/mirror_room4"]
 position = Vector2(134, 101.5)
 shape = SubResource("RectangleShape2D_5xqnf")
+
+[node name="Spawns" type="Node" parent="."]
+
+[node name="spawn1" type="Area2D" parent="Spawns"]
+position = Vector2(983, 207)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawns/spawn1"]
+position = Vector2(3, 2)
+shape = SubResource("RectangleShape2D_una4e")
+
+[node name="spawn2" type="Area2D" parent="Spawns"]
+position = Vector2(389, 54)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawns/spawn2"]
+position = Vector2(-2, 1)
+shape = SubResource("RectangleShape2D_ema3p")
+
+[node name="spawn3" type="Area2D" parent="Spawns"]
+position = Vector2(199, 553)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawns/spawn3"]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_ema3p")
 
 [connection signal="body_entered" from="interactions/shelf1_room1" to="." method="_on_shelf_1_room_1_body_entered"]
 [connection signal="body_exited" from="interactions/shelf1_room1" to="." method="_on_shelf_1_room_1_body_exited"]

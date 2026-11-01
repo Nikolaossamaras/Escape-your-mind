@@ -232,6 +232,16 @@ position = Vector2(188.30888, 461)
 rotation = 1.5707964
 scale = Vector2(3.8390002, 2.5772223)
 
+[node name="Hint" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="Hint"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="hint_text" type="Label" parent="Hint"]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [connection signal="timeout" from="m2_cd" to="." method="_on_m_2_cd_timeout"]
 [connection signal="body_entered" from="spawns/spawn2" to="." method="_on_spawn_2_body_entered"]
 [connection signal="body_exited" from="spawns/spawn2" to="." method="_on_spawn_2_body_exited"]

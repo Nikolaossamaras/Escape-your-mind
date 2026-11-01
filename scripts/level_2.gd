@@ -5,6 +5,16 @@ var spawn1 = false
 var spawn2 = false
 var spawn3 = false
 @export var debug = false
+
+var hints = [
+	"Count the roses of the same color \nas the ones on the table",
+	"The names hide numbers , Use the names on the walls",
+	"It's just numbered symbols!",
+	"Follow the road",
+	"fill the letters",
+	"Place the statues"
+]
+
 func spawn_nun(spawn_point: Node2D, dir: int) -> void:
 	
 	if spawn_point == null:
@@ -24,7 +34,25 @@ func _ready() -> void:
 	$Player.position = Global.cur_position_level2
 	Global.cur_level=2
 var can_m3_spawn =true
+var ask_hint = false
+@onready var hint_canvas = $Hint
+@onready var hint_txt = $Hint/hint_text
+func start_timer_hint():
+	await get_tree().create_timer(2.0).timeout
+	hint_canvas.visible = false
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("left_click"):
+		ask_hint = true
+	if ask_hint:
+		hint_canvas.visible=true
+		if Global.hints_available_level2 !=0: 
+			hint_txt.text = hints[Global.hint_number_level2-1]
+			Global.hints_available_level2-=1
+			ask_hint = false
+		else:
+			hint_txt.text="No hints available"
+			ask_hint = false
+		start_timer_hint()
 	if sm2:
 		sm2 = false
 		await get_tree().create_timer(0.3).timeout

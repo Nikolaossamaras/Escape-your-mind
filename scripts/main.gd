@@ -8,10 +8,12 @@ func _on_level_1_pressed() -> void:
 	Global.Door2state ="closed"
 	Global.Door3state ="closed"
 	Global.Door4state ="closed"
+	Global.cur_position_level1=Vector2(765, 625)
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 
 func _on_level_2_pressed() -> void:
+	Global.cur_correct_statues_level2=Vector2(258, 595)
 	Global.Door5state ="closed"
 	Global.Door6state ="closed"
 	Global.Door7state ="closed"
@@ -20,6 +22,10 @@ func _on_level_2_pressed() -> void:
 
 
 func _on_level_3_pressed() -> void:
+	Global.cur_position_level3=Vector2(831,598)
+	Global.Door9state ="closed"
+	Global.Door10state="closed"
+	Global.Door11state="closed"
 	get_tree().change_scene_to_file("res://scenes/level_3.tscn")
 
 

@@ -10,16 +10,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("action"):
 		if inarea and Global.generator_com :
+			Global.spawn_ghost = 3
 			self.queue_free()
 
 
 func _on_use_area_body_entered(body: Node2D) -> void:
 	if body.has_method("player"):	
 		inarea = true
-		print(str(inarea))
+
 
 
 func _on_use_area_body_exited(body: Node2D) -> void:
 	if body.has_method("player"):
 		inarea = false
-		print(str(inarea))

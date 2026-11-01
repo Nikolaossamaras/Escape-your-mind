@@ -68,6 +68,7 @@ func _ready():
 		print("test8")
 	elif Global.intrDoor9:
 		Global.intrDoor9=false
+		
 		door = 11
 		print("test8")
 	elif Global.intrDoor10:
@@ -156,14 +157,30 @@ func _on_sumbit_pressed() -> void:
 			2:Global.Door2state="opened"
 			3:Global.Door3state="opened"
 			4:Global.Door4state="opened"
-			5:Global.Door5state="opened"
-			6:Global.Door6state="opened"
-			7:Global.Door7state="opened"
+			5:
+				Global.Door5state="opened"
+				Global.hint_number_level2 =3
+			6:
+				Global.Door6state="opened"
+				Global.hint_number_level2 =4
+			7:
+				Global.Door7state="opened"
+				Global.hint_number_level2 =5
 			8:Global.Door8state="opened"
-			9:Global.cab2state="opened"
-			10:Global.cab3state="opened"
-			11:Global.Door9state="opened"
-			12:Global.Door10state="opened"
+			9:
+				Global.cab2state="opened"
+				Global.hint_number_level2 =2
+			10:
+				Global.cab3state="opened"
+				Global.hint_number_level2 =6
+			11:
+				Global.Door9state="opened"
+				Global.hint_number_level3 =3
+				Global.spawn_ghost = 1
+			12:
+				Global.Door10state="opened"
+				Global.hint_number_level3 =5
+				Global.spawn_ghost = 2
 		match door:
 			1:Global.spawnnun1 = true
 			2:Global.spawnnun2 = true

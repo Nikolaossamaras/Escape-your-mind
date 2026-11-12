@@ -26,8 +26,11 @@ func _process(delta: float) -> void:
 		hovered_area.get_parent().visible = false
 		print("clicked")
 		print(Global.statues_collected)
-		
-		
+	if Global.statues_collected == 3:
+		Global.hint_number_level1=9
+		$statue1.visible = false
+		$statue2.visible = false
+		$statue3.visible = false
 	
 func enter(area: Area2D) -> void:
 	print("enter")

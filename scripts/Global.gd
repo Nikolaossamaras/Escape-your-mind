@@ -38,7 +38,7 @@ var generator_com = true
 var level3_com = false
 
 var cur_statue = null
-var cur_correct_statues_level2 =0
+var cur_correct_statues_level2:int = 0
 
 var statues_place_2 = 0 
 
@@ -132,16 +132,27 @@ func play_music(path: String) -> void:
 	music_player.play()
 
 var play =true
+var cur_sfx_player =[]
+
 func play_sound(path: String) -> AudioStreamPlayer:
+	if path =="none":
+		for sound in cur_sfx_player:
+			if is_instance_valid(sound):
+				sound.stop()
+				sound.queue_free()
+				cur_sfx_player.clear()
+		return
+
 	# Is this exact sound already playing? If so, leave it alone and let it finish.
 	for p in get_tree().get_nodes_in_group("sfx"):
 		if p.has_meta("sfx_path") and p.get_meta("sfx_path") == path and p.playing:
 			return p
-
-	var stream = load(path)
+	var stream
+	stream = load(path)
 	if stream == null:
 		push_warning("Could not load audio: " + path)
 		return null
+
 
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
@@ -150,7 +161,10 @@ func play_sound(path: String) -> AudioStreamPlayer:
 	player.add_to_group("sfx") # so _process keeps its volume updated
 	add_child(player)
 	player.finished.connect(player.queue_free)
+	cur_sfx_player.append(player)
+
 	player.play()
+
 	return player
 		
 

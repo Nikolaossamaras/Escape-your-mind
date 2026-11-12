@@ -62,6 +62,36 @@ region_rect = Rect2(0, 0, 256.6003, 255.38573)
 [node name="Player" parent="." instance=ExtResource("3_eqxsl")]
 position = Vector2(266, 583)
 
+[node name="Hint" type="CanvasLayer" parent="Player"]
+visible = false
+
+[node name="Panel" type="Panel" parent="Player/Hint"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -247.0
+offset_top = -213.0
+offset_right = 245.0
+offset_bottom = 279.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="hint_text" type="Label" parent="Player/Hint/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -102.0
+offset_right = 16.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="border" type="StaticBody2D" parent="."]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border"]
@@ -231,16 +261,6 @@ scale = Vector2(5.021739, 4.2)
 position = Vector2(188.30888, 461)
 rotation = 1.5707964
 scale = Vector2(3.8390002, 2.5772223)
-
-[node name="Hint" type="CanvasLayer" parent="."]
-
-[node name="Panel" type="Panel" parent="Hint"]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="hint_text" type="Label" parent="Hint"]
-offset_right = 40.0
-offset_bottom = 23.0
 
 [connection signal="timeout" from="m2_cd" to="." method="_on_m_2_cd_timeout"]
 [connection signal="body_entered" from="spawns/spawn2" to="." method="_on_spawn_2_body_entered"]

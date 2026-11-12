@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://ba6ffju633r6s"]
+[gd_scene load_steps=10 format=3 uid="uid://ba6ffju633r6s"]
 
 [ext_resource type="Texture2D" uid="uid://bnp2tv7ql5v34" path="res://assets/bg_pause.jpg" id="1_f1d2v"]
 [ext_resource type="Script" uid="uid://ddld6s0ql3piy" path="res://scripts/pause.gd" id="1_m0klm"]
@@ -11,6 +11,10 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aicil"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jn4bt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m0klm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r1fnm"]
 
 [node name="pause" type="Node2D"]
 script = ExtResource("1_m0klm")
@@ -195,6 +199,127 @@ theme_override_fonts/font = ExtResource("2_r8yp4")
 theme_override_font_sizes/font_size = 90
 text = "X"
 
+[node name="input_map" type="Button" parent="Settings"]
+offset_left = 385.0
+offset_top = 449.0
+offset_right = 803.0
+offset_bottom = 568.0
+theme_override_constants/outline_size = 30
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxTexture_m0klm")
+text = "Change keybinds"
+
+[node name="keybinds" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="Panel" parent="keybinds"]
+offset_left = 144.0
+offset_top = 82.0
+offset_right = 1007.0
+offset_bottom = 581.0
+
+[node name="action_key" type="Button" parent="keybinds"]
+offset_left = 215.0
+offset_top = 120.0
+offset_right = 412.0
+offset_bottom = 175.0
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1fnm")
+text = "Change action key"
+
+[node name="action_label" type="Label" parent="keybinds"]
+offset_left = 292.0
+offset_top = 198.0
+offset_right = 332.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.47843137, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+text = "E"
+
+[node name="back_key" type="Button" parent="keybinds"]
+offset_left = 505.0
+offset_top = 120.0
+offset_right = 702.0
+offset_bottom = 175.0
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1fnm")
+text = "Change back key"
+
+[node name="back_label" type="Label" parent="keybinds"]
+offset_left = 549.0
+offset_top = 198.0
+offset_right = 658.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.47843137, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+text = "backspace"
+
+[node name="pause_key" type="Button" parent="keybinds"]
+offset_left = 739.0
+offset_top = 113.0
+offset_right = 960.7818
+offset_bottom = 170.0
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1fnm")
+text = "Change pause key"
+
+[node name="pause_label" type="Label" parent="keybinds"]
+offset_left = 832.0
+offset_top = 198.0
+offset_right = 872.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.47843137, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+text = "esc"
+
+[node name="Note_key" type="Button" parent="keybinds"]
+offset_left = 519.0
+offset_top = 304.0
+offset_right = 716.0
+offset_bottom = 359.0
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r1fnm")
+text = "Change Note key"
+
+[node name="Note_label" type="Label" parent="keybinds"]
+offset_left = 600.0
+offset_top = 376.0
+offset_right = 640.0
+offset_bottom = 423.0
+theme_override_colors/font_color = Color(0, 0, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.47843137, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_r8yp4")
+theme_override_font_sizes/font_size = 50
+text = "Q"
+
+[node name="exit_keys" type="Button" parent="keybinds"]
+offset_left = 976.0
+offset_top = 84.0
+offset_right = 1004.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(1, 0.08627451, 0.08627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "X"
+
 [connection signal="pressed" from="continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="main" to="." method="_on_main_pressed"]
@@ -203,3 +328,9 @@ text = "X"
 [connection signal="pressed" from="Settings/sfx_down" to="." method="_on_sfx_down_pressed"]
 [connection signal="pressed" from="Settings/sfx_up" to="." method="_on_sfx_up_pressed"]
 [connection signal="pressed" from="Settings/close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Settings/input_map" to="." method="_on_input_map_pressed"]
+[connection signal="pressed" from="keybinds/action_key" to="." method="_on_action_key_pressed"]
+[connection signal="pressed" from="keybinds/back_key" to="." method="_on_back_key_pressed"]
+[connection signal="pressed" from="keybinds/pause_key" to="." method="_on_pause_key_pressed"]
+[connection signal="pressed" from="keybinds/Note_key" to="." method="_on_note_key_pressed"]
+[connection signal="pressed" from="keybinds/exit_keys" to="." method="_on_exit_keys_pressed"]

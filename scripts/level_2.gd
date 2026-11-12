@@ -29,14 +29,15 @@ func spawn_nun(spawn_point: Node2D, dir: int) -> void:
 
 func _ready() -> void:
 	Global.count(Global.cur_level)
-	if Global.cur_correct_statues_level2 == 4:
+	if int(Global.cur_correct_statues_level2) == 4:
 		Global.level2_com = true
 	$Player.position = Global.cur_position_level2
 	Global.cur_level=2
+	
 var can_m3_spawn =true
 var ask_hint = false
-@onready var hint_canvas = $Hint
-@onready var hint_txt = $Hint/hint_text
+@onready var hint_canvas = $Player/Hint
+@onready var hint_txt = $Player/Hint/Panel/hint_text
 func start_timer_hint():
 	await get_tree().create_timer(2.0).timeout
 	hint_canvas.visible = false

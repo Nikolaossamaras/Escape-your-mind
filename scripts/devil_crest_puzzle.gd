@@ -25,9 +25,10 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().change_scene_to_file("res://scenes/devil_crest_puzzle.tscn")
 	if correct == 6:
+		Global.hint_number_level1=8
 		print("all correct")
 		Global.devil_crest_puzzle_state = true		
-		$correct.visible=true
+		$correct.visible=true	
 		Global.play_sound("res://assets/music/sfx/creak.mp3")
 		$to_next_scene.start()
 		correct =0

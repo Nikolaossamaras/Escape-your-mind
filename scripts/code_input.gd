@@ -153,9 +153,15 @@ func _on_sumbit_pressed() -> void:
 		if door == 1 or 2 or 3 or 4:
 			Global.play_sound("res://assets/music/sfx/unlock.mp3")
 		match door: #opened check
-			1:Global.Door1state="opened"
-			2:Global.Door2state="opened"
-			3:Global.Door3state="opened"
+			1:
+				Global.Door1state="opened"
+				Global.hint_number_level1=2
+			2:
+				Global.Door2state="opened"
+				Global.hint_number_level1=4
+			3:
+				Global.Door3state="opened"
+				Global.hint_number_level1=7
 			4:Global.Door4state="opened"
 			5:
 				Global.Door5state="opened"

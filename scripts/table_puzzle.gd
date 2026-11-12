@@ -21,6 +21,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if correct_pieces ==6:
+		Global.hint_number_level1=6
 		$LabyrinthPuzzle.visible = true
 		$pieces/piece1.visible = false
 		$pieces/piece2.visible = false
@@ -38,16 +39,18 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().change_scene_to_file("res://scenes/table_puzzle.tscn")
 	if Input.is_action_just_pressed("left_click") and hovered_area:
+		Global.play_sound("res://assets/music/sfx/chair.mp3")
 		dragged_piece = hovered_area.get_parent()
 		drag_offset = dragged_piece.global_position - get_global_mouse_position()
 
 	if Input.is_action_just_released("left_click") :
-		Global.play_sound("res://assets/music/sfx/chair.mp3")
+		Global.play_sound("none")
 		dragged_piece = null
+		
+	
 
 	if dragged_piece:
 		dragged_piece.global_position = get_global_mouse_position() + drag_offset
-
 func enter(area: Area2D) -> void:
 	hovered_area = area
 

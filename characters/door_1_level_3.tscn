@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://co6qiwh1006yd"]
+[gd_scene format=3 uid="uid://co6qiwh1006yd"]
 
 [ext_resource type="Texture2D" uid="uid://00c1mo6b6p07" path="res://assets/level1_map.png" id="1_dcdjb"]
 [ext_resource type="Script" uid="uid://dj3g5c6uixxs6" path="res://scripts/door_1_level_3.gd" id="2_8j86d"]
@@ -9,25 +9,31 @@ size = Vector2(23, 5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykeqw"]
 size = Vector2(22, 8)
 
-[node name="door1_level3" type="Sprite2D"]
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dcdjb"]
+polygon = PackedVector2Array(-11, -3, 11, -3, 11, 5, -11, 5)
+
+[node name="door1_level3" type="Sprite2D" unique_id=852390105]
 texture = ExtResource("1_dcdjb")
 region_enabled = true
 region_rect = Rect2(71.510666, 448.52737, 23.03804, 10.774017)
 script = ExtResource("2_8j86d")
 
-[node name="use_area" type="Area2D" parent="."]
+[node name="use_area" type="Area2D" parent="." unique_id=1945700766]
 position = Vector2(0, 2)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="use_area"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="use_area" unique_id=872994371]
 position = Vector2(0.5, -11.5)
 shape = SubResource("RectangleShape2D_hlyms")
 debug_color = Color(0.60627854, 0.5053712, 0.53265035, 0.41960785)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1674138675]
 position = Vector2(0, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1080441032]
 shape = SubResource("RectangleShape2D_ykeqw")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1802894539]
+occluder = SubResource("OccluderPolygon2D_dcdjb")
 
 [connection signal="body_entered" from="use_area" to="." method="_on_use_area_body_entered"]
 [connection signal="body_exited" from="use_area" to="." method="_on_use_area_body_exited"]

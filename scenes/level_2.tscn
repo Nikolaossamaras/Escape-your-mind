@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://covd6ec3w11ap"]
+[gd_scene format=3 uid="uid://covd6ec3w11ap"]
 
 [ext_resource type="Texture2D" uid="uid://dfetbxos7pybg" path="res://level2.png" id="1_3bmlt"]
 [ext_resource type="Script" uid="uid://boeb665p3tlaw" path="res://scripts/level_2.gd" id="1_eqxsl"]
@@ -40,32 +40,56 @@ size = Vector2(8.5737915, 24.30629)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hey2k"]
 size = Vector2(30, 286)
 
-[node name="level2" type="Node2D"]
+[sub_resource type="Environment" id="Environment_6cvei"]
+background_mode = 3
+tonemap_mode = 3
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 1.14
+glow_bloom = 0.16
+glow_blend_mode = 0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6cvei"]
+polygon = PackedVector2Array(171, 512, 158, 648, 179, 645, 182, 513, 360, 513, 360, 503, 185.49567, 507.54437, 188, 47, 354.29425, 48.622387, 357, 74, 359, 71, 360, 49, 880, 50, 876, 230, 488, 230, 491, 233, 875, 235, 879, 422, 465, 421, 466, 426, 878, 428, 879, 461, 907, 469, 912, 28, 798, 28, 172, 36, 168, 508)
+
+[sub_resource type="Gradient" id="Gradient_6cvei"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_que50"]
+gradient = SubResource("Gradient_6cvei")
+fill = 1
+fill_from = Vector2(0.5099715, 0.5641026)
+fill_to = Vector2(0.24786325, 0.17948718)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_que50"]
+polygon = PackedVector2Array(355, 425, 360, 426, 359, 318, 813, 317, 812, 311, 359, 311, 359, 184, 355, 184)
+
+[node name="level2" type="Node2D" unique_id=1142484995]
 script = ExtResource("1_eqxsl")
 debug = true
 
-[node name="m2_cd" type="Timer" parent="."]
+[node name="m2_cd" type="Timer" parent="." unique_id=1989331015]
 wait_time = 5.0
 
-[node name="bg" type="Sprite2D" parent="."]
+[node name="bg" type="Sprite2D" parent="." unique_id=291075018]
 position = Vector2(602.75, 355.25)
 scale = Vector2(6.9293785, 17.695122)
 texture = ExtResource("1_pbc48")
 
-[node name="bg2" type="Sprite2D" parent="."]
+[node name="bg2" type="Sprite2D" parent="." unique_id=354446530]
 position = Vector2(534, 323.00003)
 scale = Vector2(2.8046875, 2.5862746)
 texture = ExtResource("1_3bmlt")
 region_enabled = true
 region_rect = Rect2(0, 0, 256.6003, 255.38573)
 
-[node name="Player" parent="." instance=ExtResource("3_eqxsl")]
+[node name="Player" parent="." unique_id=1295052664 instance=ExtResource("3_eqxsl")]
 position = Vector2(266, 583)
 
-[node name="Hint" type="CanvasLayer" parent="Player"]
+[node name="Hint" type="CanvasLayer" parent="Player" unique_id=869532373]
 visible = false
 
-[node name="Panel" type="Panel" parent="Player/Hint"]
+[node name="Panel" type="Panel" parent="Player/Hint" unique_id=1024263913]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -78,7 +102,7 @@ offset_bottom = 279.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="hint_text" type="Label" parent="Player/Hint/Panel"]
+[node name="hint_text" type="Label" parent="Player/Hint/Panel" unique_id=1513326345]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -92,175 +116,194 @@ offset_bottom = -79.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="border" type="StaticBody2D" parent="."]
+[node name="border" type="StaticBody2D" parent="." unique_id=374956737]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border"]
-polygon = PackedVector2Array(188, 510, 359, 510, 359, 513, 188, 512, 188, 624, 435, 623, 435, 595, 500, 596, 500, 575, 538, 575, 538, 623, 696.40753, 623.4659, 697, 593, 735, 593, 735.07733, 623.5796, 878, 624, 878, 424, 466, 425, 465, 421, 878, 422, 878, 233, 485, 233, 484, 229, 878, 230, 877, 152, 847, 153, 847, 88, 879, 89, 878, 49, 359, 49, 360, 83, 355, 83, 356, 49, 188, 50, 188, 509, 185, 508, 101, 22, 505, -107, 1140, -36, 974, 712, 61, 712, 155, 517, 189, 512, 188, 512)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border" unique_id=878720653]
+polygon = PackedVector2Array(188, 510, 212.3644, 510, 359, 510, 359, 513, 188, 512, 188, 624, 435, 623, 435, 595, 500, 596, 500, 575, 538, 575, 538, 623, 696.40753, 623.4659, 697, 593, 735, 593, 735.07733, 623.5796, 878, 624, 878, 424, 466, 425, 465, 421, 878, 422, 878, 233, 485, 233, 484, 229, 878, 230, 877, 152, 847, 153, 847, 88, 879, 89, 878, 49, 359, 49, 360, 83, 355, 83, 356, 49, 188, 50, 188, 509, 185, 508, 101, 22, 505, -107, 1140, -36, 974, 712, 61, 712, 155, 517, 189, 512, 188, 512)
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="border"]
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="border" unique_id=1505922585]
 polygon = PackedVector2Array(356, 427, 359, 427, 359, 316, 813, 316, 813, 312, 377, 313, 359, 313, 359, 176, 355, 176)
 
-[node name="spawns" type="Node" parent="."]
+[node name="spawns" type="Node" parent="." unique_id=1742441389]
 
-[node name="spawn1" type="Area2D" parent="spawns"]
+[node name="spawn1" type="Area2D" parent="spawns" unique_id=22896541]
 position = Vector2(274, 89)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn1" unique_id=1875486254]
 position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_172wr")
 
-[node name="spawn2" type="Area2D" parent="spawns"]
+[node name="spawn2" type="Area2D" parent="spawns" unique_id=1108521372]
 position = Vector2(641, 272)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn2" unique_id=439227065]
 position = Vector2(0.5, 1)
 shape = SubResource("RectangleShape2D_172wr")
 
-[node name="spawn3" type="Area2D" parent="spawns"]
+[node name="spawn3" type="Area2D" parent="spawns" unique_id=102299722]
 position = Vector2(820, 476)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawns/spawn3" unique_id=794069448]
 position = Vector2(0.5, 1)
 shape = SubResource("RectangleShape2D_172wr")
 
-[node name="interactions" type="Node" parent="."]
+[node name="interactions" type="Node" parent="." unique_id=635733242]
 
-[node name="statue1" type="Area2D" parent="interactions"]
+[node name="statue1" type="Area2D" parent="interactions" unique_id=254925453]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue1" unique_id=676877131]
 position = Vector2(198, 603)
 shape = SubResource("RectangleShape2D_pbc48")
 debug_color = Color(0.8951919, 0.26474848, 0.46390176, 0.41960785)
 
-[node name="statue2" type="Area2D" parent="interactions"]
+[node name="statue2" type="Area2D" parent="interactions" unique_id=282020858]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue2" unique_id=156060891]
 position = Vector2(370, 335)
 shape = SubResource("RectangleShape2D_pbc48")
 debug_color = Color(0.8953325, 0.30618212, 0.24204743, 0.41960785)
 
-[node name="statue3" type="Area2D" parent="interactions"]
+[node name="statue3" type="Area2D" parent="interactions" unique_id=19345672]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue3" unique_id=1832702150]
 position = Vector2(198, 406)
 shape = SubResource("RectangleShape2D_pbc48")
 debug_color = Color(0.914189, 0.27288565, 0.27357012, 0.41960785)
 
-[node name="statue4" type="Area2D" parent="interactions"]
+[node name="statue4" type="Area2D" parent="interactions" unique_id=633130808]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/statue4" unique_id=917295617]
 position = Vector2(464, 62)
 shape = SubResource("RectangleShape2D_pbc48")
 debug_color = Color(0.9987348, 0.033078052, 7.70092e-07, 0.41960785)
 
-[node name="cab1" type="Area2D" parent="interactions"]
+[node name="cab1" type="Area2D" parent="interactions" unique_id=743512752]
 position = Vector2(464, 62)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab1" unique_id=1285872341]
 position = Vector2(369, 58)
 shape = SubResource("RectangleShape2D_wo48x")
 
-[node name="cab2" type="Area2D" parent="interactions"]
+[node name="cab2" type="Area2D" parent="interactions" unique_id=40842380]
 position = Vector2(467, 586)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab2" unique_id=1413214724]
 position = Vector2(52, -30)
 shape = SubResource("RectangleShape2D_b4j7a")
 debug_color = Color(0.65898937, 0.49857312, 0.3699097, 0.41960785)
 
-[node name="cab3" type="Area2D" parent="interactions"]
+[node name="cab3" type="Area2D" parent="interactions" unique_id=54408754]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab3" unique_id=561891965]
 position = Vector2(467, 586)
 shape = SubResource("RectangleShape2D_eqxsl")
 debug_color = Color(0.72339886, 0.46917218, 0.25845376, 0.41960785)
 
-[node name="cab4" type="Area2D" parent="interactions"]
+[node name="cab4" type="Area2D" parent="interactions" unique_id=1677438748]
 position = Vector2(664, 608)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/cab4" unique_id=2125730772]
 position = Vector2(52, -30)
 shape = SubResource("RectangleShape2D_b4j7a")
 debug_color = Color(0.65898937, 0.49857312, 0.3699097, 0.41960785)
 
-[node name="name1" type="Area2D" parent="interactions"]
+[node name="name1" type="Area2D" parent="interactions" unique_id=459715009]
 position = Vector2(664, 608)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name1" unique_id=2101802436]
 position = Vector2(2, 1)
 shape = SubResource("RectangleShape2D_y0kc7")
 
-[node name="name2" type="Area2D" parent="interactions"]
+[node name="name2" type="Area2D" parent="interactions" unique_id=1487962127]
 position = Vector2(664, 608)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name2" unique_id=242256850]
 position = Vector2(90, -168)
 shape = SubResource("RectangleShape2D_y0kc7")
 
-[node name="name3" type="Area2D" parent="interactions"]
+[node name="name3" type="Area2D" parent="interactions" unique_id=405724298]
 position = Vector2(664, 608)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name3" unique_id=688651137]
 position = Vector2(-134, -168)
 shape = SubResource("RectangleShape2D_y0kc7")
 
-[node name="name4" type="Area2D" parent="interactions"]
+[node name="name4" type="Area2D" parent="interactions" unique_id=1294023330]
 position = Vector2(664, 608)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/name4" unique_id=152522151]
 position = Vector2(-460, -88)
 shape = SubResource("RectangleShape2D_y0kc7")
 
-[node name="town" type="Area2D" parent="interactions"]
+[node name="town" type="Area2D" parent="interactions" unique_id=876667417]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/town"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/town" unique_id=2080330658]
 position = Vector2(802.5, 211)
 shape = SubResource("RectangleShape2D_ne2mo")
 
-[node name="roses" type="Area2D" parent="interactions"]
+[node name="roses" type="Area2D" parent="interactions" unique_id=1936283298]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/roses"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/roses" unique_id=1504214324]
 position = Vector2(865, 530)
 shape = SubResource("RectangleShape2D_6cvei")
 debug_color = Color(0.6778225, 0.49974203, 0.21329537, 0.41960785)
 
-[node name="number" type="Area2D" parent="interactions"]
+[node name="number" type="Area2D" parent="interactions" unique_id=1671317017]
 position = Vector2(534, 323.00003)
 scale = Vector2(2.8046875, 2.5862746)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/number"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/number" unique_id=615191028]
 position = Vector2(115.172745, -4.806679)
 scale = Vector2(1.0000001, 1)
 shape = SubResource("RectangleShape2D_que50")
 
-[node name="uv_light" type="Area2D" parent="interactions"]
+[node name="uv_light" type="Area2D" parent="interactions" unique_id=1188844478]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/uv_light"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactions/uv_light" unique_id=1501751712]
 position = Vector2(203, 212)
 shape = SubResource("RectangleShape2D_hey2k")
 
-[node name="door1_level2" parent="." instance=ExtResource("5_b4j7a")]
+[node name="door1_level2" parent="." unique_id=1798638314 instance=ExtResource("5_b4j7a")]
 position = Vector2(346, 467.99997)
 rotation = 1.5707964
 scale = Vector2(3.6905565, 3.6905565)
 
-[node name="door3_level2" parent="." instance=ExtResource("6_ne2mo")]
+[node name="door3_level2" parent="." unique_id=94808390 instance=ExtResource("6_ne2mo")]
 position = Vector2(423.00003, 221)
 scale = Vector2(5.7000027, 3.849999)
 
-[node name="door4_level2" parent="." instance=ExtResource("7_6cvei")]
+[node name="door4_level2" parent="." unique_id=1589455356 instance=ExtResource("7_6cvei")]
 position = Vector2(412, 408.96332)
 scale = Vector2(4.814677, 3.807335)
 
-[node name="door4_level1" parent="." instance=ExtResource("6_wo48x")]
+[node name="door4_level1" parent="." unique_id=428386762 instance=ExtResource("6_wo48x")]
 position = Vector2(351, 128)
 rotation = -1.5707964
 scale = Vector2(5.021739, 4.2)
 
-[node name="finish" parent="." instance=ExtResource("9_6cvei")]
+[node name="finish" parent="." unique_id=1744029790 instance=ExtResource("9_6cvei")]
 position = Vector2(188.30888, 461)
 rotation = 1.5707964
 scale = Vector2(3.8390002, 2.5772223)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1335757518]
+color = Color(0.05342087, 0.053420886, 0.05342088, 1)
+blend_mode = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1867163581]
+environment = SubResource("Environment_6cvei")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=852952586]
+occluder = SubResource("OccluderPolygon2D_6cvei")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=493388204]
+position = Vector2(642.9999, 242)
+scale = Vector2(2.8046875, 2.5862746)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_que50")
+
+[node name="LightOccluder2D2" type="LightOccluder2D" parent="." unique_id=1988924898]
+occluder = SubResource("OccluderPolygon2D_que50")
 
 [connection signal="timeout" from="m2_cd" to="." method="_on_m_2_cd_timeout"]
 [connection signal="body_entered" from="spawns/spawn2" to="." method="_on_spawn_2_body_entered"]

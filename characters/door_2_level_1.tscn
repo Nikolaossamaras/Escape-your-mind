@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dcd45fedr74lp"]
+[gd_scene format=3 uid="uid://dcd45fedr74lp"]
 
 [ext_resource type="Texture2D" uid="uid://00c1mo6b6p07" path="res://assets/level1_map.png" id="1_nwqqq"]
 [ext_resource type="Script" uid="uid://liihjc3ex4y3" path="res://scripts/door_2_level_1.gd" id="2_lfoeq"]
@@ -9,25 +9,31 @@ size = Vector2(23, 5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lfoeq"]
 size = Vector2(22, 8)
 
-[node name="door2_level1" type="Sprite2D"]
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_lfoeq"]
+polygon = PackedVector2Array(-11, -3, 11, -3, 11, 5, -11, 5)
+
+[node name="door2_level1" type="Sprite2D" unique_id=177058787]
 texture = ExtResource("1_nwqqq")
 region_enabled = true
 region_rect = Rect2(72.21167, 448.54782, 22.198212, 10.663849)
 script = ExtResource("2_lfoeq")
 
-[node name="use_area" type="Area2D" parent="."]
+[node name="use_area" type="Area2D" parent="." unique_id=1904846723]
 position = Vector2(0, 2)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="use_area"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="use_area" unique_id=818256881]
 position = Vector2(0.5, -11.5)
 shape = SubResource("RectangleShape2D_ajs5p")
 debug_color = Color(0.60627854, 0.5053712, 0.53265035, 0.41960785)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=651388906]
 position = Vector2(0, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1753480059]
 shape = SubResource("RectangleShape2D_lfoeq")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1491673122]
+occluder = SubResource("OccluderPolygon2D_lfoeq")
 
 [connection signal="body_entered" from="use_area" to="." method="_on_use_area_body_entered"]
 [connection signal="body_exited" from="use_area" to="." method="_on_use_area_body_exited"]

@@ -17,6 +17,7 @@ var hints = [
 	"Open the cabinet"
 ]
 func _ready() -> void:
+	$DirectionalLight2D.visible=true
 	pos()
 	Global.cur_level =3
 	$Player.position = Global.cur_position_level3

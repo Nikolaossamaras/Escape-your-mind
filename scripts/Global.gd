@@ -34,7 +34,7 @@ var Door8state = "closed"
 var Door9state = "closed"
 var Door10state = "closed"
 var Door11state = "closed"
-var generator_com = true
+var generator_com = false
 var level3_com = false
 
 var cur_statue = null

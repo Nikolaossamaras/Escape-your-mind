@@ -23,8 +23,9 @@ func _process(delta: float) -> void:
 		Global.hint_number_level3 =8
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("left_click") and hovered:
-		pressed[hovered.name] = true
-		check_wires()
+		if Global.wires:
+			pressed[hovered.name] = true
+			check_wires()
 	if event.is_action_pressed("back"):
 		get_tree().change_scene_to_file("res://scenes/level_3.tscn")
 

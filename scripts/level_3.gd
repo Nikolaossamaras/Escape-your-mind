@@ -40,6 +40,12 @@ func spawn_ghost(spawnpoint,dir):
 	enemy.global_position = spawnpoint.global_position
 	
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("action"):
+		var chance = randf()
+
+		if chance < 0.20:
+			get_tree().change_scene_to_file("res://boo_3.tscn")
+			
 	if Input.is_action_just_pressed("left_click"):
 		ask_hint = true
 	if ask_hint:

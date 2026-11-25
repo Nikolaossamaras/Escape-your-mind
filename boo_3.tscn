@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cdennjsrkxm08"]
+
+[ext_resource type="Script" uid="uid://3fk6q5elqn25" path="res://scripts/boo_3.gd" id="1_qe7ej"]
+[ext_resource type="Texture2D" uid="uid://b5dmymwvrpwb8" path="res://assets/ghost.png" id="2_0n8sx"]
+[ext_resource type="FontFile" uid="uid://cfpx8ku40cvnb" path="res://scenes/Ghastly Panic.ttf" id="3_h1du6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnnrj"]
+bg_color = Color(1, 1, 1, 0.46666667)
+
+[sub_resource type="Animation" id="Animation_faa31"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(208, -537)]
+}
+
+[sub_resource type="Animation" id="Animation_i680w"]
+resource_name = "new_animation"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1, 2.01, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(208, -537), Vector2(208, 65.99335), Vector2(208, 224), Vector2(208, 696)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cyj8a"]
+_data = {
+&"RESET": SubResource("Animation_faa31"),
+&"new_animation": SubResource("Animation_i680w")
+}
+
+[node name="boo_3" type="Node2D" unique_id=257022728]
+script = ExtResource("1_qe7ej")
+
+[node name="Panel" type="Panel" parent="." unique_id=705535030]
+offset_right = 1157.0
+offset_bottom = 648.0
+
+[node name="Panel2" type="Panel" parent="." unique_id=826913356]
+offset_left = -0.00012207031
+offset_top = -6.1035156e-05
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xnnrj")
+
+[node name="Ghost" type="Sprite2D" parent="." unique_id=1795259548]
+position = Vector2(611, 463.00003)
+scale = Vector2(0.54378533, 0.54378533)
+texture = ExtResource("2_0n8sx")
+region_enabled = true
+region_rect = Rect2(0, 469.2212, 2048, 1416.3435)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1727927536]
+root_node = NodePath("../booo")
+libraries/ = SubResource("AnimationLibrary_cyj8a")
+autoplay = &"new_animation"
+
+[node name="booo" type="Label" parent="." unique_id=109352582]
+offset_left = 208.0
+offset_top = -537.0
+offset_right = 982.0
+offset_bottom = -25.0
+rotation = -0.0034438372
+theme_override_colors/font_color = Color(1, 0.06666667, 0.4117647, 1)
+theme_override_constants/outline_size = 70
+theme_override_fonts/font = ExtResource("3_h1du6")
+theme_override_font_sizes/font_size = 556
+text = "BOOO!!!!"
+
+[node name="Timer" type="Timer" parent="." unique_id=1043591013]
+wait_time = 3.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

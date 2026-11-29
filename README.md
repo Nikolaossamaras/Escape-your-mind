@@ -2,7 +2,7 @@
 > a godot escape room game made for hack club's 2026 PHANTOM
 
 ## What is the goal
-in this game there levels,rooms that you are challenged to escape , through completing puzzles getting codes and being careful not to be caught by the monster
+in this game there are levels,rooms that you are challenged to escape , through completing puzzles getting codes and being careful not to be caught by the monster
 
 ## Controls
 
@@ -20,3 +20,18 @@ in this game there levels,rooms that you are challenged to escape , through comp
 ## levels
 
 ### level 1
+
+The first level includes 3 different rooms with atleast 1 puzzle each. in total there are 8 puzzles and 4 doors waiting to be unlocked. the monster of the first level is a nun as the thematic of the level is a haunted monastery
+
+### level 2
+
+level 2 includes 4 rooms with atleast 1 puzzle each. in total there are 7 puzzles and 5 doors waiting to be unlocked. the monster is a goat like demon as the thematic is an abandoned old house
+
+### level 3
+
+level 3 takes place in an haunted supermarket, the monster is a ghost and you are challenged to complete 4 rooms with atleast 2 puzzles each with a grand total of 8 puzzles.
+
+## Pause menu 
+> due to issues with commits there are not a music in github but there are in itch.io
+
+in the pause menu you can change the volume of the music and sfx as well as the keybinds for the 4 main interaction (wasd excluded)

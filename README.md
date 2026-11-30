@@ -32,6 +32,6 @@ level 2 includes 4 rooms with atleast 1 puzzle each. in total there are 7 puzzle
 level 3 takes place in an haunted supermarket, the monster is a ghost and you are challenged to complete 4 rooms with atleast 2 puzzles each with a grand total of 8 puzzles.
 
 ## Pause menu 
-> due to issues with commits there are not a music in github but there are in itch.io
+> due to issues with the upload (table index, I think the mp3 file was not working in the web) I have removed the music from the itch.io page. In the code it works normally 
 
 in the pause menu you can change the volume of the music and sfx as well as the keybinds for the 4 main interaction (wasd excluded)
